@@ -77,6 +77,7 @@
             left: 70%;
         }
 
+        /* フェードイン・アウト用の暗転レイヤー */
         #fade-overlay {
             position: absolute;
             top: 0;
@@ -94,7 +95,7 @@
             opacity: 1;
         }
 
-        /* 注意事項表示用の画面（暗転時・読みやすいよう改行と行間を調整） */
+        /* 注意事項表示画面（3秒間でフェード表示） */
         #notice-screen {
             position: absolute;
             top: 0;
@@ -109,6 +110,14 @@
             padding: 15px;
             box-sizing: border-box;
             text-align: center;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            pointer-events: none;
+        }
+
+        #notice-screen.show {
+            opacity: 1;
+            pointer-events: auto;
         }
 
         .notice-text {
@@ -118,7 +127,7 @@
             letter-spacing: 0.3px;
         }
 
-        /* ストーリー用メッセージウィンドウ */
+        /* ストーリー用メッセージウィンドウ（ひょこっと動くバグを防ぐため opacity のみで制御） */
         #story-box {
             position: absolute;
             bottom: 8px;
@@ -135,9 +144,8 @@
             box-sizing: border-box;
             box-shadow: 0 2px 6px rgba(0,0,0,0.6);
             opacity: 0;
-            transform: translateY(4px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
-            cursor: pointer;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
@@ -145,7 +153,7 @@
 
         #story-box.show {
             opacity: 1;
-            transform: translateY(0);
+            pointer-events: auto;
         }
 
         @keyframes bounce-down {
@@ -457,7 +465,7 @@
         }
     </style>
 </head>
-<body>
+<body onclick="handleGlobalClick(event)">
 
     <div id="game-container">
         <div class="bg-wrapper">
@@ -467,8 +475,8 @@
         
         <div id="fade-overlay"></div>
 
-        <!-- 注意事項表示画面（読みやすく改行し、自動で次へ進む） -->
-        <div id="notice-screen" class="hidden">
+        <!-- 注意事項表示画面（3秒で自動進行） -->
+        <div id="notice-screen">
             <div class="notice-text">
                 この作品はフィクションであり、<br>
                 ユリイ・カノン様の楽曲からインスピレーションを得て制作された二次創作ですが、<br>
@@ -476,10 +484,10 @@
             </div>
         </div>
 
-        <!-- 下部のストーリー表示エリア -->
-        <div id="story-box" onclick="advanceStory()">
+        <!-- 下部のストーリー表示エリア（▽を白塗りの▼に変更） -->
+        <div id="story-box">
             <span id="story-text"></span>
-            <span class="story-indicator">▽</span>
+            <span class="story-indicator">▼</span>
         </div>
 
         <div id="title-screen" class="screen">
@@ -633,18 +641,21 @@
 
         function startGame() {
             document.getElementById('title-screen').classList.add('hidden');
-            document.getElementById('notice-screen').classList.remove('hidden');
+            
+            // フェードインで注意事項を表示
+            const noticeScreen = document.getElementById('notice-screen');
+            noticeScreen.classList.add('show');
 
-            // 約6秒後に自動で注意事項から次のシーン（暗転〜背景切替）へ進む
+            // 3秒後に自動で注意事項を閉じ、暗転中に背景を切り替える
             if (noticeTimer) clearTimeout(noticeTimer);
             noticeTimer = setTimeout(() => {
                 closeNotice();
-            }, 6000);
+            }, 3000);
         }
 
         function closeNotice() {
             if (noticeTimer) clearTimeout(noticeTimer);
-            document.getElementById('notice-screen').classList.add('hidden');
+            document.getElementById('notice-screen').classList.remove('show');
 
             const fade = document.getElementById('fade-overlay');
             fade.classList.add('fade-in');
@@ -664,6 +675,18 @@
                 }, 300);
 
             }, 600);
+        }
+
+        // 画面全体のどこをタップしても会話が進むように対応
+        function handleGlobalClick(event) {
+            // ストーリー進行中（storyStepが1〜3）のときのみ反応
+            if (storyStep >= 1 && storyStep <= 3) {
+                // タイトル画面や他のボタンなどの要素をクリックした時は誤爆しないように除外判定
+                if (event.target.closest('.menu-btn') || event.target.closest('.extra-btn') || event.target.closest('.prob-select-btn') || event.target.closest('.answer-btn')) {
+                    return;
+                }
+                advanceStory();
+            }
         }
 
         function advanceStory() {
