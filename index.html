@@ -60,24 +60,25 @@
             image-rendering: crisp-edges;
         }
 
+        /* 月のスタイル（ゲーム開始後の右上位置を基準にする） */
         .moon-image {
             position: absolute;
             width: 22%;
             height: auto;
-            top: 12%;
-            left: 12%;
+            top: 8%;
+            left: 70%;
             image-rendering: pixelated;
             image-rendering: crisp-edges;
             pointer-events: none;
+            opacity: 0;
             transition: opacity 0.3s ease;
         }
 
-        .moon-image.game-started {
-            top: 8%;
-            left: 70%;
+        .moon-image.show {
+            opacity: 1;
         }
 
-        /* フェードイン・アウト用の暗転レイヤー */
+        /* フェードイン・アウト用の暗転レイヤー（初期状態で真っ黒に覆っておく） */
         #fade-overlay {
             position: absolute;
             top: 0;
@@ -85,17 +86,21 @@
             width: 100%;
             height: 100%;
             background-color: #000;
-            opacity: 0;
+            opacity: 1;
             pointer-events: none;
             transition: opacity 0.6s ease;
             z-index: 10;
+        }
+
+        #fade-overlay.fade-out {
+            opacity: 0;
         }
 
         #fade-overlay.fade-in {
             opacity: 1;
         }
 
-        /* 注意事項表示画面（3秒間でフェード表示） */
+        /* 注意事項表示画面（4.5秒表示） */
         #notice-screen {
             position: absolute;
             top: 0;
@@ -127,7 +132,7 @@
             letter-spacing: 0.3px;
         }
 
-        /* ストーリー用メッセージウィンドウ（ひょこっと動くバグを防ぐため opacity のみで制御） */
+        /* ストーリー用メッセージウィンドウ */
         #story-box {
             position: absolute;
             bottom: 8px;
@@ -469,13 +474,15 @@
 
     <div id="game-container">
         <div class="bg-wrapper">
-            <img src="images/background-1.png" alt="背景" class="bg-image" id="bg-element">
+            <!-- 最初から背景2をセット -->
+            <img src="images/background-2.png" alt="背景" class="bg-image" id="bg-element">
         </div>
-        <img src="images/moon.png" alt="月" class="moon-image" id="moon-element">
+        <!-- 月も最初から表示用クラスをつけておく -->
+        <img src="images/moon.png" alt="月" class="moon-image show" id="moon-element">
         
         <div id="fade-overlay"></div>
 
-        <!-- 注意事項表示画面（3秒で自動進行） -->
+        <!-- 注意事項表示画面（4.5秒で自動進行） -->
         <div id="notice-screen">
             <div class="notice-text">
                 この作品はフィクションであり、<br>
@@ -484,7 +491,7 @@
             </div>
         </div>
 
-        <!-- 下部のストーリー表示エリア（▽を白塗りの▼に変更） -->
+        <!-- 下部のストーリー表示エリア -->
         <div id="story-box">
             <span id="story-text"></span>
             <span class="story-indicator">▼</span>
@@ -642,15 +649,15 @@
         function startGame() {
             document.getElementById('title-screen').classList.add('hidden');
             
-            // フェードインで注意事項を表示
+            // 注意事項画面をフェード表示
             const noticeScreen = document.getElementById('notice-screen');
             noticeScreen.classList.add('show');
 
-            // 3秒後に自動で注意事項を閉じ、暗転中に背景を切り替える
+            // 4.5秒後に自動で注意事項を閉じ、暗転フェードへ進む
             if (noticeTimer) clearTimeout(noticeTimer);
             noticeTimer = setTimeout(() => {
                 closeNotice();
-            }, 3000);
+            }, 4500);
         }
 
         function closeNotice() {
@@ -660,12 +667,8 @@
             const fade = document.getElementById('fade-overlay');
             fade.classList.add('fade-in');
 
-            // 暗転しきったタイミング（600ms後）で裏側の背景と月を切り替える
+            // 暗転しきったタイミング（600ms後）でフェードアウトしてストーリー開始
             setTimeout(() => {
-                document.getElementById('bg-element').src = 'images/background-2.png';
-                document.getElementById('moon-element').classList.add('game-started');
-
-                // 背景が変わったあとにフェードアウト
                 fade.classList.remove('fade-in');
 
                 setTimeout(() => {
@@ -677,11 +680,8 @@
             }, 600);
         }
 
-        // 画面全体のどこをタップしても会話が進むように対応
         function handleGlobalClick(event) {
-            // ストーリー進行中（storyStepが1〜3）のときのみ反応
             if (storyStep >= 1 && storyStep <= 3) {
-                // タイトル画面や他のボタンなどの要素をクリックした時は誤爆しないように除外判定
                 if (event.target.closest('.menu-btn') || event.target.closest('.extra-btn') || event.target.closest('.prob-select-btn') || event.target.closest('.answer-btn')) {
                     return;
                 }
@@ -706,6 +706,7 @@
             } else if (storyStep === 3) {
                 storyStep = 4;
                 document.getElementById('story-box').classList.remove('show');
+                // ここから次の展開や問題選択などへスムーズに繋げられます
             }
         }
 
