@@ -5,11 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reverse The Curse</title>
 
-    <!-- ファビコン（タブの横に表示される画像） -->
     <link rel="icon" href="images/moon.png" type="image/png">
     <link rel="apple-touch-icon" href="images/moon.png">
 
-    <!-- OGP画像（URL共有時に表示される画像） -->
     <meta property="og:title" content="Reverse The Curse">
     <meta property="og:description" content="Web謎解きゲーム">
     <meta property="og:image" content="images/moon.png">
@@ -53,8 +51,9 @@
 
         .bg-image {
             width: 100%;
-            height: 100%;
-            object-fit: contain;
+            height: 125%;
+            object-fit: cover;
+            object-position: center;
             image-rendering: pixelated;
             image-rendering: crisp-edges;
         }
@@ -70,17 +69,29 @@
             pointer-events: none;
         }
 
-        .title-overlay {
+        .screen {
             position: absolute;
-            bottom: 12%;
-            left: 0;
             width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .title-overlay {
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 8px;
-            z-index: 2;
         }
 
         h1 {
@@ -133,12 +144,102 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.4);
             backdrop-filter: blur(2px);
             transition: background-color 0.2s, transform 0.1s;
-            z-index: 2;
+            z-index: 3;
         }
 
         .extra-btn:hover {
             background-color: rgba(56, 139, 253, 0.95);
             transform: scale(1.03);
+        }
+
+        .problem-content {
+            width: 82%;
+            max-height: 75%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            background: rgba(11, 15, 25, 0.85);
+            padding: 12px;
+            border-radius: 6px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        .problem-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: clamp(10px, 2.5vw, 12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 4px;
+        }
+
+        .problem-body {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+            font-size: clamp(11px, 3vw, 14px);
+            margin: 4px 0;
+        }
+
+        .riddle-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+        }
+
+        .answer-box {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+            max-width: 220px;
+            justify-content: center;
+            margin-top: 4px;
+        }
+
+        .answer-input {
+            padding: 4px 8px;
+            font-size: 11px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            outline: none;
+            width: 120px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .answer-btn {
+            background-color: #238636;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background-color: rgba(110, 118, 129, 0.8);
+            color: white;
+            border: none;
+            padding: 3px 8px;
+            font-size: 10px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            z-index: 3;
+        }
+
+        .back-btn:hover {
+            background-color: rgba(139, 148, 158, 0.9);
         }
     </style>
 </head>
@@ -150,19 +251,52 @@
         </div>
         <img src="images/moon.png" alt="月" class="moon-image">
 
-        <div class="title-overlay">
-            <h1>Reverse The Curse</h1>
-            <div class="menu-buttons">
-                <button class="menu-btn" onclick="startGame()">はじめから</button>
-                <button class="menu-btn" onclick="loadGame()">つづきから</button>
-                <button class="menu-btn" onclick="postX()">Xにポスト</button>
+        <div id="title-screen" class="screen">
+            <div class="title-overlay">
+                <h1>Reverse The Curse</h1>
+                <div class="menu-buttons">
+                    <button class="menu-btn" onclick="startGame()">はじめから</button>
+                    <button class="menu-btn" onclick="loadGame()">つづきから</button>
+                    <button class="menu-btn" onclick="postX()">Xにポスト</button>
+                </div>
             </div>
+            <button class="extra-btn" onclick="openExtra()">先行問題を解く</button>
         </div>
 
-        <button class="extra-btn" onclick="extraProblem()">先行問題を解く</button>
+        <div id="problem-screen" class="screen hidden">
+            <button class="back-btn" onclick="backToTitle()">タイトルへ戻る</button>
+            <div class="problem-content">
+                <div class="problem-header">
+                    <span id="prob-title">問1</span>
+                    <span id="prob-info">★★☆☆☆ / 知識必要</span>
+                </div>
+                <div class="problem-body" id="prob-text-container">
+                    <div style="font-size: 11px; margin-bottom: 2px;">? に入る単語を答えなさい。</div>
+                    <div class="riddle-row">影 → 冥界</div>
+                    <div class="riddle-row">範囲 → 怒り</div>
+                    <div class="riddle-row">? → 地球</div>
+                </div>
+                <div class="answer-box">
+                    <input type="text" id="user-answer" class="answer-input" placeholder="答えを入力">
+                    <button class="answer-btn" onclick="checkAnswer()">解答</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
+        let currentProblem = 1;
+
+        const problems = {
+            1: {
+                title: "問1",
+                info: "★★☆☆☆ / 知識必要",
+                question: "? に入る単語を答えなさい。",
+                lines: ["影 → 冥界", "範囲 → 怒り", "? → 地球"],
+                answer: "星"
+            }
+        };
+
         function startGame() {
         }
 
@@ -176,7 +310,43 @@
             window.open(url, '_blank');
         }
 
-        function extraProblem() {
+        function openExtra() {
+            document.getElementById('title-screen').classList.add('hidden');
+            document.getElementById('problem-screen').classList.remove('hidden');
+            loadProblem(currentProblem);
+        }
+
+        function backToTitle() {
+            document.getElementById('problem-screen').classList.add('hidden');
+            document.getElementById('title-screen').classList.remove('hidden');
+        }
+
+        function loadProblem(num) {
+            currentProblem = num;
+            const p = problems[num];
+            document.getElementById('prob-title').innerText = p.title;
+            document.getElementById('prob-info').innerText = p.info;
+            
+            let html = `<div style="font-size: 11px; margin-bottom: 2px;">${p.question}</div>`;
+            p.lines.forEach(line => {
+                html += `<div class="riddle-row">${line}</div>`;
+            });
+            document.getElementById('prob-text-container').innerHTML = html;
+            document.getElementById('user-answer').value = "";
+        }
+
+        function checkAnswer() {
+            const ans = document.getElementById('user-answer').value.trim();
+            const p = problems[currentProblem];
+            if (ans === "") {
+                alert("答えを入力してください");
+                return;
+            }
+            if (ans === p.answer) {
+                alert("正解です！");
+            } else {
+                alert("不正解です…もう一度考えてみよう！");
+            }
         }
     </script>
 
