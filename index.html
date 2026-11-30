@@ -390,14 +390,14 @@
             align-items: center;
             font-size: clamp(9px, 2.3vw, 11px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            padding-bottom: 2px;
-            margin-bottom: 1px;
+            padding-bottom: 4px;
+            margin-bottom: 2px;
+            position: relative;
         }
 
-        /* 下向きの黄色の吹き出しスタイル（問題の下側に配置） */
         #tooltip-container {
             position: absolute;
-            bottom: -46px;
+            top: calc(100% + 4px);
             right: 0;
             background: rgba(20, 25, 38, 0.95);
             border: 1px solid #ffeb3b;
@@ -412,13 +412,14 @@
             z-index: 10;
             text-align: left;
             max-width: 220px;
+            white-space: nowrap;
         }
 
         #tooltip-container::after {
             content: "";
             position: absolute;
             top: -5px;
-            right: 20px;
+            right: 15px;
             width: 0;
             height: 0;
             border-left: 4px solid transparent;
@@ -635,15 +636,14 @@
             <button id="prev-arrow" class="nav-arrow hidden" onclick="changeMainProblem(-1)">◁</button>
             <button id="next-arrow" class="nav-arrow hidden" onclick="changeMainProblem(1)">▷</button>
 
-            <div id="problem-box" class="problem-content" style="position: relative;">
-                
-                <div id="tooltip-container" class="hidden" onclick="closeTooltip()">
-                    <span id="tooltip-text"></span>
-                </div>
-
+            <div id="problem-box" class="problem-content">
                 <div class="problem-header">
                     <span id="prob-title">問1</span>
                     <span id="prob-info">★★☆☆☆</span>
+                    
+                    <div id="tooltip-container" class="hidden" onclick="closeTooltip()">
+                        <span id="tooltip-text"></span>
+                    </div>
                 </div>
 
                 <div class="problem-body" id="prob-text-container"></div>
