@@ -207,13 +207,13 @@
             align-items: center;
             gap: 4px;
             background: rgba(11, 15, 25, 0.85);
-            padding: 8px 12px 6px 12px;
+            padding: 10px 12px 8px 12px;
             border-radius: 6px;
             backdrop-filter: blur(4px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #ffffff;
             transition: background-color 0.5s;
-            margin-top: 22px; /* 戻るボタンと被らないように下へずらす */
+            margin-top: 28px; /* 戻るボタンと被らないように下に配置 */
         }
 
         .problem-content.cleared-effect {
@@ -253,22 +253,22 @@
             top: -1.5px;
         }
 
-        /* 問3専用のスタイル（元画像に忠実なレイアウト） */
+        /* 問3専用のスタイル */
         .q3-wrapper {
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            gap: 16px;
             width: 100%;
-            padding: 2px 0;
+            padding: 0 4px;
             box-sizing: border-box;
         }
 
         .q3-left {
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 2px;
             font-size: 11px;
+            position: relative;
         }
 
         .q3-col-stack {
@@ -328,7 +328,7 @@
             width: 100%;
             max-width: 220px;
             justify-content: center;
-            margin-top: 2px;
+            margin-top: 4px;
         }
 
         .answer-input {
@@ -352,20 +352,12 @@
             cursor: pointer;
         }
 
-        .msg-text {
-            font-size: 9px;
-            height: 10px;
-            font-weight: bold;
-            color: #ff6b6b;
-            margin-top: 1px;
-        }
-
         .cleared-badge {
             font-size: 9px;
             color: #51cf66;
             font-weight: bold;
-            height: 10px;
-            margin-top: 1px;
+            height: 12px;
+            margin-top: 2px;
         }
 
         .back-btn {
@@ -445,7 +437,6 @@
                     <input type="text" id="user-answer" class="answer-input" placeholder="漢字で入力">
                     <button class="answer-btn" onclick="checkAnswer()">解答</button>
                 </div>
-                <div id="msg-area" class="msg-text"></div>
                 <div id="cleared-badge" class="cleared-badge"></div>
             </div>
         </div>
@@ -486,12 +477,11 @@
                     `
                     <div class="q3-wrapper">
                         <div class="q3-left">
-                            <span style="font-size: 12px; font-weight: bold;">?</span>
-                            <svg width="22" height="46" style="overflow:visible; margin: 0 2px;">
-                                <!-- 「？」から上下に分かれるブラケット（①〇〇と②へ） -->
-                                <path d="M 2 23 L 10 23 M 10 3 L 10 43 M 10 3 L 18 3 M 10 43 L 18 43" fill="none" stroke="white" stroke-width="1.2"/>
-                                <polygon points="15,0 21,3 16,6" fill="white"/>
-                                <polygon points="15,40 21,43 16,46" fill="white"/>
+                            <span style="font-size: 11px; font-weight: bold; margin-right: 1px;">?</span>
+                            <svg width="26" height="52" style="overflow:visible; margin: 0 2px;">
+                                <!-- ②の左から出て上へ曲がり、右へ向かって①〇〇に到着する線 -->
+                                <path d="M 4 48 L 4 26 L 18 6" fill="none" stroke="white" stroke-width="1.2"/>
+                                <polygon points="15,3 23,6 17,10" fill="white"/>
                             </svg>
                             <div class="q3-col-stack">
                                 <div class="q3-top-row">
@@ -501,15 +491,17 @@
                                     <div style="margin-left: 10px;">||</div>
                                     <div class="q3-row-item">
                                         <span>①</span>
-                                        <svg width="22" height="12" style="overflow:visible; display:inline-block; vertical-align:middle;">
-                                            <line x1="2" y1="6" x2="16" y2="6" stroke="white" stroke-width="1.2"/>
-                                            <polygon points="13,3 20,6 13,9" fill="white"/>
-                                            <polygon points="5,3 0,6 5,9" fill="white"/>
+                                        <!-- ①から③へ斜めに伸びる↔︎ -->
+                                        <svg width="24" height="12" style="overflow:visible; display:inline-block; vertical-align:middle;">
+                                            <line x1="2" y1="2" x2="16" y2="10" stroke="white" stroke-width="1.2"/>
+                                            <polygon points="13,7 19,11 15,5" fill="white"/>
+                                            <polygon points="5,1 1,5 7,3" fill="white"/>
                                         </svg>
                                         <span>③</span>
                                     </div>
                                     <div class="q3-row-item" style="margin-left: 12px;">
-                                        <span style="font-size:0.75em;">--×--</span><span>④</span>
+                                        <!-- ①から④へ斜めに伸びる点線＋× -->
+                                        <span style="font-size:0.7em; letter-spacing:-1px;">-×-</span><span>④</span>
                                     </div>
                                     <div style="margin-left: 10px;">||</div>
                                     <div class="q3-row-item">
@@ -589,7 +581,6 @@
             }
             document.getElementById('prob-text-container').innerHTML = html;
             document.getElementById('user-answer').value = "";
-            document.getElementById('msg-area').innerText = "";
 
             document.getElementById('prob-text-container').classList.remove('shake');
 
@@ -611,22 +602,18 @@
         function checkAnswer() {
             const ans = document.getElementById('user-answer').value.trim();
             const p = problems[currentProblem];
-            const msgArea = document.getElementById('msg-area');
             const probTextContainer = document.getElementById('prob-text-container');
             const clearedBadge = document.getElementById('cleared-badge');
 
             if (ans === "") {
-                msgArea.innerText = "答えを入力してください";
                 return;
             }
 
             if (p.answers.includes(ans)) {
                 clearedStatus[currentProblem] = true;
-                msgArea.innerText = "";
                 clearedBadge.innerText = "クリア済み";
                 document.getElementById('problem-box').classList.add('cleared-effect');
             } else {
-                msgArea.innerText = "不正解…";
                 probTextContainer.classList.remove('shake');
                 void probTextContainer.offsetWidth;
                 probTextContainer.classList.add('shake');
