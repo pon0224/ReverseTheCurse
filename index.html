@@ -459,6 +459,7 @@
                     <button class="menu-btn" onclick="postX()">Xにポスト</button>
                 </div>
             </div>
+            <!-- 先行問題ボタン（専用テスト用） -->
             <button class="extra-btn" onclick="openProblemSelect()">先行問題</button>
         </div>
 
@@ -467,7 +468,7 @@
             <div class="select-content">
                 <div class="select-title">先行問題を選択してください</div>
                 <div class="problem-list" id="problem-list-container">
-                    <!-- 動的にボタン生成・ロック状態制御 -->
+                    <!-- 動的にボタン生成 -->
                 </div>
             </div>
         </div>
@@ -500,11 +501,11 @@
         // クリア状況（4問分）
         const clearedStatus = { 1: false, 2: false, 3: false, 4: false };
 
-        // 画像に基づく4問の定義
+        // 4問の定義（画像に基づく難易度・問題内容）
         const problems = {
             1: {
                 title: "問1",
-                info: "★★☆☆☆",
+                info: "★★☆☆☆", // 難度2
                 lines: [
                     "? に入る文字をひらがなで答えなさい。",
                     "鉄 → 血",
@@ -516,7 +517,7 @@
             },
             2: {
                 title: "問2",
-                info: "★☆☆☆☆",
+                info: "★☆☆☆☆", // 難度1
                 lines: [
                     "漢字1文字で答えなさい。",
                     "中心 → 象 (上：像 / 下：臓)",
@@ -527,7 +528,7 @@
             },
             3: {
                 title: "問3",
-                info: "★★☆☆☆ / 知識必要",
+                info: "★★☆☆☆ / 知識必要", // 難度2（知識必要）
                 lines: [
                     "「ジョンソン」が「なし」に入るとき、",
                     "「ある」側に共通する特徴は？",
@@ -538,7 +539,7 @@
             },
             4: {
                 title: "問4",
-                info: "★☆☆☆☆ / 知識必要",
+                info: "★☆☆☆☆ / 知識必要", // 難度1（知識必要）
                 isCustom: true,
                 lines: [
                     "次のうち、意味が対になるのはどれとどれ？",
@@ -638,8 +639,8 @@
             } else if (storyStep === 3) {
                 storyStep = 4;
                 document.getElementById('story-box').classList.remove('show');
-                // 会話終了後に自動で問題選択画面（先行問題）へ進む
-                openProblemSelect();
+                // 【本問題の進行】選択画面を経由せず、直接問1へ進む
+                loadProblem(1);
             }
         }
 
@@ -651,7 +652,8 @@
                 void titleBox.offsetWidth;
                 titleBox.classList.add('shake');
             } else {
-                openProblemSelect();
+                // セーブデータがある場合は直接問1（あるいは最後に進んでいた問題）へ
+                loadProblem(1);
             }
         }
 
@@ -662,6 +664,7 @@
             window.open(url, '_blank');
         }
 
+        // 先行問題ボタンを押したときだけ専用の選択画面を開く
         function openProblemSelect() {
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('story-box').classList.remove('show');
@@ -680,7 +683,6 @@
             updateSelectButtons();
         }
 
-        // 段階的アンロック（前の問題をクリアすると次の問題がプレイ可能になる）
         function updateSelectButtons() {
             const container = document.getElementById('problem-list-container');
             container.innerHTML = "";
@@ -691,12 +693,11 @@
                 btn.className = 'prob-select-btn';
                 btn.innerText = `問${i}`;
 
-                // アンロック条件：問1は常時解放、問2以降は一つ前の問題がクリア済みであれば解放
                 const isUnlocked = (i === 1) || clearedStatus[i - 1];
 
                 if (!isUnlocked) {
                     btn.classList.add('locked');
-                    btn.onclick = () => {}; // ロック中はクリック無効
+                    btn.onclick = () => {};
                 } else {
                     if (clearedStatus[i]) {
                         btn.classList.add('cleared');
@@ -708,7 +709,6 @@
         }
 
         function loadProblem(num) {
-            // ロックされている問題は開けない安全策
             if (num > 1 && !clearedStatus[num - 1]) return;
 
             currentProblem = num;
@@ -743,13 +743,14 @@
                 clearedBadge.innerText = "";
             }
 
+            // タイトルや選択画面を隠して問題画面を表示
+            document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('select-screen').classList.add('hidden');
             document.getElementById('problem-screen').classList.remove('hidden');
         }
 
         function checkAnswer() {
             let ans = document.getElementById('user-answer').value.trim();
-            // 大文字小文字や全角半角の揺れを少し吸収（英字用）
             ans = ans.toUpperCase().replace(/ー/g, ''); 
 
             const p = problems[currentProblem];
@@ -760,7 +761,6 @@
                 return;
             }
 
-            // 答えの配列の中に一致するものがあるかチェック
             const isCorrect = p.answers.some(correct => {
                 const cleanCorrect = correct.toUpperCase().replace(/ー/g, '');
                 return ans === cleanCorrect;
@@ -770,6 +770,9 @@
                 clearedStatus[currentProblem] = true;
                 clearedBadge.innerText = "クリア済み";
                 document.getElementById('problem-box').classList.add('cleared-effect');
+                
+                // 本問題で次の問題がある場合、少し遅れて次の問題へ自動進行（または次へ進むボタン等も追加可能）
+                // ここでは次の問題へ自動ロードするスムーズな実装も可能です
             } else {
                 probTextContainer.classList.remove('shake');
                 void probTextContainer.offsetWidth;
