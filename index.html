@@ -619,7 +619,7 @@
         </div>
 
         <div id="select-screen" class="screen hidden">
-            <button class="back-btn" onclick="backToTitle()">タイトルへ戻る</button>
+            <button class="back-btn" onclick="backToTitle()">戻る</button>
             <div class="select-content">
                 <div class="select-title">問題を選択してください</div>
                 <div class="problem-list">
@@ -688,7 +688,7 @@
         let currentFullText = "";
         let noticeTimer = null;
         
-        let mainClearedStatus = JSON.parse(localStorage.getItem('rtc_main_cleared')) || { 1: false, 2: false, 3: false, 4: false, 5: false };
+        let mainClearedStatus = JSON.parse(localStorage.getItem('rtc_main_cleared')) || { 1: false, 2: false, 3: false, 4: false };
         let previewClearedStatus = JSON.parse(localStorage.getItem('rtc_preview_cleared')) || { 1: false, 2: false, 3: false };
         let tooltipsShown = JSON.parse(localStorage.getItem('rtc_tooltips_shown')) || { 1: false, 3: false };
 
@@ -808,19 +808,6 @@
                 ],
                 answers: [["A", "C"], ["C", "A"]],
                 isDual: true
-            },
-            5: {
-                title: "問5",
-                info: "★★★☆☆",
-                lines: [
-                    "？に入る言葉をひらがなで答えなさい。",
-                    "春 → 秋",
-                    "南 → 北",
-                    "右 → ?"
-                ],
-                answers: ["ひだり"],
-                placeholder: "ひらがなで入力",
-                isDual: false
             }
         };
 
@@ -927,7 +914,7 @@
         function confirmReset(isYes) {
             document.getElementById('custom-modal').classList.add('hidden');
             if (isYes) {
-                mainClearedStatus = { 1: false, 2: false, 3: false, 4: false, 5: false };
+                mainClearedStatus = { 1: false, 2: false, 3: false, 4: false };
                 localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
                 
                 tooltipsShown = { 1: false, 3: false };
@@ -973,8 +960,8 @@
         }
 
         function handleGlobalClick(event) {
-            if (storyStep >= 1 && storyStep <= 3) {
-                if (event.target.closest('.menu-btn') || event.target.closest('.extra-btn') || event.target.closest('.prob-select-btn') || event.target.closest('.answer-btn') || event.target.closest('#custom-modal')) {
+            if (storyStep >= 1 && storyStep <= 5) {
+                if (event.target.closest('button') || event.target.closest('input') || event.target.closest('select') || event.target.closest('#custom-modal')) {
                     return;
                 }
                 advanceStory();
@@ -997,6 +984,12 @@
                 typeText("足元を見ると、何かが書かれた紙が落ちていた。");
             } else if (storyStep === 3) {
                 storyStep = 4;
+                typeText("なんでこんなところに謎解きが落ちてるの？");
+            } else if (storyStep === 4) {
+                storyStep = 5;
+                typeText("続きがある…");
+            } else if (storyStep === 5) {
+                storyStep = 6;
                 document.getElementById('story-box').classList.remove('show');
                 loadProblem(1);
             }
@@ -1015,7 +1008,7 @@
                 document.getElementById('moon-element').classList.add('game-started');
 
                 let targetNum = 1;
-                for (let i = 1; i <= 5; i++) {
+                for (let i = 1; i <= 4; i++) {
                     if (!mainClearedStatus[i]) {
                         targetNum = i;
                         break;
@@ -1030,7 +1023,7 @@
             const previewSolved = Object.values(previewClearedStatus).filter(Boolean).length;
             const totalSolved = mainSolved + previewSolved;
 
-            const text = encodeURIComponent(`全8問中 ${totalSolved}問解けた！ #web謎 #ReverseTheCurse`);
+            const text = encodeURIComponent(`全7問中 ${totalSolved}問解けた！ #web謎 #ReverseTheCurse`);
             const url = `https://twitter.com/intent/tweet?text=${text}`;
             window.open(url, '_blank');
         }
@@ -1207,7 +1200,7 @@
                 prevArrow.classList.add('hidden');
             }
 
-            if (mainClearedStatus[currentProblem] && currentProblem < 5) {
+            if (mainClearedStatus[currentProblem] && currentProblem < 4) {
                 nextArrow.classList.remove('hidden');
             } else {
                 nextArrow.classList.add('hidden');
@@ -1220,7 +1213,7 @@
 
         function changeMainProblem(direction) {
             const nextNum = currentProblem + direction;
-            if (nextNum >= 1 && nextNum <= 5) {
+            if (nextNum >= 1 && nextNum <= 4) {
                 loadProblem(nextNum);
             }
         }
@@ -1263,7 +1256,7 @@
                     mainClearedStatus[currentProblem] = true;
                     localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
 
-                    if (currentProblem < 5) {
+                    if (currentProblem < 4) {
                         document.getElementById('next-arrow').classList.remove('hidden');
                     }
                 }
