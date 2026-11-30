@@ -126,7 +126,6 @@
             letter-spacing: 0.3px;
         }
 
-        /* カスタムリセット確認モーダル */
         #custom-modal {
             position: absolute;
             top: 0;
@@ -408,7 +407,6 @@
             letter-spacing: 0.5px;
         }
 
-        /* 問い4用の2つ並んだ解答欄スタイル */
         .dual-answer-box {
             display: flex;
             gap: 4px;
@@ -418,15 +416,19 @@
         }
 
         .dual-input {
-            padding: 3px 4px;
-            font-size: 11px;
+            padding: 2px;
+            font-size: 12px;
             border-radius: 4px;
             border: 1px solid #ccc;
             outline: none;
-            width: 35px;
+            width: 40px;
+            height: 24px;
             text-align: center;
+            text-align-last: center;
             background: rgba(255, 255, 255, 0.9);
-            text-transform: uppercase;
+            color: #000;
+            cursor: pointer;
+            appearance: auto;
         }
 
         .answer-box {
@@ -546,7 +548,6 @@
             </div>
         </div>
 
-        <!-- リセット確認用カスタムモーダル -->
         <div id="custom-modal" class="hidden">
             <div class="modal-box">
                 <div class="modal-text">データをリセットしますか？</div>
@@ -599,17 +600,28 @@
                 </div>
                 <div class="problem-body" id="prob-text-container"></div>
                 
-                <!-- 通常の1枠解答欄 -->
                 <div id="single-answer-box" class="answer-box">
                     <input type="text" id="user-answer" class="answer-input" placeholder="入力">
                     <button class="answer-btn" onclick="checkAnswer()">解答</button>
                 </div>
 
-                <!-- 問い4用の2枠解答欄 -->
                 <div id="dual-answer-box" class="answer-box hidden">
                     <div class="dual-answer-box">
-                        [ <input type="text" id="user-answer-1" class="dual-input" maxlength="1"> ] と 
-                        [ <input type="text" id="user-answer-2" class="dual-input" maxlength="1"> ]
+                        <select id="user-answer-1" class="dual-input">
+                            <option value="-" selected disabled>-</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                        </select>
+                        <span style="color:white; font-size: 11px;"> と </span>
+                        <select id="user-answer-2" class="dual-input">
+                            <option value="-" selected disabled>-</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                        </select>
                     </div>
                     <button class="answer-btn" onclick="checkAnswer()">解答</button>
                 </div>
@@ -652,7 +664,6 @@
                 lines: [
                     "<div style='font-size:10.5px; margin-bottom:8px;'>漢字1文字で答えなさい。</div>",
                     `<div style="display:flex; justify-content:center; align-items:center; gap:12px; font-size:12px; width:100%;">
-                        <!-- 左ブロック（中心から派生） -->
                         <div style="display:grid; grid-template-columns:1em 1em 1em 1em 1em; gap:2px; text-align:center; align-items:center;">
                             <div></div><div></div><div>像</div><div></div><div></div>
                             <div></div><div></div><div style="font-size:10px;">↑</div><div></div><div></div>
@@ -660,9 +671,7 @@
                             <div></div><div></div><div style="font-size:10px;">↓</div><div></div><div></div>
                             <div></div><div></div><div>臓</div><div></div><div></div>
                         </div>
-                        <!-- 中央の点線 -->
                         <div style="border-left:1px dashed rgba(255,255,255,0.5); height:65px;"></div>
-                        <!-- 右ブロック（引退・早退など） -->
                         <div style="display:grid; grid-template-columns:1em 1em 1em 1em 1em; gap:2px; text-align:center; align-items:center;">
                             <div></div><div></div><div>引</div><div></div><div></div>
                             <div></div><div></div><div style="font-size:10px;">↓</div><div></div><div></div>
@@ -704,7 +713,7 @@
                     </div>`
                 ],
                 answers: ["人称代名詞", "代名詞", "人称", "人代名詞"],
-                placeholder: "漢字・名詞で入力",
+                placeholder: "漢字で入力", // 変更箇所
                 isDual: false
             },
             4: {
@@ -712,51 +721,47 @@
                 info: "★☆☆☆☆ / 知識必要",
                 isCustom: true,
                 lines: [
-                    `<div style="display: flex; justify-content: center; gap: 40px; margin-top: 2px;">
-                        <div style="display: flex; flex-direction: column; align-items: center; position: relative;">
-                            <div style="font-size: 28px; position: relative; line-height: 1;">
-                                末
-                                <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
-                                   <ellipse cx="50%" cy="28%" rx="45%" ry="15%" fill="none" stroke="#66cc66" stroke-width="1.5" />
-                                </svg>
-                            </div>
+                    `<div style="display: flex; justify-content: center; gap: 40px; margin-top: 8px;">
+                        <!-- 左の文字（未/末 の曖昧な表現） -->
+                        <div style="display: flex; flex-direction: column; align-items: center;">
+                            <svg width="45" height="45" viewBox="0 0 40 40" style="display: block; margin-bottom: 4px; overflow: visible;">
+                                <line x1="8" y1="12" x2="32" y2="12" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                                <line x1="8" y1="20" x2="32" y2="20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                                <line x1="20" y1="5" x2="20" y2="33" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M 20 20 Q 14 27 8 32" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                <path d="M 20 20 Q 26 27 32 32" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                
+                                <ellipse cx="20" cy="12" rx="14" ry="4" fill="none" stroke="#66cc66" stroke-width="1.2" />
+                            </svg>
                             <div style="display: flex; width: 50px; justify-content: space-between; margin-top: 0px; font-size: 12px;">
                                 <span>↙</span>
                                 <span>↘</span>
                             </div>
-                            <div style="display: flex; width: 60px; justify-content: space-between; font-size: 10px; margin-top: -2px;">
-                                <span style="color: #66cc66;">A<span style="font-size: 7px;">(未)</span></span>
-                                <span style="color: #66cc66;">B<span style="font-size: 7px;">(末)</span></span>
+                            <div style="display: flex; width: 50px; justify-content: space-between; font-size: 11px; margin-top: 2px;">
+                                <span style="color: #ffffff;">A</span>
+                                <span style="color: #ffffff;">B</span>
                             </div>
                         </div>
-                        <div style="display: flex; flex-direction: column; align-items: center; position: relative;">
-                            <div style="font-size: 28px; position: relative; line-height: 1;">
-                                巳
-                                <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
-                                   <ellipse cx="30%" cy="30%" rx="25%" ry="18%" fill="none" stroke="#66cc66" stroke-width="1.5" />
-                                </svg>
-                            </div>
+                        <!-- 右の文字（已/巳 の曖昧な表現） -->
+                        <div style="display: flex; flex-direction: column; align-items: center;">
+                            <svg width="45" height="45" viewBox="0 0 40 40" style="display: block; margin-bottom: 4px; overflow: visible;">
+                                <path d="M 12 12 L 28 12 L 28 22 L 12 22 L 12 32 L 30 32" stroke="white" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+                                <line x1="30" y1="32" x2="30" y2="28" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                                <line x1="12" y1="22" x2="12" y2="12.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                                
+                                <ellipse cx="12" cy="12.5" rx="5" ry="5" fill="none" stroke="#66cc66" stroke-width="1.2" />
+                            </svg>
                             <div style="display: flex; width: 50px; justify-content: space-between; margin-top: 0px; font-size: 12px;">
                                 <span>↙</span>
                                 <span>↘</span>
                             </div>
-                            <div style="display: flex; width: 60px; justify-content: space-between; font-size: 10px; margin-top: -2px;">
-                                <span style="color: #66cc66;">C<span style="font-size: 7px;">(己)</span></span>
-                                <span style="color: #66cc66;">D<span style="font-size: 7px;">(巳)</span></span>
+                            <div style="display: flex; width: 50px; justify-content: space-between; font-size: 11px; margin-top: 2px;">
+                                <span style="color: #ffffff;">C</span>
+                                <span style="color: #ffffff;">D</span>
                             </div>
                         </div>
-                    </div>
-                    <div style="margin-top: 12px; border: 1px solid rgba(255,255,255,0.7); padding: 5px 8px; font-size: 9.5px; text-align: left; border-radius: 4px; position: relative; line-height: 1.5; background: rgba(0,0,0,0.5);">
-                        AとDは十二支に含まれる。<br>
-                        このとき、意味が対になるのは？
-                        <div style="position: absolute; top: -5px; left: 15px; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 5px solid rgba(255,255,255,0.7);"></div>
-                        <div style="position: absolute; top: -3px; left: 15px; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 5px solid #060910;"></div>
-                    </div>
-                    <div style="font-size: 9.5px; margin-top: 8px;">
-                        ⬜︎ と ⬜︎ （⬜︎の中に入れるABCDを選択）
                     </div>`
                 ],
-                // AとCの組み合わせ（順不同）
                 answers: [["A", "C"], ["C", "A"]],
                 isDual: true
             }
@@ -830,12 +835,6 @@
                 if (e.key === 'Enter') {
                     checkAnswer();
                 }
-            });
-            document.getElementById('user-answer-1').addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') checkAnswer();
-            });
-            document.getElementById('user-answer-2').addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') checkAnswer();
             });
         });
 
@@ -1076,8 +1075,8 @@
             if (p.isDual) {
                 document.getElementById('single-answer-box').classList.add('hidden');
                 document.getElementById('dual-answer-box').classList.remove('hidden');
-                document.getElementById('user-answer-1').value = "";
-                document.getElementById('user-answer-2').value = "";
+                document.getElementById('user-answer-1').value = "-";
+                document.getElementById('user-answer-2').value = "-";
             } else {
                 document.getElementById('single-answer-box').classList.remove('hidden');
                 document.getElementById('dual-answer-box').classList.add('hidden');
@@ -1134,9 +1133,9 @@
             let isCorrect = false;
 
             if (p.isDual) {
-                let ans1 = document.getElementById('user-answer-1').value.trim().toUpperCase();
-                let ans2 = document.getElementById('user-answer-2').value.trim().toUpperCase();
-                if (!ans1 || !ans2) return;
+                let ans1 = document.getElementById('user-answer-1').value;
+                let ans2 = document.getElementById('user-answer-2').value;
+                if (!ans1 || !ans2 || ans1 === "-" || ans2 === "-") return;
 
                 isCorrect = p.answers.some(correctPair => {
                     return (correctPair[0] === ans1 && correctPair[1] === ans2) || 
