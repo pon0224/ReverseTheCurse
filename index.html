@@ -37,6 +37,7 @@
             overflow: hidden;
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
             border-radius: 4px;
+            background-color: #000;
         }
 
         .bg-wrapper {
@@ -60,7 +61,7 @@
             image-rendering: crisp-edges;
         }
 
-        /* 月のスタイル（ゲーム開始後の右上位置を基準にする） */
+        /* 月のスタイル（最初から確実に表示） */
         .moon-image {
             position: absolute;
             width: 22%;
@@ -70,15 +71,11 @@
             image-rendering: pixelated;
             image-rendering: crisp-edges;
             pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .moon-image.show {
             opacity: 1;
+            z-index: 1;
         }
 
-        /* フェードイン・アウト用の暗転レイヤー（初期状態で真っ黒に覆っておく） */
+        /* フェードイン・アウト用の暗転レイヤー（初期状態は透明＝ゲーム画面が見える状態） */
         #fade-overlay {
             position: absolute;
             top: 0;
@@ -86,14 +83,10 @@
             width: 100%;
             height: 100%;
             background-color: #000;
-            opacity: 1;
+            opacity: 0;
             pointer-events: none;
             transition: opacity 0.6s ease;
             z-index: 10;
-        }
-
-        #fade-overlay.fade-out {
-            opacity: 0;
         }
 
         #fade-overlay.fade-in {
@@ -116,8 +109,8 @@
             box-sizing: border-box;
             text-align: center;
             opacity: 0;
-            transition: opacity 0.6s ease;
             pointer-events: none;
+            transition: opacity 0.6s ease;
         }
 
         #notice-screen.show {
@@ -474,11 +467,9 @@
 
     <div id="game-container">
         <div class="bg-wrapper">
-            <!-- 最初から背景2をセット -->
             <img src="images/background-2.png" alt="背景" class="bg-image" id="bg-element">
         </div>
-        <!-- 月も最初から表示用クラスをつけておく -->
-        <img src="images/moon.png" alt="月" class="moon-image show" id="moon-element">
+        <img src="images/moon.png" alt="月" class="moon-image" id="moon-element">
         
         <div id="fade-overlay"></div>
 
@@ -649,11 +640,9 @@
         function startGame() {
             document.getElementById('title-screen').classList.add('hidden');
             
-            // 注意事項画面をフェード表示
             const noticeScreen = document.getElementById('notice-screen');
             noticeScreen.classList.add('show');
 
-            // 4.5秒後に自動で注意事項を閉じ、暗転フェードへ進む
             if (noticeTimer) clearTimeout(noticeTimer);
             noticeTimer = setTimeout(() => {
                 closeNotice();
@@ -667,7 +656,6 @@
             const fade = document.getElementById('fade-overlay');
             fade.classList.add('fade-in');
 
-            // 暗転しきったタイミング（600ms後）でフェードアウトしてストーリー開始
             setTimeout(() => {
                 fade.classList.remove('fade-in');
 
@@ -706,7 +694,7 @@
             } else if (storyStep === 3) {
                 storyStep = 4;
                 document.getElementById('story-box').classList.remove('show');
-                // ここから次の展開や問題選択などへスムーズに繋げられます
+                // ここから次の展開へ進めることができます
             }
         }
 
