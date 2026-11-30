@@ -61,6 +61,7 @@
             image-rendering: crisp-edges;
         }
 
+        /* 月のスタイル（transitionを無くしてテレポートさせる） */
         .moon-image {
             position: absolute;
             width: 22%;
@@ -71,7 +72,6 @@
             image-rendering: crisp-edges;
             pointer-events: none;
             z-index: 1;
-            transition: all 0.5s ease;
         }
 
         .moon-image.game-started {
@@ -254,7 +254,7 @@
         }
 
         .select-content {
-            width: 85%;
+            width: 90%;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -277,7 +277,7 @@
         .problem-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px;
             justify-content: center;
         }
 
@@ -285,8 +285,8 @@
             background-color: rgba(31, 111, 235, 0.8);
             color: white;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 5px 10px;
-            font-size: clamp(9.5px, 2.3vw, 11.5px);
+            padding: 5px 8px;
+            font-size: clamp(9px, 2.1vw, 11px);
             font-weight: bold;
             border-radius: 4px;
             cursor: pointer;
@@ -299,7 +299,8 @@
         }
 
         .prob-select-btn.cleared {
-            background-color: rgba(110, 118, 129, 0.8);
+            background-color: rgba(110, 118, 129, 0.9) !important;
+            border-color: rgba(255, 255, 255, 0.4);
         }
 
         .problem-content {
@@ -452,6 +453,35 @@
             background-color: rgba(139, 148, 158, 0.9);
         }
 
+        /* 本問題用のページ送り矢印ボタン（◁ / ▷） */
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(11, 15, 25, 0.7);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 6px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            z-index: 5;
+            transition: background-color 0.2s;
+        }
+
+        .nav-arrow:hover {
+            background: rgba(31, 111, 235, 0.9);
+        }
+
+        #prev-arrow {
+            left: 8px;
+        }
+
+        #next-arrow {
+            right: 8px;
+        }
+
         @keyframes shake {
             0% { transform: translateX(0); }
             20% { transform: translateX(-4px); }
@@ -498,7 +528,6 @@
                     <button class="menu-btn" onclick="postX()">Xにポスト</button>
                 </div>
             </div>
-            <!-- 先行問題ボタン -->
             <button class="extra-btn" onclick="openProblemSelect()">先行問題</button>
         </div>
 
@@ -508,15 +537,20 @@
             <div class="select-content">
                 <div class="select-title">先行問題を選択してください</div>
                 <div class="problem-list">
-                    <button class="prob-select-btn" id="btn-p1" onclick="loadPreviewProblem(1)">問1</button>
-                    <button class="prob-select-btn" id="btn-p2" onclick="loadPreviewProblem(2)">問2</button>
-                    <button class="prob-select-btn" id="btn-p3" onclick="loadPreviewProblem(3)">問3</button>
+                    <button class="prob-select-btn" id="btn-p1" onclick="loadPreviewProblem(1)">先行問題 問1</button>
+                    <button class="prob-select-btn" id="btn-p2" onclick="loadPreviewProblem(2)">先行問題 問2</button>
+                    <button class="prob-select-btn" id="btn-p3" onclick="loadPreviewProblem(3)">先行問題 問3</button>
                 </div>
             </div>
         </div>
 
         <div id="problem-screen" class="screen hidden">
-            <button class="back-btn" onclick="handleBackFromProblem()">戻る</button>
+            <button class="back-btn" onclick="backToSelect()">戻る</button>
+            
+            <!-- 本問題用のページ送りボタン（左右） -->
+            <button id="prev-arrow" class="nav-arrow hidden" onclick="changeMainProblem(-1)">◁</button>
+            <button id="next-arrow" class="nav-arrow hidden" onclick="changeMainProblem(1)">▷</button>
+
             <div id="problem-box" class="problem-content">
                 <div class="problem-header">
                     <span id="prob-title">問1</span>
@@ -541,12 +575,9 @@
         let currentFullText = "";
         let noticeTimer = null;
         
-        // 本問題のクリア状況 (localStorage保存)
         let mainClearedStatus = JSON.parse(localStorage.getItem('rtc_main_cleared')) || { 1: false, 2: false, 3: false, 4: false };
-        // 先行問題のクリア状況 (localStorage保存)
         let previewClearedStatus = JSON.parse(localStorage.getItem('rtc_preview_cleared')) || { 1: false, 2: false, 3: false };
 
-        // 本問題データ（画像より：4問）
         const mainProblems = {
             1: {
                 title: "問1",
@@ -596,10 +627,9 @@
             }
         };
 
-        // 元々の先行問題データ（問1〜問3）
         const previewProblems = {
             1: {
-                title: "先行 問1",
+                title: "先行問題 問1",
                 info: "★★☆☆☆ / 知識必要",
                 lines: [
                     "? に入る単語を答えなさい。",
@@ -611,7 +641,7 @@
                 placeholder: "漢字で入力"
             },
             2: {
-                title: "先行 問2",
+                title: "先行問題 問2",
                 info: "★★★☆☆",
                 lines: [
                     '<span class="small-char-1">⑦</span><span class="small-char-2">①</span>⑦ を答えなさい。',
@@ -622,7 +652,7 @@
                 placeholder: "漢字で入力"
             },
             3: {
-                title: "先行 問3",
+                title: "先行問題 問3",
                 info: "★★★★☆",
                 isCustom: true,
                 lines: [
@@ -707,6 +737,7 @@
 
             setTimeout(() => {
                 document.getElementById('bg-element').src = 'images/background-2.png';
+                // 月をテレポート（即時切り替え）
                 document.getElementById('moon-element').classList.add('game-started');
 
                 fade.classList.remove('fade-in');
@@ -759,7 +790,6 @@
                 void titleBox.offsetWidth;
                 titleBox.classList.add('shake');
             } else {
-                // セーブデータがある場合は続きから（未クリアの最初の問題へ）
                 let targetNum = 1;
                 for (let i = 1; i <= 4; i++) {
                     if (!mainClearedStatus[i]) {
@@ -778,7 +808,6 @@
             window.open(url, '_blank');
         }
 
-        // 先行問題ボタン（専用テスト用）
         function openProblemSelect() {
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('story-box').classList.remove('show');
@@ -796,6 +825,7 @@
             document.getElementById('problem-screen').classList.add('hidden');
             if (mode === 'preview') {
                 document.getElementById('select-screen').classList.remove('hidden');
+                updatePreviewSelectButtons();
             } else {
                 document.getElementById('title-screen').classList.remove('hidden');
             }
@@ -812,7 +842,6 @@
             }
         }
 
-        // 先行問題の個別ロード
         function loadPreviewProblem(num) {
             mode = 'preview';
             currentProblem = num;
@@ -839,6 +868,10 @@
             const probBox = document.getElementById('problem-box');
             const clearedBadge = document.getElementById('cleared-badge');
 
+            // 先行問題画面では左右のページ送り矢印は隠す
+            document.getElementById('prev-arrow').classList.add('hidden');
+            document.getElementById('next-arrow').classList.add('hidden');
+
             if (previewClearedStatus[num]) {
                 probBox.classList.add('cleared-effect');
                 clearedBadge.innerText = "クリア済み";
@@ -852,7 +885,6 @@
             document.getElementById('problem-screen').classList.remove('hidden');
         }
 
-        // 本問題のロード
         function loadProblem(num) {
             mode = 'main';
             currentProblem = num;
@@ -887,17 +919,34 @@
                 clearedBadge.innerText = "";
             }
 
+            // 本問題用のページ送り矢印制御
+            const prevArrow = document.getElementById('prev-arrow');
+            const nextArrow = document.getElementById('next-arrow');
+
+            // 2問目以降は「◁」で戻れる
+            if (currentProblem > 1) {
+                prevArrow.classList.remove('hidden');
+            } else {
+                prevArrow.classList.add('hidden');
+            }
+
+            // 現在の問題がクリア済み、かつ次問がある場合は「▷」を表示
+            if (mainClearedStatus[currentProblem] && currentProblem < 4) {
+                nextArrow.classList.remove('hidden');
+            } else {
+                nextArrow.classList.add('hidden');
+            }
+
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('select-screen').classList.add('hidden');
             document.getElementById('problem-screen').classList.remove('hidden');
         }
 
-        function handleBackFromProblem() {
-            if (mode === 'preview') {
-                backToSelect();
-            } else {
-                // 本問題のプレイ中はタイトルへ戻る
-                backToTitle();
+        // 矢印ボタンによる本問題の切り替え
+        function changeMainProblem(direction) {
+            const nextNum = currentProblem + direction;
+            if (nextNum >= 1 && nextNum <= 4) {
+                loadProblem(nextNum);
             }
         }
 
@@ -928,6 +977,11 @@
                 } else {
                     mainClearedStatus[currentProblem] = true;
                     localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
+
+                    // 本問題でクリアしたら、次問が存在する場合に「▷」を表示させる
+                    if (currentProblem < 4) {
+                        document.getElementById('next-arrow').classList.remove('hidden');
+                    }
                 }
             } else {
                 probTextContainer.classList.remove('shake');
