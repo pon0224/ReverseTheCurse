@@ -546,7 +546,7 @@
             </div>
         </div>
 
-        <!-- リセット確認用カスタムモーダル（最初は非表示） -->
+        <!-- リセット確認用カスタムモーダル -->
         <div id="custom-modal" class="hidden">
             <div class="modal-box">
                 <div class="modal-text">データをリセットしますか？</div>
@@ -605,7 +605,7 @@
                     <button class="answer-btn" onclick="checkAnswer()">解答</button>
                 </div>
 
-                <!-- 問い4用の2枠解答欄（[ ⬜︎ ] と [ ⬜︎ ]） -->
+                <!-- 問い4用の2枠解答欄 -->
                 <div id="dual-answer-box" class="answer-box hidden">
                     <div class="dual-answer-box">
                         [ <input type="text" id="user-answer-1" class="dual-input" maxlength="1"> ] と 
@@ -648,10 +648,29 @@
             2: {
                 title: "問2",
                 info: "★☆☆☆☆",
+                isCustom: true,
                 lines: [
-                    "漢字1文字で答えなさい。",
-                    "中心 → 象 (上：像 / 下：臓)",
-                    "早 → ? (上：引 / 下：嬰 / 右：廃)"
+                    "<div style='font-size:10.5px; margin-bottom:8px;'>漢字1文字で答えなさい。</div>",
+                    `<div style="display:flex; justify-content:center; align-items:center; gap:12px; font-size:12px; width:100%;">
+                        <!-- 左ブロック（中心から派生） -->
+                        <div style="display:grid; grid-template-columns:1em 1em 1em 1em 1em; gap:2px; text-align:center; align-items:center;">
+                            <div></div><div></div><div>像</div><div></div><div></div>
+                            <div></div><div></div><div style="font-size:10px;">↑</div><div></div><div></div>
+                            <div>中</div><div style="font-size:10px;">→</div><div>心</div><div style="font-size:10px;">→</div><div>象</div>
+                            <div></div><div></div><div style="font-size:10px;">↓</div><div></div><div></div>
+                            <div></div><div></div><div>臓</div><div></div><div></div>
+                        </div>
+                        <!-- 中央の点線 -->
+                        <div style="border-left:1px dashed rgba(255,255,255,0.5); height:65px;"></div>
+                        <!-- 右ブロック（引退・早退など） -->
+                        <div style="display:grid; grid-template-columns:1em 1em 1em 1em 1em; gap:2px; text-align:center; align-items:center;">
+                            <div></div><div></div><div>引</div><div></div><div></div>
+                            <div></div><div></div><div style="font-size:10px;">↓</div><div></div><div></div>
+                            <div>早</div><div style="font-size:10px;">→</div><div>？</div><div style="font-size:10px;">→</div><div>廃</div>
+                            <div></div><div></div><div style="font-size:10px;">↓</div><div></div><div></div>
+                            <div></div><div></div><div>嬰</div><div></div><div></div>
+                        </div>
+                    </div>`
                 ],
                 answers: ["退"],
                 placeholder: "漢字で入力",
@@ -660,10 +679,29 @@
             3: {
                 title: "問3",
                 info: "★★☆☆☆ / 知識必要",
+                isCustom: true,
                 lines: [
-                    "「ジョンソン」が「なし」に入るとき、",
-                    "「ある」側に共通する特徴は？",
-                    "<div style='font-size:8.5px; margin-top:2px; line-height:1.2; opacity:0.9;'>【ある】カフェオレ / 月見 / 大木<br>【なし】塩パン / 斜陽 / 小枝</div>"
+                    `<div style="width: 150px; margin: 0 auto; font-size: 13px;">
+                       <div style="display: flex; border-bottom: 1px solid white; padding-bottom: 4px; margin-bottom: 6px;">
+                           <div style="flex: 1; text-align: center; border-right: 1px solid white;">ある</div>
+                           <div style="flex: 1; text-align: center;">なし</div>
+                       </div>
+                       <div style="display: flex;">
+                           <div style="flex: 1; text-align: center; border-right: 1px solid white; display:flex; flex-direction:column; gap:4px;">
+                               <div>カフェオレ</div>
+                               <div>月見</div>
+                               <div>大木</div>
+                           </div>
+                           <div style="flex: 1; text-align: center; display:flex; flex-direction:column; gap:4px;">
+                               <div>塩パン</div>
+                               <div>斜陽</div>
+                               <div>小枝</div>
+                           </div>
+                       </div>
+                    </div>
+                    <div style="margin-top: 14px; font-size: 10.5px; line-height: 1.4;">
+                        「ジョンソン」が「なし」に入るとき、<br>「ある」に共通するのは？
+                    </div>`
                 ],
                 answers: ["人称代名詞", "代名詞", "人称", "人代名詞"],
                 placeholder: "漢字・名詞で入力",
@@ -674,9 +712,49 @@
                 info: "★☆☆☆☆ / 知識必要",
                 isCustom: true,
                 lines: [
-                    "次のうち、意味が対になるのはどれとどれ？",
-                    "<div style='font-size:9px; margin-top:3px; line-height:1.3;'>「末」→ A, B<br>「巳」→ C, D<br><span style='font-size:8px; opacity:0.8;'>※AとDは十二支に含まれる</span></div>",
-                    "<div style='font-size:8px; margin-top:2px;'>⬜︎ と ⬜︎ の中に入れるアルファベットを選択</div>"
+                    `<div style="display: flex; justify-content: center; gap: 40px; margin-top: 2px;">
+                        <div style="display: flex; flex-direction: column; align-items: center; position: relative;">
+                            <div style="font-size: 28px; position: relative; line-height: 1;">
+                                末
+                                <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+                                   <ellipse cx="50%" cy="28%" rx="45%" ry="15%" fill="none" stroke="#66cc66" stroke-width="1.5" />
+                                </svg>
+                            </div>
+                            <div style="display: flex; width: 50px; justify-content: space-between; margin-top: 0px; font-size: 12px;">
+                                <span>↙</span>
+                                <span>↘</span>
+                            </div>
+                            <div style="display: flex; width: 60px; justify-content: space-between; font-size: 10px; margin-top: -2px;">
+                                <span style="color: #66cc66;">A<span style="font-size: 7px;">(未)</span></span>
+                                <span style="color: #66cc66;">B<span style="font-size: 7px;">(末)</span></span>
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; position: relative;">
+                            <div style="font-size: 28px; position: relative; line-height: 1;">
+                                巳
+                                <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+                                   <ellipse cx="30%" cy="30%" rx="25%" ry="18%" fill="none" stroke="#66cc66" stroke-width="1.5" />
+                                </svg>
+                            </div>
+                            <div style="display: flex; width: 50px; justify-content: space-between; margin-top: 0px; font-size: 12px;">
+                                <span>↙</span>
+                                <span>↘</span>
+                            </div>
+                            <div style="display: flex; width: 60px; justify-content: space-between; font-size: 10px; margin-top: -2px;">
+                                <span style="color: #66cc66;">C<span style="font-size: 7px;">(己)</span></span>
+                                <span style="color: #66cc66;">D<span style="font-size: 7px;">(巳)</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 12px; border: 1px solid rgba(255,255,255,0.7); padding: 5px 8px; font-size: 9.5px; text-align: left; border-radius: 4px; position: relative; line-height: 1.5; background: rgba(0,0,0,0.5);">
+                        AとDは十二支に含まれる。<br>
+                        このとき、意味が対になるのは？
+                        <div style="position: absolute; top: -5px; left: 15px; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 5px solid rgba(255,255,255,0.7);"></div>
+                        <div style="position: absolute; top: -3px; left: 15px; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 5px solid #060910;"></div>
+                    </div>
+                    <div style="font-size: 9.5px; margin-top: 8px;">
+                        ⬜︎ と ⬜︎ （⬜︎の中に入れるABCDを選択）
+                    </div>`
                 ],
                 // AとCの組み合わせ（順不同）
                 answers: [["A", "C"], ["C", "A"]],
@@ -784,14 +862,12 @@
         function startGame() {
             const hasMainData = Object.values(mainClearedStatus).some(Boolean);
             if (hasMainData) {
-                // アラートの代わりにカスタムモーダルを表示
                 document.getElementById('custom-modal').classList.remove('hidden');
                 return;
             }
             proceedStartGame();
         }
 
-        // カスタム確認モーダルの選択処理
         function confirmReset(isYes) {
             document.getElementById('custom-modal').classList.add('hidden');
             if (isYes) {
@@ -799,7 +875,6 @@
                 localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
                 proceedStartGame();
             }
-            // 「いいえ」の場合は何もしない
         }
 
         function proceedStartGame() {
@@ -876,7 +951,6 @@
                 void titleBox.offsetWidth;
                 titleBox.classList.add('shake');
             } else {
-                // 「つづきから」を押した時も背景2に確実に切り替える
                 document.getElementById('bg-element').src = 'images/background-2.png';
                 document.getElementById('moon-element').classList.add('game-started');
 
@@ -892,7 +966,6 @@
         }
 
         function postX() {
-            // 本問題(4問) + 先行問題(3問) = 合計7問から解けた数を計算
             const mainSolved = Object.values(mainClearedStatus).filter(Boolean).length;
             const previewSolved = Object.values(previewClearedStatus).filter(Boolean).length;
             const totalSolved = mainSolved + previewSolved;
@@ -921,7 +994,6 @@
                 document.getElementById('select-screen').classList.remove('hidden');
                 updatePreviewSelectButtons();
             } else {
-                // 本問題のバック時は背景1・通常月へ戻す
                 document.getElementById('bg-element').src = 'images/background-1.png';
                 document.getElementById('moon-element').classList.remove('game-started');
                 document.getElementById('title-screen').classList.remove('hidden');
@@ -956,7 +1028,6 @@
             }
             document.getElementById('prob-text-container').innerHTML = html;
             
-            // 2枠解答欄を隠し、1枠解答欄を表示
             document.getElementById('single-answer-box').classList.remove('hidden');
             document.getElementById('dual-answer-box').classList.add('hidden');
 
@@ -1002,7 +1073,6 @@
             }
             document.getElementById('prob-text-container').innerHTML = html;
             
-            // 問い4（isDual）の場合は2枠解答欄に切り替え
             if (p.isDual) {
                 document.getElementById('single-answer-box').classList.add('hidden');
                 document.getElementById('dual-answer-box').classList.remove('hidden');
@@ -1068,7 +1138,6 @@
                 let ans2 = document.getElementById('user-answer-2').value.trim().toUpperCase();
                 if (!ans1 || !ans2) return;
 
-                // 順不同で一致するかチェック
                 isCorrect = p.answers.some(correctPair => {
                     return (correctPair[0] === ans1 && correctPair[1] === ans2) || 
                            (correctPair[0] === ans2 && correctPair[1] === ans1);
