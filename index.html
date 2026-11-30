@@ -61,7 +61,6 @@
             image-rendering: crisp-edges;
         }
 
-        /* 月のスタイル（transitionを無くしてテレポートさせる） */
         .moon-image {
             position: absolute;
             width: 22%;
@@ -453,7 +452,6 @@
             background-color: rgba(139, 148, 158, 0.9);
         }
 
-        /* 本問題用のページ送り矢印ボタン（◁ / ▷） */
         .nav-arrow {
             position: absolute;
             top: 50%;
@@ -531,7 +529,6 @@
             <button class="extra-btn" onclick="openProblemSelect()">先行問題</button>
         </div>
 
-        <!-- 先行問題専用の選択画面 -->
         <div id="select-screen" class="screen hidden">
             <button class="back-btn" onclick="backToTitle()">タイトルへ戻る</button>
             <div class="select-content">
@@ -547,7 +544,6 @@
         <div id="problem-screen" class="screen hidden">
             <button class="back-btn" onclick="backToSelect()">戻る</button>
             
-            <!-- 本問題用のページ送りボタン（左右） -->
             <button id="prev-arrow" class="nav-arrow hidden" onclick="changeMainProblem(-1)">◁</button>
             <button id="next-arrow" class="nav-arrow hidden" onclick="changeMainProblem(1)">▷</button>
 
@@ -568,7 +564,7 @@
 
     <script>
         let currentProblem = 1;
-        let mode = 'main'; // 'main' (本問題) または 'preview' (先行問題)
+        let mode = 'main'; 
         let storyStep = 0; 
         let typingTimer = null;
         let isTyping = false;
@@ -716,6 +712,17 @@
         }
 
         function startGame() {
+            // 本問題のデータがあるかチェック
+            const hasMainData = Object.values(mainClearedStatus).some(Boolean);
+            if (hasMainData) {
+                if (!confirm("データをリセットしますか？")) {
+                    return; // 「いいえ」なら何もしない
+                }
+                // 「はい」なら本問題のデータのみリセット
+                mainClearedStatus = { 1: false, 2: false, 3: false, 4: false };
+                localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
+            }
+
             mode = 'main';
             document.getElementById('title-screen').classList.add('hidden');
             
@@ -737,7 +744,6 @@
 
             setTimeout(() => {
                 document.getElementById('bg-element').src = 'images/background-2.png';
-                // 月をテレポート（即時切り替え）
                 document.getElementById('moon-element').classList.add('game-started');
 
                 fade.classList.remove('fade-in');
@@ -773,7 +779,8 @@
                 typeText("月の光に導かれ、ここにやってきた。");
             } else if (storyStep === 2) {
                 storyStep = 3;
-                typeText("足元を見ると、何かが書かれていた紙が落ちていた。");
+                // テキストを「落ちていた」に修正
+                typeText("足元を見ると、何かが書かれた紙が落ちていた。");
             } else if (storyStep === 3) {
                 storyStep = 4;
                 document.getElementById('story-box').classList.remove('show');
@@ -868,7 +875,6 @@
             const probBox = document.getElementById('problem-box');
             const clearedBadge = document.getElementById('cleared-badge');
 
-            // 先行問題画面では左右のページ送り矢印は隠す
             document.getElementById('prev-arrow').classList.add('hidden');
             document.getElementById('next-arrow').classList.add('hidden');
 
@@ -919,18 +925,15 @@
                 clearedBadge.innerText = "";
             }
 
-            // 本問題用のページ送り矢印制御
             const prevArrow = document.getElementById('prev-arrow');
             const nextArrow = document.getElementById('next-arrow');
 
-            // 2問目以降は「◁」で戻れる
             if (currentProblem > 1) {
                 prevArrow.classList.remove('hidden');
             } else {
                 prevArrow.classList.add('hidden');
             }
 
-            // 現在の問題がクリア済み、かつ次問がある場合は「▷」を表示
             if (mainClearedStatus[currentProblem] && currentProblem < 4) {
                 nextArrow.classList.remove('hidden');
             } else {
@@ -942,7 +945,6 @@
             document.getElementById('problem-screen').classList.remove('hidden');
         }
 
-        // 矢印ボタンによる本問題の切り替え
         function changeMainProblem(direction) {
             const nextNum = currentProblem + direction;
             if (nextNum >= 1 && nextNum <= 4) {
@@ -978,7 +980,6 @@
                     mainClearedStatus[currentProblem] = true;
                     localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
 
-                    // 本問題でクリアしたら、次問が存在する場合に「▷」を表示させる
                     if (currentProblem < 4) {
                         document.getElementById('next-arrow').classList.remove('hidden');
                     }
