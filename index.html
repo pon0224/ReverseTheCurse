@@ -94,7 +94,7 @@
             opacity: 1;
         }
 
-        /* 注意事項表示用の画面（暗転時） */
+        /* 注意事項表示用の画面（暗転時・読みやすいよう改行と行間を調整） */
         #notice-screen {
             position: absolute;
             top: 0;
@@ -106,7 +106,6 @@
             justify-content: center;
             align-items: center;
             z-index: 15;
-            cursor: pointer;
             padding: 15px;
             box-sizing: border-box;
             text-align: center;
@@ -114,16 +113,9 @@
 
         .notice-text {
             color: #ffffff;
-            font-size: clamp(8.5px, 2.3vw, 11px);
-            line-height: 1.6;
+            font-size: clamp(8px, 2.1vw, 10.5px);
+            line-height: 1.7;
             letter-spacing: 0.3px;
-        }
-
-        .notice-sub {
-            font-size: 0.8em;
-            opacity: 0.6;
-            margin-top: 10px;
-            display: block;
         }
 
         /* ストーリー用メッセージウィンドウ */
@@ -475,11 +467,12 @@
         
         <div id="fade-overlay"></div>
 
-        <!-- 注意事項表示画面（暗転時） -->
-        <div id="notice-screen" class="hidden" onclick="closeNotice()">
+        <!-- 注意事項表示画面（読みやすく改行し、自動で次へ進む） -->
+        <div id="notice-screen" class="hidden">
             <div class="notice-text">
-                この作品はフィクションであり、ユリイ・カノン様の楽曲からインスピレーションを得て制作された二次創作ですが、ユリイ・カノン様の楽曲にて展開されているストーリーとは無関係です。
-                <span class="notice-sub">（画面をクリックして進む）</span>
+                この作品はフィクションであり、<br>
+                ユリイ・カノン様の楽曲からインスピレーションを得て制作された二次創作ですが、<br>
+                ユリイ・カノン様の楽曲にて展開されているストーリーとは無関係です。
             </div>
         </div>
 
@@ -498,7 +491,6 @@
                     <button class="menu-btn" onclick="postX()">Xにポスト</button>
                 </div>
             </div>
-            <!-- 右下のボタン名を「先行問題」に変更 -->
             <button class="extra-btn" onclick="openProblemSelect()">先行問題</button>
         </div>
 
@@ -537,6 +529,7 @@
         let typingTimer = null;
         let isTyping = false;
         let currentFullText = "";
+        let noticeTimer = null;
         const clearedStatus = { 1: false, 2: false, 3: false };
 
         const problems = {
@@ -641,18 +634,27 @@
         function startGame() {
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('notice-screen').classList.remove('hidden');
+
+            // 約6秒後に自動で注意事項から次のシーン（暗転〜背景切替）へ進む
+            if (noticeTimer) clearTimeout(noticeTimer);
+            noticeTimer = setTimeout(() => {
+                closeNotice();
+            }, 6000);
         }
 
         function closeNotice() {
+            if (noticeTimer) clearTimeout(noticeTimer);
             document.getElementById('notice-screen').classList.add('hidden');
 
             const fade = document.getElementById('fade-overlay');
             fade.classList.add('fade-in');
 
+            // 暗転しきったタイミング（600ms後）で裏側の背景と月を切り替える
             setTimeout(() => {
                 document.getElementById('bg-element').src = 'images/background-2.png';
                 document.getElementById('moon-element').classList.add('game-started');
 
+                // 背景が変わったあとにフェードアウト
                 fade.classList.remove('fade-in');
 
                 setTimeout(() => {
@@ -664,7 +666,6 @@
             }, 600);
         }
 
-        // ストーリーの会話進行（3段階に拡張）
         function advanceStory() {
             if (isTyping) {
                 clearInterval(typingTimer);
