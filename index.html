@@ -880,6 +880,21 @@
                     checkAnswer();
                 }
             });
+
+            window.addEventListener('keydown', (e) => {
+                if (document.getElementById('problem-screen').classList.contains('hidden')) return;
+                if (mode === 'main') {
+                    if (e.key === 'ArrowLeft') {
+                        if (currentProblem > 1) {
+                            loadProblem(currentProblem - 1);
+                        }
+                    } else if (e.key === 'ArrowRight') {
+                        if (mainClearedStatus[currentProblem] && currentProblem < 4) {
+                            loadProblem(currentProblem + 1);
+                        }
+                    }
+                }
+            });
         });
 
         function typeText(text) {
@@ -983,15 +998,16 @@
                 storyStep = 3;
                 typeText("足元を見ると、何かが書かれた紙が落ちていた。");
             } else if (storyStep === 3) {
-                storyStep = 4;
-                typeText("なんでこんなところに謎解きが落ちてるの？");
-            } else if (storyStep === 4) {
-                storyStep = 5;
-                typeText("続きがある…");
-            } else if (storyStep === 5) {
-                storyStep = 6;
+                storyStep = 0;
                 document.getElementById('story-box').classList.remove('show');
                 loadProblem(1);
+            } else if (storyStep === 10) {
+                storyStep = 11;
+                typeText("続きがある…");
+            } else if (storyStep === 11) {
+                storyStep = 0;
+                document.getElementById('story-box').classList.remove('show');
+                document.getElementById('title-screen').classList.remove('hidden');
             }
         }
 
@@ -1258,6 +1274,15 @@
 
                     if (currentProblem < 4) {
                         document.getElementById('next-arrow').classList.remove('hidden');
+                    }
+
+                    if (currentProblem === 4) {
+                        setTimeout(() => {
+                            document.getElementById('problem-screen').classList.add('hidden');
+                            storyStep = 10;
+                            document.getElementById('story-box').classList.add('show');
+                            typeText("なんでこんなところに謎解きが落ちてるの？");
+                        }, 1000);
                     }
                 }
             } else {
