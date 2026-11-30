@@ -302,13 +302,6 @@
             background-color: rgba(110, 118, 129, 0.8);
         }
 
-        .prob-select-btn.locked {
-            background-color: rgba(40, 40, 40, 0.5);
-            color: #777;
-            border-color: rgba(255, 255, 255, 0.1);
-            cursor: not-allowed;
-        }
-
         .problem-content {
             width: 88%;
             display: flex;
@@ -354,6 +347,52 @@
 
         .riddle-row {
             letter-spacing: 0.5px;
+        }
+
+        .small-char-1, .small-char-2 {
+            font-size: 0.68em;
+            position: relative;
+            top: -1.5px;
+        }
+
+        .q3-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            gap: 15px;
+            margin-top: 4px;
+        }
+
+        .q3-left {
+            position: relative;
+            width: 105px;
+            height: 85px;
+            font-size: 11px;
+        }
+
+        .q3-right {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 4px 6px;
+            border-radius: 4px;
+            font-size: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            text-align: left;
+        }
+
+        .q3-notes {
+            line-height: 1.15;
+        }
+
+        .q3-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 2px;
         }
 
         .answer-box {
@@ -459,22 +498,25 @@
                     <button class="menu-btn" onclick="postX()">Xにポスト</button>
                 </div>
             </div>
-            <!-- 先行問題ボタン（専用テスト用） -->
+            <!-- 先行問題ボタン -->
             <button class="extra-btn" onclick="openProblemSelect()">先行問題</button>
         </div>
 
+        <!-- 先行問題専用の選択画面 -->
         <div id="select-screen" class="screen hidden">
             <button class="back-btn" onclick="backToTitle()">タイトルへ戻る</button>
             <div class="select-content">
                 <div class="select-title">先行問題を選択してください</div>
-                <div class="problem-list" id="problem-list-container">
-                    <!-- 動的にボタン生成 -->
+                <div class="problem-list">
+                    <button class="prob-select-btn" id="btn-p1" onclick="loadPreviewProblem(1)">問1</button>
+                    <button class="prob-select-btn" id="btn-p2" onclick="loadPreviewProblem(2)">問2</button>
+                    <button class="prob-select-btn" id="btn-p3" onclick="loadPreviewProblem(3)">問3</button>
                 </div>
             </div>
         </div>
 
         <div id="problem-screen" class="screen hidden">
-            <button class="back-btn" onclick="backToSelect()">問題選択へ戻る</button>
+            <button class="back-btn" onclick="handleBackFromProblem()">戻る</button>
             <div id="problem-box" class="problem-content">
                 <div class="problem-header">
                     <span id="prob-title">問1</span>
@@ -492,20 +534,23 @@
 
     <script>
         let currentProblem = 1;
+        let mode = 'main'; // 'main' (本問題) または 'preview' (先行問題)
         let storyStep = 0; 
         let typingTimer = null;
         let isTyping = false;
         let currentFullText = "";
         let noticeTimer = null;
         
-        // クリア状況（4問分）
-        const clearedStatus = { 1: false, 2: false, 3: false, 4: false };
+        // 本問題のクリア状況 (localStorage保存)
+        let mainClearedStatus = JSON.parse(localStorage.getItem('rtc_main_cleared')) || { 1: false, 2: false, 3: false, 4: false };
+        // 先行問題のクリア状況 (localStorage保存)
+        let previewClearedStatus = JSON.parse(localStorage.getItem('rtc_preview_cleared')) || { 1: false, 2: false, 3: false };
 
-        // 4問の定義（画像に基づく難易度・問題内容）
-        const problems = {
+        // 本問題データ（画像より：4問）
+        const mainProblems = {
             1: {
                 title: "問1",
-                info: "★★☆☆☆", // 難度2
+                info: "★★☆☆☆",
                 lines: [
                     "? に入る文字をひらがなで答えなさい。",
                     "鉄 → 血",
@@ -517,7 +562,7 @@
             },
             2: {
                 title: "問2",
-                info: "★☆☆☆☆", // 難度1
+                info: "★☆☆☆☆",
                 lines: [
                     "漢字1文字で答えなさい。",
                     "中心 → 象 (上：像 / 下：臓)",
@@ -528,7 +573,7 @@
             },
             3: {
                 title: "問3",
-                info: "★★☆☆☆ / 知識必要", // 難度2（知識必要）
+                info: "★★☆☆☆ / 知識必要",
                 lines: [
                     "「ジョンソン」が「なし」に入るとき、",
                     "「ある」側に共通する特徴は？",
@@ -539,7 +584,7 @@
             },
             4: {
                 title: "問4",
-                info: "★☆☆☆☆ / 知識必要", // 難度1（知識必要）
+                info: "★☆☆☆☆ / 知識必要",
                 isCustom: true,
                 lines: [
                     "次のうち、意味が対になるのはどれとどれ？",
@@ -548,6 +593,67 @@
                 ],
                 answers: ["AC", "A,C", "CA", "C,A", "AとC", "CとA"],
                 placeholder: "例: AC"
+            }
+        };
+
+        // 元々の先行問題データ（問1〜問3）
+        const previewProblems = {
+            1: {
+                title: "先行 問1",
+                info: "★★☆☆☆ / 知識必要",
+                lines: [
+                    "? に入る単語を答えなさい。",
+                    "影 → 冥界",
+                    "範囲 → 怒り",
+                    "? → 地球"
+                ],
+                answers: ["心臓", "心"],
+                placeholder: "漢字で入力"
+            },
+            2: {
+                title: "先行 問2",
+                info: "★★★☆☆",
+                lines: [
+                    '<span class="small-char-1">⑦</span><span class="small-char-2">①</span>⑦ を答えなさい。',
+                    "③は②をけし、④は②でもえる。",
+                    "⑥に④をうえて、③をやるとそだつ。"
+                ],
+                answers: ["明日"],
+                placeholder: "漢字で入力"
+            },
+            3: {
+                title: "先行 問3",
+                info: "★★★★☆",
+                isCustom: true,
+                lines: [
+                    "? に入る単語を答えなさい。",
+                    `
+                    <div class="q3-wrapper" style="display:flex; justify-content:center; align-items:center; width:100%; gap:10px; margin-top:2px;">
+                        <div class="q3-left" style="position:relative; width:90px; height:75px; font-size:10px;">
+                            <div style="position: absolute; top: 28px; left: -4px; font-weight: bold;">?</div>
+                            <svg style="position: absolute; top: 0; left: 0; width: 35px; height: 75px; overflow: visible;">
+                                <path d="M 30 64 L 6 64 L 6 6 L 20 6" fill="none" stroke="white" stroke-width="1.2"/>
+                                <polygon points="17,3 23,6 17,9" fill="white"/>
+                            </svg>
+                            <div style="position: absolute; top: 0px; left: 24px;">①〇〇</div>
+                            <div style="position: absolute; top: 28px; left: 32px;">①</div>
+                            <div style="position: absolute; top: 58px; left: 32px;">②</div>
+                            <div style="position: absolute; top: 22px; left: 48px; transform: rotate(-20deg);">↔</div>
+                            <div style="position: absolute; top: 35px; left: 45px; font-size: 7px; transform: rotate(15deg);">--×--</div>
+                            <div style="position: absolute; top: 58px; left: 45px; font-size: 7px;">--×--</div>
+                            <div style="position: absolute; top: 12px; left: 70px;">③</div>
+                            <div style="position: absolute; top: 35px; left: 70px;">④</div>
+                            <div style="position: absolute; top: 58px; left: 70px;">⑤</div>
+                        </div>
+                        <div class="q3-right" style="display:flex; flex-direction:column; gap:1px; border:1px solid rgba(255,255,255,0.4); padding:3px; border-radius:3px; font-size:7.5px; background:rgba(0,0,0,0.3); text-align:left;">
+                            <div>⑤には③が含まれ、②には①が含まれる。</div>
+                            <div>＝ 同じ / ↔ 反対 / --×-- 相容れない</div>
+                        </div>
+                    </div>
+                    `
+                ],
+                answers: ["昇華"],
+                placeholder: "漢字で入力"
             }
         };
 
@@ -580,6 +686,7 @@
         }
 
         function startGame() {
+            mode = 'main';
             document.getElementById('title-screen').classList.add('hidden');
             
             const noticeScreen = document.getElementById('notice-screen');
@@ -639,80 +746,117 @@
             } else if (storyStep === 3) {
                 storyStep = 4;
                 document.getElementById('story-box').classList.remove('show');
-                // 【本問題の進行】選択画面を経由せず、直接問1へ進む
                 loadProblem(1);
             }
         }
 
         function loadGame() {
-            const hasData = Object.values(clearedStatus).some(Boolean);
+            mode = 'main';
+            const hasData = Object.values(mainClearedStatus).some(Boolean);
             if (!hasData) {
                 const titleBox = document.getElementById('title-overlay-box');
                 titleBox.classList.remove('shake');
                 void titleBox.offsetWidth;
                 titleBox.classList.add('shake');
             } else {
-                // セーブデータがある場合は直接問1（あるいは最後に進んでいた問題）へ
-                loadProblem(1);
+                // セーブデータがある場合は続きから（未クリアの最初の問題へ）
+                let targetNum = 1;
+                for (let i = 1; i <= 4; i++) {
+                    if (!mainClearedStatus[i]) {
+                        targetNum = i;
+                        break;
+                    }
+                }
+                loadProblem(targetNum);
             }
         }
 
         function postX() {
-            const solvedCount = Object.values(clearedStatus).filter(Boolean).length;
+            const solvedCount = Object.values(mainClearedStatus).filter(Boolean).length;
             const text = encodeURIComponent(`${solvedCount}/4問解けた！ #web謎 #ReverseTheCurse`);
             const url = `https://twitter.com/intent/tweet?text=${text}`;
             window.open(url, '_blank');
         }
 
-        // 先行問題ボタンを押したときだけ専用の選択画面を開く
+        // 先行問題ボタン（専用テスト用）
         function openProblemSelect() {
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('story-box').classList.remove('show');
             document.getElementById('select-screen').classList.remove('hidden');
-            updateSelectButtons();
+            updatePreviewSelectButtons();
         }
 
         function backToTitle() {
             document.getElementById('select-screen').classList.add('hidden');
+            document.getElementById('problem-screen').classList.add('hidden');
             document.getElementById('title-screen').classList.remove('hidden');
         }
 
         function backToSelect() {
             document.getElementById('problem-screen').classList.add('hidden');
-            document.getElementById('select-screen').classList.remove('hidden');
-            updateSelectButtons();
-        }
-
-        function updateSelectButtons() {
-            const container = document.getElementById('problem-list-container');
-            container.innerHTML = "";
-
-            for (let i = 1; i <= 4; i++) {
-                const btn = document.createElement('button');
-                btn.id = `btn-p${i}`;
-                btn.className = 'prob-select-btn';
-                btn.innerText = `問${i}`;
-
-                const isUnlocked = (i === 1) || clearedStatus[i - 1];
-
-                if (!isUnlocked) {
-                    btn.classList.add('locked');
-                    btn.onclick = () => {};
-                } else {
-                    if (clearedStatus[i]) {
-                        btn.classList.add('cleared');
-                    }
-                    btn.onclick = () => loadProblem(i);
-                }
-                container.appendChild(btn);
+            if (mode === 'preview') {
+                document.getElementById('select-screen').classList.remove('hidden');
+            } else {
+                document.getElementById('title-screen').classList.remove('hidden');
             }
         }
 
-        function loadProblem(num) {
-            if (num > 1 && !clearedStatus[num - 1]) return;
+        function updatePreviewSelectButtons() {
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`btn-p${i}`);
+                if (previewClearedStatus[i]) {
+                    btn.classList.add('cleared');
+                } else {
+                    btn.classList.remove('cleared');
+                }
+            }
+        }
 
+        // 先行問題の個別ロード
+        function loadPreviewProblem(num) {
+            mode = 'preview';
             currentProblem = num;
-            const p = problems[num];
+            const p = previewProblems[num];
+            document.getElementById('prob-title').innerText = p.title;
+            document.getElementById('prob-info').innerText = p.info;
+            
+            let html = "";
+            if (p.isCustom) {
+                html = p.lines.join("");
+            } else {
+                p.lines.forEach((line) => {
+                    html += `<div class="riddle-row">${line}</div>`;
+                });
+            }
+            document.getElementById('prob-text-container').innerHTML = html;
+            
+            const inputField = document.getElementById('user-answer');
+            inputField.value = "";
+            inputField.placeholder = p.placeholder;
+
+            document.getElementById('prob-text-container').classList.remove('shake');
+
+            const probBox = document.getElementById('problem-box');
+            const clearedBadge = document.getElementById('cleared-badge');
+
+            if (previewClearedStatus[num]) {
+                probBox.classList.add('cleared-effect');
+                clearedBadge.innerText = "クリア済み";
+            } else {
+                probBox.classList.remove('cleared-effect');
+                clearedBadge.innerText = "";
+            }
+
+            document.getElementById('title-screen').classList.add('hidden');
+            document.getElementById('select-screen').classList.add('hidden');
+            document.getElementById('problem-screen').classList.remove('hidden');
+        }
+
+        // 本問題のロード
+        function loadProblem(num) {
+            mode = 'main';
+            currentProblem = num;
+            const p = mainProblems[num];
             document.getElementById('prob-title').innerText = p.title;
             document.getElementById('prob-info').innerText = p.info;
             
@@ -735,7 +879,7 @@
             const probBox = document.getElementById('problem-box');
             const clearedBadge = document.getElementById('cleared-badge');
 
-            if (clearedStatus[num]) {
+            if (mainClearedStatus[num]) {
                 probBox.classList.add('cleared-effect');
                 clearedBadge.innerText = "クリア済み";
             } else {
@@ -743,17 +887,25 @@
                 clearedBadge.innerText = "";
             }
 
-            // タイトルや選択画面を隠して問題画面を表示
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('select-screen').classList.add('hidden');
             document.getElementById('problem-screen').classList.remove('hidden');
+        }
+
+        function handleBackFromProblem() {
+            if (mode === 'preview') {
+                backToSelect();
+            } else {
+                // 本問題のプレイ中はタイトルへ戻る
+                backToTitle();
+            }
         }
 
         function checkAnswer() {
             let ans = document.getElementById('user-answer').value.trim();
             ans = ans.toUpperCase().replace(/ー/g, ''); 
 
-            const p = problems[currentProblem];
+            const p = (mode === 'preview') ? previewProblems[currentProblem] : mainProblems[currentProblem];
             const probTextContainer = document.getElementById('prob-text-container');
             const clearedBadge = document.getElementById('cleared-badge');
 
@@ -767,12 +919,16 @@
             });
 
             if (isCorrect) {
-                clearedStatus[currentProblem] = true;
                 clearedBadge.innerText = "クリア済み";
                 document.getElementById('problem-box').classList.add('cleared-effect');
-                
-                // 本問題で次の問題がある場合、少し遅れて次の問題へ自動進行（または次へ進むボタン等も追加可能）
-                // ここでは次の問題へ自動ロードするスムーズな実装も可能です
+
+                if (mode === 'preview') {
+                    previewClearedStatus[currentProblem] = true;
+                    localStorage.setItem('rtc_preview_cleared', JSON.stringify(previewClearedStatus));
+                } else {
+                    mainClearedStatus[currentProblem] = true;
+                    localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
+                }
             } else {
                 probTextContainer.classList.remove('shake');
                 void probTextContainer.offsetWidth;
