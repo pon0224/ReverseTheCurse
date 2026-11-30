@@ -592,6 +592,35 @@
             right: 8px;
         }
 
+        /* 先行問題3専用スタイル */
+        .q3-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            gap: 15px;
+            margin-top: 2px;
+        }
+
+        .q3-left {
+            position: relative;
+            width: 105px;
+            height: 75px;
+            font-size: 10px;
+        }
+
+        .q3-right {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 3px 5px;
+            border-radius: 3px;
+            font-size: 7.5px;
+            background: rgba(0, 0, 0, 0.3);
+            text-align: left;
+        }
+
         @keyframes shake {
             0% { transform: translateX(0); }
             20% { transform: translateX(-4px); }
@@ -867,38 +896,38 @@
                             <div style="width:45%; text-align:center;">EN</div>
                         </div>
                         <div style="display:flex; width:125px; position:relative; align-items:center;">
-                            <div style="border: 1px solid white; width: 6px; height: 52px; display: flex; align-items: flex-end; justify-content: center; margin-right: 3px; padding-bottom: 2px;">
+                            <div style="border: 1px solid white; width: 6px; height: 48px; display: flex; align-items: flex-end; justify-content: center; margin-right: 3px; padding-bottom: 2px;">
                                 <span style="font-size: 6px; line-height:1;">↓</span>
                             </div>
                             <div style="display:flex; flex-direction:column; gap:2px; flex:1; position:relative;">
                                 <div style="position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%); border-left:1px dashed white; z-index:0;"></div>
                                 
-                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:10px;">
-                                    <div style="width:45%; border-bottom:1px solid white; text-align:center; font-size:7.5px;">Ⅰ</div>
+                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:9px;">
+                                    <div style="width:45%; border-bottom:1px solid white; text-align:center; font-size:7px;">Ⅰ</div>
                                     <div style="width:10%;"></div>
                                     <div style="width:45%;"></div>
                                 </div>
-                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:10px;">
+                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:9px;">
                                     <div style="width:45%;"></div>
                                     <div style="width:10%;"></div>
-                                    <div style="width:45%; border-bottom:1px solid white; text-align:center; font-size:7.5px;">Ⅱ</div>
+                                    <div style="width:45%; border-bottom:1px solid white; text-align:center; font-size:7px;">Ⅱ</div>
                                 </div>
                                 <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:10px;">
-                                    <div style="width:45%; border-bottom:1px solid white; text-align:center; font-size:7.5px;">Ⅲ</div>
+                                    <div style="width:45%; border-bottom:1px solid white; text-align:center; font-size:7px;">Ⅲ</div>
                                     <div style="width:10%;"></div>
                                     <div style="width:45%;"></div>
                                 </div>
-                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:12px;">
+                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
                                     <div style="width:45%;"></div>
                                     <div style="width:10%;"></div>
-                                    <div style="width:45%; border-bottom:1px solid white; font-size:7.5px; display:flex; justify-content:center; align-items:flex-end; gap:1px; padding-bottom:1px;">
-                                        <span class="box-char" style="width:0.9em; height:0.9em; font-size:6px;">A</span> <span style="font-size:6px; margin-bottom:1px;">/</span> <span class="box-char" style="width:0.9em; height:0.9em; font-size:6px;">B</span>
+                                    <div style="width:45%; border-bottom:1px solid white; text-align:center; font-size:7px; display:flex; justify-content:center; align-items:flex-end; gap:1px; padding-bottom:1px;">
+                                        <span class="box-char" style="width:0.9em; height:0.9em; font-size:5.5px;">A</span> <span style="font-size:5.5px; margin-bottom:1px;">/</span> <span class="box-char" style="width:0.9em; height:0.9em; font-size:5.5px;">B</span>
                                     </div>
                                 </div>
-                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:10px;">
+                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:9px;">
                                     <div style="width:45%;"></div>
                                     <div style="width:10%;"></div>
-                                    <div style="width:45%; border-bottom:1px solid white; text-align:center; font-size:7.5px;">Ⅳ</div>
+                                    <div style="width:45%; border-bottom:1px solid white; text-align:center; font-size:7px;">Ⅳ</div>
                                 </div>
                             </div>
                         </div>
@@ -909,24 +938,24 @@
                         <div style="display:flex; flex-direction:column; gap:1px; font-size:7.5px; align-items:flex-start; margin-top:1px; padding-left:4px; width:125px;">
                             <div style="display:flex; align-items:center; gap:2px;">
                                 <span style="width:14px; font-size:7px;">Ⅰ...</span>
-                                <span class="circle-char" style="width:1em; height:1em; font-size:7px;">7</span>
-                                <span class="circle-char" style="width:1em; height:1em; font-size:7px;">8</span>
+                                <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">7</span>
+                                <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">8</span>
                                 <span style="border-bottom:1px solid white; width:8px; margin-bottom:1px;"></span>
                                 <span style="border-bottom:1px solid white; width:8px; margin-bottom:1px;"></span>
                             </div>
                             <div style="display:flex; align-items:center; gap:2px;">
                                 <span style="width:14px; font-size:7px;">Ⅱ...</span>
                                 <span style="border-bottom:1px solid white; width:8px; margin-bottom:1px;"></span>
-                                <span class="circle-char" style="width:1em; height:1em; font-size:7px;">6</span>
+                                <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">6</span>
                                 <span style="border-bottom:1px solid white; width:8px; margin-bottom:1px;"></span>
                                 <span style="border-bottom:1px solid white; width:8px; margin-bottom:1px;"></span>
                                 <span style="border-bottom:1px solid white; width:8px; margin-bottom:1px;"></span>
-                                <span class="circle-char" style="width:1em; height:1em; font-size:7px;">5</span>
+                                <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">5</span>
                             </div>
                             <div style="display:flex; align-items:center; gap:2px;">
                                 <span style="width:14px; font-size:7px;">Ⅲ...</span>
-                                <span class="circle-char" style="width:1em; height:1em; font-size:7px;">2</span>
-                                <span class="circle-char" style="width:1em; height:1em; font-size:7px;">1</span>
+                                <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">2</span>
+                                <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">1</span>
                                 <span style="border-bottom:1px solid white; width:8px; margin-bottom:1px;"></span>
                             </div>
                             <div style="display:flex; align-items:center; gap:2px;">
@@ -934,8 +963,8 @@
                                 <span style="border-bottom:1px solid white; width:8px; margin-bottom:1px;"></span>
                                 <span style="border-bottom:1px solid white; width:8px; margin-bottom:1px;"></span>
                                 <span style="border-bottom:1px solid white; width:8px; margin-bottom:1px;"></span>
-                                <span class="circle-char" style="width:1em; height:1em; font-size:7px;">4</span>
-                                <span class="circle-char" style="width:1em; height:1em; font-size:7px;">3</span>
+                                <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">4</span>
+                                <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">3</span>
                             </div>
                         </div>
                     </div>`
@@ -1029,26 +1058,56 @@
                 lines: [
                     "? に入る単語を答えなさい。",
                     `
-                    <div class="q3-wrapper" style="display:flex; justify-content:center; align-items:center; width:100%; gap:10px; margin-top:2px;">
-                        <div class="q3-left" style="position:relative; width:90px; height:75px; font-size:10px;">
-                            <div style="position: absolute; top: 28px; left: -4px; font-weight: bold;">?</div>
-                            <svg style="position: absolute; top: 0; left: 0; width: 35px; height: 75px; overflow: visible;">
-                                <path d="M 30 64 L 6 64 L 6 6 L 20 6" fill="none" stroke="white" stroke-width="1.2"/>
-                                <polygon points="17,3 23,6 17,9" fill="white"/>
+                    <div class="q3-wrapper">
+                        <!-- 絶対座標で完璧に配置された左側の図 -->
+                        <div class="q3-left">
+                            <div style="position: absolute; top: 34px; left: -6px; font-size: 11px; font-weight: bold;">?</div>
+                            
+                            <!-- ②のすぐ左横(X:34)から出て①〇〇に向かう矢印 -->
+                            <svg style="position: absolute; top: 0; left: 0; width: 40px; height: 85px; overflow: visible;">
+                                <path d="M 34 74 L 6 74 L 6 6 L 24 6" fill="none" stroke="white" stroke-width="1.2"/>
+                                <polygon points="21,3 27,6 21,9" fill="white"/>
                             </svg>
-                            <div style="position: absolute; top: 0px; left: 24px;">①〇〇＝①＝②</div>
-                            <div style="position: absolute; top: 28px; left: 32px;">①</div>
-                            <div style="position: absolute; top: 58px; left: 32px;">②</div>
-                            <div style="position: absolute; top: 22px; left: 48px; transform: rotate(-20deg);">↔</div>
-                            <div style="position: absolute; top: 35px; left: 45px; font-size: 7px; transform: rotate(15deg);">--×--</div>
-                            <div style="position: absolute; top: 58px; left: 45px; font-size: 7px;">--×--</div>
-                            <div style="position: absolute; top: 12px; left: 70px;">③</div>
-                            <div style="position: absolute; top: 35px; left: 70px;">④</div>
-                            <div style="position: absolute; top: 58px; left: 70px;">⑤</div>
+
+                            <div style="position: absolute; top: 0px; left: 28px; letter-spacing: 1px;">①〇〇</div>
+                            
+                            <!-- 縦のイコール(上) -->
+                            <svg style="position: absolute; top: 21px; left: 41px; width: 10px; height: 10px; overflow: visible;">
+                                <line x1="0" y1="0" x2="0" y2="10" stroke="white" stroke-width="1.2"/>
+                                <line x1="4" y1="0" x2="4" y2="10" stroke="white" stroke-width="1.2"/>
+                            </svg>
+                            
+                            <div style="position: absolute; top: 34px; left: 38px;">①</div>
+                            
+                            <!-- 縦のイコール(下) -->
+                            <svg style="position: absolute; top: 54px; left: 41px; width: 10px; height: 10px; overflow: visible;">
+                                <line x1="0" y1="0" x2="0" y2="10" stroke="white" stroke-width="1.2"/>
+                                <line x1="4" y1="0" x2="4" y2="10" stroke="white" stroke-width="1.2"/>
+                            </svg>
+                            
+                            <div style="position: absolute; top: 68px; left: 38px;">②</div>
+                            
+                            <!-- 中央の記号列 (角度をつけて斜めに配置) -->
+                            <div style="position: absolute; top: 26px; left: 57px; font-size: 10px; transform: rotate(-20deg);">↔</div>
+                            <div style="position: absolute; top: 41px; left: 54px; font-size: 8px; letter-spacing: -0.5px; transform: rotate(15deg);">--×--</div>
+                            <div style="position: absolute; top: 69px; left: 54px; font-size: 8px; letter-spacing: -0.5px;">--×--</div>
+                            
+                            <!-- 右端の数字列 (高さを分散させて詰まりすぎないように) -->
+                            <div style="position: absolute; top: 16px; left: 82px;">③</div>
+                            <div style="position: absolute; top: 42px; left: 82px;">④</div>
+                            <div style="position: absolute; top: 68px; left: 82px;">⑤</div>
                         </div>
-                        <div class="q3-right" style="display:flex; flex-direction:column; gap:1px; border:1px solid rgba(255,255,255,0.4); padding:3px; border-radius:3px; font-size:7.5px; background:rgba(0,0,0,0.3); text-align:left;">
-                            <div>⑤には③が含まれ、②には①が含まれる。</div>
-                            <div>＝ 同じ / ↔ 反対 / --×-- 相容れない</div>
+
+                        <!-- 右側の説明ボックス -->
+                        <div class="q3-right">
+                            <div style="line-height: 1.15;">
+                                ⑤には③が含まれ、<br>②には①が含まれる。
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 1px; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 2px; margin-top: 2px;">
+                                <div>＝ 同じ</div>
+                                <div>↔ 反対</div>
+                                <div>--×-- 相容れない</div>
+                            </div>
                         </div>
                     </div>
                     `
