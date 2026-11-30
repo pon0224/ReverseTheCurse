@@ -366,7 +366,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2px;
+            gap: 3px;
             background: rgba(11, 15, 25, 0.85);
             padding: 6px 10px 4px 10px;
             border-radius: 6px;
@@ -391,10 +391,9 @@
             font-size: clamp(9px, 2.3vw, 11px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.2);
             padding-bottom: 2px;
-            margin-bottom: 1px;
+            margin-bottom: 2px;
         }
 
-        /* 黄色の吹き出しスタイル（問題の上に配置） */
         #tooltip-container {
             position: absolute;
             top: -42px;
@@ -436,10 +435,10 @@
         .problem-body {
             display: flex;
             flex-direction: column;
-            gap: 1px;
+            gap: 2px;
             align-items: center;
             font-size: clamp(9px, 2.3vw, 11px);
-            margin: 0;
+            margin-top: 2px;
             text-align: center;
             width: 100%;
         }
@@ -453,11 +452,11 @@
             gap: 4px;
             align-items: center;
             justify-content: center;
-            margin-top: 2px;
+            margin-top: 4px;
         }
 
         .dual-input {
-            padding: 1px;
+            padding: 2px;
             font-size: 11px;
             border-radius: 4px;
             border: 1px solid #ccc;
@@ -478,7 +477,7 @@
             width: 100%;
             max-width: 180px;
             justify-content: center;
-            margin-top: 2px;
+            margin-top: 4px;
         }
 
         .answer-input {
@@ -506,8 +505,9 @@
             font-size: 8px;
             color: #51cf66;
             font-weight: bold;
-            height: 9px;
-            margin-top: 1px;
+            height: 10px;
+            margin-top: 2px;
+            margin-bottom: 2px;
         }
 
         .back-btn {
@@ -710,7 +710,7 @@
                 info: "★☆☆☆☆",
                 isCustom: true,
                 lines: [
-                    "<div style='font-size:9px; margin-bottom:2px;'>？に入る文字を答えなさい。</div>",
+                    "<div style='font-size:9px; margin-bottom:3px;'>？に入る文字を答えなさい。</div>",
                     `<div style="display:flex; justify-content:center; align-items:center; gap:6px; font-size:9.5px; width:100%;">
                         <div style="display:grid; grid-template-columns:1em 1em 1em 1em 1em; gap:1px; text-align:center; align-items:center;">
                             <div></div><div></div><div>像</div><div></div><div></div>
@@ -738,6 +738,7 @@
                 info: "★★☆☆☆ / 知識必要",
                 isCustom: true,
                 lines: [
+                    "<div style='font-size:8.5px; margin-bottom:3px; line-height:1.3;'>「ジョンソン」が「ない」に入るとき、<br>「ある」に共通するものを答えなさい。</div>",
                     `<div style="width: 110px; margin: 0 auto; font-size: 10px;">
                        <div style="display: flex; border-bottom: 1px solid white; padding-bottom: 2px; margin-bottom: 3px;">
                            <div style="flex: 1; text-align: center; border-right: 1px solid white;">ある</div>
@@ -755,9 +756,6 @@
                                <div>小枝</div>
                            </div>
                        </div>
-                    </div>
-                    <div style="margin-top: 6px; font-size: 8.5px; line-height: 1.3;">
-                        「ジョンソン」が「ない」に入るとき、<br>「ある」に共通するものを答えなさい
                     </div>`
                 ],
                 answers: ["人称代名詞", "代名詞", "人称", "人代名詞"],
@@ -769,6 +767,7 @@
                 info: "★☆☆☆☆ / 知識必要",
                 isCustom: true,
                 lines: [
+                    "<div style='font-size:8.5px; margin-bottom:3px; line-height:1.3; text-align: center;'>AとDは十二支に含まれる。<br>意味が対になるものを答えなさい。</div>",
                     `<div style="display: flex; justify-content: center; gap: 25px; margin-top: 2px;">
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <svg width="32" height="32" viewBox="0 0 40 40" style="display: block; margin-bottom: 1px; overflow: visible;">
@@ -804,10 +803,6 @@
                                 <span style="color: #ffffff;">D</span>
                             </div>
                         </div>
-                    </div>
-                    <div style="margin-top: 4px; font-size: 8.5px; line-height: 1.3; text-align: center;">
-                        AとDは十二支に含まれる。<br>
-                        このとき、意味が対になるものを答えなさい。
                     </div>`
                 ],
                 answers: [["A", "C"], ["C", "A"]],
