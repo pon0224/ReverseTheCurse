@@ -394,9 +394,10 @@
             margin-bottom: 1px;
         }
 
+        /* 下向きの黄色の吹き出しスタイル（問題の下側に配置） */
         #tooltip-container {
             position: absolute;
-            top: -42px;
+            bottom: -46px;
             right: 0;
             background: rgba(20, 25, 38, 0.95);
             border: 1px solid #ffeb3b;
@@ -416,13 +417,13 @@
         #tooltip-container::after {
             content: "";
             position: absolute;
-            bottom: -5px;
+            top: -5px;
             right: 20px;
             width: 0;
             height: 0;
             border-left: 4px solid transparent;
             border-right: 4px solid transparent;
-            border-top: 5px solid #ffeb3b;
+            border-bottom: 5px solid #ffeb3b;
         }
 
         .underline-dashed {
@@ -687,7 +688,7 @@
         let currentFullText = "";
         let noticeTimer = null;
         
-        let mainClearedStatus = JSON.parse(localStorage.getItem('rtc_main_cleared')) || { 1: false, 2: false, 3: false, 4: false };
+        let mainClearedStatus = JSON.parse(localStorage.getItem('rtc_main_cleared')) || { 1: false, 2: false, 3: false, 4: false, 5: false };
         let previewClearedStatus = JSON.parse(localStorage.getItem('rtc_preview_cleared')) || { 1: false, 2: false, 3: false };
         let tooltipsShown = JSON.parse(localStorage.getItem('rtc_tooltips_shown')) || { 1: false, 3: false };
 
@@ -807,6 +808,19 @@
                 ],
                 answers: [["A", "C"], ["C", "A"]],
                 isDual: true
+            },
+            5: {
+                title: "問5",
+                info: "★★★☆☆",
+                lines: [
+                    "？に入る言葉をひらがなで答えなさい。",
+                    "春 → 秋",
+                    "南 → 北",
+                    "右 → ?"
+                ],
+                answers: ["ひだり"],
+                placeholder: "ひらがなで入力",
+                isDual: false
             }
         };
 
@@ -913,7 +927,7 @@
         function confirmReset(isYes) {
             document.getElementById('custom-modal').classList.add('hidden');
             if (isYes) {
-                mainClearedStatus = { 1: false, 2: false, 3: false, 4: false };
+                mainClearedStatus = { 1: false, 2: false, 3: false, 4: false, 5: false };
                 localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
                 
                 tooltipsShown = { 1: false, 3: false };
@@ -1001,7 +1015,7 @@
                 document.getElementById('moon-element').classList.add('game-started');
 
                 let targetNum = 1;
-                for (let i = 1; i <= 4; i++) {
+                for (let i = 1; i <= 5; i++) {
                     if (!mainClearedStatus[i]) {
                         targetNum = i;
                         break;
@@ -1016,7 +1030,7 @@
             const previewSolved = Object.values(previewClearedStatus).filter(Boolean).length;
             const totalSolved = mainSolved + previewSolved;
 
-            const text = encodeURIComponent(`全7問中 ${totalSolved}問解けた！ #web謎 #ReverseTheCurse`);
+            const text = encodeURIComponent(`全8問中 ${totalSolved}問解けた！ #web謎 #ReverseTheCurse`);
             const url = `https://twitter.com/intent/tweet?text=${text}`;
             window.open(url, '_blank');
         }
@@ -1193,7 +1207,7 @@
                 prevArrow.classList.add('hidden');
             }
 
-            if (mainClearedStatus[currentProblem] && currentProblem < 4) {
+            if (mainClearedStatus[currentProblem] && currentProblem < 5) {
                 nextArrow.classList.remove('hidden');
             } else {
                 nextArrow.classList.add('hidden');
@@ -1206,7 +1220,7 @@
 
         function changeMainProblem(direction) {
             const nextNum = currentProblem + direction;
-            if (nextNum >= 1 && nextNum <= 4) {
+            if (nextNum >= 1 && nextNum <= 5) {
                 loadProblem(nextNum);
             }
         }
@@ -1249,7 +1263,7 @@
                     mainClearedStatus[currentProblem] = true;
                     localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
 
-                    if (currentProblem < 4) {
+                    if (currentProblem < 5) {
                         document.getElementById('next-arrow').classList.remove('hidden');
                     }
                 }
