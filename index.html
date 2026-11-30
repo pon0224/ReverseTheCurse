@@ -92,7 +92,7 @@
             flex-direction: column;
             align-items: center;
             gap: 6px;
-            margin-top: 15px; /* ボタン全体を少し下へずらす */
+            margin-top: 18px;
         }
 
         h1 {
@@ -165,6 +165,7 @@
             backdrop-filter: blur(4px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #ffffff;
+            margin-top: 15px;
         }
 
         .select-title {
@@ -204,14 +205,15 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2px; /* 下の余白を詰めるため隙間を狭く */
+            gap: 4px;
             background: rgba(11, 15, 25, 0.85);
-            padding: 10px 12px 6px 12px; /* 上に余裕を持たせ、下パディングを詰める */
+            padding: 8px 12px 6px 12px;
             border-radius: 6px;
             backdrop-filter: blur(4px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #ffffff;
             transition: background-color 0.5s;
+            margin-top: 22px; /* 戻るボタンと被らないように下へずらす */
         }
 
         .problem-content.cleared-effect {
@@ -248,25 +250,25 @@
         .small-char-1, .small-char-2 {
             font-size: 0.68em;
             position: relative;
-            top: -1.5px; /* 前後の中間の高さに調整 */
+            top: -1.5px;
         }
 
-        /* 問3専用のスタイル */
+        /* 問3専用のスタイル（元画像に忠実なレイアウト） */
         .q3-wrapper {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
+            gap: 16px;
             width: 100%;
-            padding: 0 4px;
+            padding: 2px 0;
             box-sizing: border-box;
         }
 
         .q3-left {
             display: flex;
             align-items: center;
-            gap: 2px;
+            gap: 4px;
             font-size: 11px;
-            position: relative;
         }
 
         .q3-col-stack {
@@ -484,11 +486,12 @@
                     `
                     <div class="q3-wrapper">
                         <div class="q3-left">
-                            <span style="font-size: 12px; font-weight: bold; align-self: flex-end; margin-bottom: 2px;">?</span>
-                            <svg width="24" height="52" style="overflow:visible; margin: 0 2px;">
-                                <!-- ②から①〇〇へ向かう斜めの線（下から上へ） -->
-                                <path d="M 2 48 L 2 30 L 20 8" fill="none" stroke="white" stroke-width="1.2"/>
-                                <polygon points="17,5 23,8 18,13" fill="white"/>
+                            <span style="font-size: 12px; font-weight: bold;">?</span>
+                            <svg width="22" height="46" style="overflow:visible; margin: 0 2px;">
+                                <!-- 「？」から上下に分かれるブラケット（①〇〇と②へ） -->
+                                <path d="M 2 23 L 10 23 M 10 3 L 10 43 M 10 3 L 18 3 M 10 43 L 18 43" fill="none" stroke="white" stroke-width="1.2"/>
+                                <polygon points="15,0 21,3 16,6" fill="white"/>
+                                <polygon points="15,40 21,43 16,46" fill="white"/>
                             </svg>
                             <div class="q3-col-stack">
                                 <div class="q3-top-row">
