@@ -49,10 +49,10 @@
             align-items: center;
         }
 
-        /* 背景画像の上下の白飛びや余白を完全に削るため、少し拡大してクリップ */
+        /* 背景画像の上下の白飛び部分を完全に隠すため縦幅をさらに拡大してクリップ */
         .bg-image {
             width: 100%;
-            height: 140%;
+            height: 160%;
             object-fit: cover;
             object-position: center;
             image-rendering: pixelated;
@@ -201,7 +201,6 @@
             background-color: rgba(110, 118, 129, 0.8);
         }
 
-        /* 問題画面全体をコンパクトにしてはみ出しを防ぐ */
         .problem-content {
             width: 88%;
             display: flex;
@@ -255,7 +254,7 @@
             top: -1.5px;
         }
 
-        /* 問3専用のコンパクトなスタイル（はみ出し防止） */
+        /* 問3専用のスタイル */
         .q3-wrapper {
             display: flex;
             justify-content: space-between;
@@ -276,21 +275,22 @@
         .q3-col-stack {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: center; /* 中央揃えで＝を綺麗に配置 */
             gap: 0px;
         }
 
         .q3-top-row {
             display: flex;
             align-items: center;
-            gap: 3px;
+            justify-content: center;
+            width: 100%;
         }
 
         .q3-relations {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            padding-left: 12px;
+            padding-left: 10px;
             gap: 0px;
         }
 
@@ -480,7 +480,8 @@
                     <div class="q3-wrapper">
                         <div class="q3-left">
                             <span style="font-size: 10.5px; font-weight: bold; margin-right: 1px;">?</span>
-                            <svg width="24" height="54" style="overflow:visible; margin: 0 1px;">
+                            <!-- ②の高さから綺麗に上へ伸びて①〇〇に向かう矢印 -->
+                            <svg width="26" height="54" style="overflow:visible; margin: 0 1px;">
                                 <path d="M 5 50 L 5 6 L 18 6" fill="none" stroke="white" stroke-width="1.2"/>
                                 <polygon points="15,3 23,6 15,9" fill="white"/>
                             </svg>
@@ -489,7 +490,7 @@
                                     <span>①〇〇</span>
                                 </div>
                                 <div class="q3-relations">
-                                    <div style="margin-left: 10px; font-size: 10px;">||</div>
+                                    <div style="margin-left: 12px; font-size: 10px; letter-spacing: 2px;">‖</div>
                                     <div class="q3-row-item">
                                         <span>①</span>
                                         <svg width="22" height="10" style="overflow:visible; display:inline-block; vertical-align:middle;">
@@ -502,7 +503,7 @@
                                     <div class="q3-row-item" style="margin-left: 12px;">
                                         <span style="font-size:0.65em; letter-spacing:-1px;">--×--</span><span>④</span>
                                     </div>
-                                    <div style="margin-left: 10px; font-size: 10px;">||</div>
+                                    <div style="margin-left: 12px; font-size: 10px; letter-spacing: 2px;">‖</div>
                                     <div class="q3-row-item">
                                         <span>②</span><span style="font-size:0.7em;">--×--</span><span>⑤</span>
                                     </div>
