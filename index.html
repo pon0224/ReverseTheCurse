@@ -19,9 +19,8 @@
 
         #game-container {
             position: relative;
-            width: 90vw;
-            max-width: 350px;
-            aspect-ratio: 250 / 140;
+            width: 100vw;
+            height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -40,18 +39,18 @@
 
         .bg-image {
             width: 100%;
-            height: auto;
+            height: 100%;
+            object-fit: cover;
             image-rendering: pixelated;
             image-rendering: crisp-edges;
-            transform: scale(1.15);
         }
 
         .moon-image {
             position: absolute;
-            width: 22%;
+            width: min(18vw, 120px);
             height: auto;
-            top: 15%;
-            left: 12%;
+            top: 8%;
+            left: 10%;
             image-rendering: pixelated;
             image-rendering: crisp-edges;
             pointer-events: none;
@@ -59,70 +58,71 @@
 
         .title-overlay {
             position: absolute;
-            bottom: 12%;
+            bottom: 10%;
             left: 0;
             width: 100%;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
+            gap: 10px;
             z-index: 2;
         }
 
         h1 {
             color: #ffffff;
-            font-size: clamp(12px, 3.5vw, 16px);
-            margin: 0 0 4px 0;
-            text-shadow: 1px 1px 2px #000;
-            letter-spacing: 1px;
+            font-size: clamp(20px, 5vw, 36px);
+            margin: 0 0 10px 0;
+            text-shadow: 2px 2px 4px #000;
+            letter-spacing: 2px;
         }
 
         .menu-buttons {
             display: flex;
             flex-direction: column;
-            gap: 4px;
-            width: 45%;
-            max-width: 130px;
+            gap: 8px;
+            width: 200px;
         }
 
         .menu-btn {
-            background-color: #238636;
+            background-color: rgba(35, 134, 54, 0.75); /* 少し透明度を持たせる */
             color: white;
-            border: none;
-            padding: 4px 8px;
-            font-size: clamp(9px, 2.5vw, 11px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 16px;
+            font-size: clamp(12px, 2.5vw, 15px);
             font-weight: bold;
-            border-radius: 4px;
+            border-radius: 6px;
             cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+            backdrop-filter: blur(2px);
             transition: background-color 0.2s, transform 0.1s;
         }
 
         .menu-btn:hover {
-            background-color: #2ea043;
+            background-color: rgba(46, 160, 67, 0.9);
             transform: scale(1.03);
         }
 
         .extra-btn {
             position: absolute;
-            bottom: 8px;
-            right: 8px;
-            background-color: #1f6feb;
+            bottom: 16px;
+            right: 16px;
+            background-color: rgba(31, 111, 235, 0.75); /* 少し透明度を持たせる */
             color: white;
-            border: none;
-            padding: 3px 6px;
-            font-size: clamp(8px, 2vw, 9px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 14px;
+            font-size: clamp(10px, 2vw, 13px);
             font-weight: bold;
-            border-radius: 4px;
+            border-radius: 6px;
             cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+            backdrop-filter: blur(2px);
             transition: background-color 0.2s, transform 0.1s;
             z-index: 2;
         }
 
         .extra-btn:hover {
-            background-color: #388bfd;
+            background-color: rgba(56, 139, 253, 0.9);
             transform: scale(1.03);
         }
     </style>
