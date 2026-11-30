@@ -60,7 +60,6 @@
             image-rendering: crisp-edges;
         }
 
-        /* 月の基本スタイル（タイトル画面時） */
         .moon-image {
             position: absolute;
             width: 22%;
@@ -73,13 +72,11 @@
             transition: opacity 0.3s ease;
         }
 
-        /* 「はじめから」選択後の月の位置（右上へ固定配置） */
         .moon-image.game-started {
             top: 8%;
             left: 70%;
         }
 
-        /* 暗転用のフェードレイヤー */
         #fade-overlay {
             position: absolute;
             top: 0;
@@ -97,13 +94,13 @@
             opacity: 1;
         }
 
-        /* ストーリー用メッセージウィンドウ（下部） */
+        /* ストーリー用メッセージウィンドウ（透明度を上げて透け感をアップ） */
         #story-box {
             position: absolute;
             bottom: 8px;
             width: 88%;
-            background: rgba(11, 15, 25, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(11, 15, 25, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.25);
             border-radius: 4px;
             padding: 8px 10px;
             color: #ffffff;
@@ -116,12 +113,28 @@
             opacity: 0;
             transform: translateY(4px);
             transition: opacity 0.5s ease, transform 0.5s ease;
-            pointer-events: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
         }
 
         #story-box.show {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        /* 上下に動く▽インジケーターのアニメーション */
+        @keyframes bounce-down {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(3px); }
+        }
+
+        .story-indicator {
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.8);
+            animation: bounce-down 0.8s infinite ease-in-out;
+            margin-left: 6px;
         }
 
         .screen {
@@ -427,11 +440,13 @@
         </div>
         <img src="images/moon.png" alt="月" class="moon-image" id="moon-element">
         
-        <!-- 暗転用のレイヤー -->
         <div id="fade-overlay"></div>
 
-        <!-- 下部のストーリー表示エリア -->
-        <div id="story-box">眼下に広がる無機質な街。</div>
+        <!-- 下部のストーリー表示エリア（クリックで次へ進む） -->
+        <div id="story-box" onclick="advanceStory()">
+            <span id="story-text">眼下に広がる無機質な街。</span>
+            <span class="story-indicator">▽</span>
+        </div>
 
         <div id="title-screen" class="screen">
             <div class="title-overlay" id="title-overlay-box">
@@ -476,6 +491,7 @@
 
     <script>
         let currentProblem = 1;
+        let storyStep = 0; // 0:非表示, 1:1行目, 2:2行目, 3:終了
         const clearedStatus = { 1: false, 2: false, 3: false };
 
         const problems = {
@@ -559,24 +575,39 @@
 
         function startGame() {
             const fade = document.getElementById('fade-overlay');
-            // 1. まず暗転（フェードイン）を開始
             fade.classList.add('fade-in');
 
             setTimeout(() => {
-                // 2. 暗転の最中に背景、月の位置、タイトル画面の非表示を切り替え
                 document.getElementById('bg-element').src = 'images/background-2.png';
                 document.getElementById('moon-element').classList.add('game-started');
                 document.getElementById('title-screen').classList.add('hidden');
 
-                // 3. 暗転を解除（フェードアウト）
                 fade.classList.remove('fade-in');
 
-                // 4. 少し遅れてストーリーテキストをふんわり表示
                 setTimeout(() => {
+                    storyStep = 1;
+                    document.getElementById('story-text').innerText = "眼下に広がる無機質な街。";
                     document.getElementById('story-box').classList.add('show');
                 }, 300);
 
-            }, 600); // 暗転のアニメーション時間に合わせて調整
+            }, 600);
+        }
+
+        // ストーリーボックスをクリックしたときの会話進行
+        function advanceStory() {
+            if (storyStep === 1) {
+                storyStep = 2;
+                document.getElementById('story-text').innerText = "月の光に導かれ、ここにやってきた。";
+            } else if (storyStep === 2) {
+                storyStep = 3;
+                // ストーリー終了後、メッセージボックスを非表示にしてゲーム本編（例えば問題選択など）へ移行
+                document.getElementById('story-box').classList.remove('show');
+                
+                // ここで自動的に問題選択画面を開く、もしくは最初の問題へ進めるなどお好みで調整できます
+                setTimeout(() => {
+                    openProblemSelect();
+                }, 400);
+            }
         }
 
         function loadGame() {
