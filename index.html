@@ -92,6 +92,7 @@
             flex-direction: column;
             align-items: center;
             gap: 6px;
+            margin-top: 15px; /* ボタン全体を少し下へずらす */
         }
 
         h1 {
@@ -203,9 +204,9 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
+            gap: 2px; /* 下の余白を詰めるため隙間を狭く */
             background: rgba(11, 15, 25, 0.85);
-            padding: 8px 12px;
+            padding: 10px 12px 6px 12px; /* 上に余裕を持たせ、下パディングを詰める */
             border-radius: 6px;
             backdrop-filter: blur(4px);
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -225,7 +226,8 @@
             align-items: center;
             font-size: clamp(10px, 2.5vw, 12px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            padding-bottom: 3px;
+            padding-bottom: 2px;
+            margin-bottom: 2px;
         }
 
         .problem-body {
@@ -234,7 +236,7 @@
             gap: 2px;
             align-items: center;
             font-size: clamp(10px, 2.7vw, 12.5px);
-            margin: 2px 0;
+            margin: 0;
             text-align: center;
             width: 100%;
         }
@@ -244,12 +246,12 @@
         }
 
         .small-char-1, .small-char-2 {
-            font-size: 0.65em;
+            font-size: 0.68em;
             position: relative;
-            top: -3px;
+            top: -1.5px; /* 前後の中間の高さに調整 */
         }
 
-        /* 問3専用のスタイル（斜め線・レイアウト再現） */
+        /* 問3専用のスタイル */
         .q3-wrapper {
             display: flex;
             justify-content: space-between;
@@ -262,8 +264,9 @@
         .q3-left {
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 2px;
             font-size: 11px;
+            position: relative;
         }
 
         .q3-col-stack {
@@ -283,7 +286,7 @@
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            padding-left: 12px;
+            padding-left: 14px;
             gap: 1px;
         }
 
@@ -300,7 +303,7 @@
             border: 1px solid rgba(255, 255, 255, 0.4);
             padding: 4px 6px;
             border-radius: 4px;
-            font-size: 8.5px;
+            font-size: 8px;
             background: rgba(0, 0, 0, 0.3);
             text-align: left;
         }
@@ -327,12 +330,12 @@
         }
 
         .answer-input {
-            padding: 4px 8px;
+            padding: 3px 6px;
             font-size: 11px;
             border-radius: 4px;
             border: 1px solid #ccc;
             outline: none;
-            width: 120px;
+            width: 110px;
             background: rgba(255, 255, 255, 0.9);
         }
 
@@ -340,7 +343,7 @@
             background-color: #238636;
             color: white;
             border: none;
-            padding: 4px 10px;
+            padding: 3px 8px;
             font-size: 11px;
             font-weight: bold;
             border-radius: 4px;
@@ -348,17 +351,19 @@
         }
 
         .msg-text {
-            font-size: 10px;
-            height: 12px;
+            font-size: 9px;
+            height: 10px;
             font-weight: bold;
             color: #ff6b6b;
+            margin-top: 1px;
         }
 
         .cleared-badge {
-            font-size: 10px;
+            font-size: 9px;
             color: #51cf66;
             font-weight: bold;
-            height: 12px;
+            height: 10px;
+            margin-top: 1px;
         }
 
         .back-btn {
@@ -479,10 +484,11 @@
                     `
                     <div class="q3-wrapper">
                         <div class="q3-left">
-                            <span style="font-size: 13px; font-weight: bold;">?</span>
-                            <svg width="22" height="52" style="overflow:visible; margin: 0 2px;">
-                                <path d="M 2 46 L 2 26 L 20 6" fill="none" stroke="white" stroke-width="1.2"/>
-                                <polygon points="17,3 23,6 18,10" fill="white"/>
+                            <span style="font-size: 12px; font-weight: bold; align-self: flex-end; margin-bottom: 2px;">?</span>
+                            <svg width="24" height="52" style="overflow:visible; margin: 0 2px;">
+                                <!-- ②から①〇〇へ向かう斜めの線（下から上へ） -->
+                                <path d="M 2 48 L 2 30 L 20 8" fill="none" stroke="white" stroke-width="1.2"/>
+                                <polygon points="17,5 23,8 18,13" fill="white"/>
                             </svg>
                             <div class="q3-col-stack">
                                 <div class="q3-top-row">
@@ -491,14 +497,20 @@
                                 <div class="q3-relations">
                                     <div style="margin-left: 10px;">||</div>
                                     <div class="q3-row-item">
-                                        <span>①</span><span>↔</span><span>③</span>
+                                        <span>①</span>
+                                        <svg width="22" height="12" style="overflow:visible; display:inline-block; vertical-align:middle;">
+                                            <line x1="2" y1="6" x2="16" y2="6" stroke="white" stroke-width="1.2"/>
+                                            <polygon points="13,3 20,6 13,9" fill="white"/>
+                                            <polygon points="5,3 0,6 5,9" fill="white"/>
+                                        </svg>
+                                        <span>③</span>
                                     </div>
                                     <div class="q3-row-item" style="margin-left: 12px;">
-                                        <span style="font-size:0.8em;">--×--</span><span>④</span>
+                                        <span style="font-size:0.75em;">--×--</span><span>④</span>
                                     </div>
                                     <div style="margin-left: 10px;">||</div>
                                     <div class="q3-row-item">
-                                        <span>②</span><span style="font-size:0.8em;">--×--</span><span>⑤</span>
+                                        <span>②</span><span style="font-size:0.75em;">--×--</span><span>⑤</span>
                                     </div>
                                 </div>
                             </div>
@@ -576,7 +588,6 @@
             document.getElementById('user-answer').value = "";
             document.getElementById('msg-area').innerText = "";
 
-            // シェイクアニメーションのクラスを確実にリセット
             document.getElementById('prob-text-container').classList.remove('shake');
 
             const probBox = document.getElementById('problem-box');
