@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reverse The Curse</title>
+    <title>Reverse The Curse - 先行問題</title>
 
     <link rel="icon" href="images/moon.png" type="image/png">
     <link rel="apple-touch-icon" href="images/moon.png">
@@ -152,9 +152,9 @@
             transform: scale(1.03);
         }
 
-        .problem-content {
+        /* 問題セレクト画面 */
+        .select-content {
             width: 82%;
-            max-height: 75%;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -167,6 +167,60 @@
             color: #ffffff;
         }
 
+        .select-title {
+            font-size: clamp(12px, 3vw, 15px);
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .problem-list {
+            display: flex;
+            gap: 8px;
+        }
+
+        .prob-select-btn {
+            background-color: rgba(31, 111, 235, 0.8);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 12px;
+            font-size: clamp(10px, 2.5vw, 12px);
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+
+        .prob-select-btn:hover {
+            background-color: rgba(56, 139, 253, 0.95);
+            transform: scale(1.05);
+        }
+
+        .prob-select-btn.cleared {
+            background-color: rgba(110, 118, 129, 0.8);
+        }
+
+        /* 問題画面 */
+        .problem-content {
+            width: 82%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            background: rgba(11, 15, 25, 0.85);
+            padding: 10px 12px;
+            border-radius: 6px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            transition: background-color 0.5s;
+        }
+
+        /* クリア時の暗転演出 */
+        .problem-content.cleared-effect {
+            background: rgba(5, 7, 12, 0.95);
+            border-color: rgba(46, 160, 67, 0.5);
+        }
+
         .problem-header {
             width: 100%;
             display: flex;
@@ -174,22 +228,20 @@
             align-items: center;
             font-size: clamp(10px, 2.5vw, 12px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            padding-bottom: 4px;
+            padding-bottom: 3px;
         }
 
         .problem-body {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 4px;
             align-items: center;
-            font-size: clamp(11px, 3vw, 14px);
-            margin: 4px 0;
+            font-size: clamp(10px, 2.8vw, 13px);
+            margin: 2px 0;
+            text-align: center;
         }
 
         .riddle-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
             letter-spacing: 1px;
         }
 
@@ -199,7 +251,7 @@
             width: 100%;
             max-width: 220px;
             justify-content: center;
-            margin-top: 4px;
+            margin-top: 2px;
         }
 
         .answer-input {
@@ -223,6 +275,12 @@
             cursor: pointer;
         }
 
+        .msg-text {
+            font-size: 10px;
+            height: 14px;
+            font-weight: bold;
+        }
+
         .back-btn {
             position: absolute;
             top: 8px;
@@ -241,6 +299,20 @@
         .back-btn:hover {
             background-color: rgba(139, 148, 158, 0.9);
         }
+
+        /* シェイクアニメーション */
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(-5px); }
+            40% { transform: translateX(5px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+            100% { transform: translateX(0); }
+        }
+
+        .shake {
+            animation: shake 0.4s ease;
+        }
     </style>
 </head>
 <body>
@@ -251,6 +323,7 @@
         </div>
         <img src="images/moon.png" alt="月" class="moon-image">
 
+        <!-- タイトル画面 -->
         <div id="title-screen" class="screen">
             <div class="title-overlay">
                 <h1>Reverse The Curse</h1>
@@ -260,65 +333,118 @@
                     <button class="menu-btn" onclick="postX()">Xにポスト</button>
                 </div>
             </div>
-            <button class="extra-btn" onclick="openExtra()">先行問題を解く</button>
+            <button class="extra-btn" onclick="openProblemSelect()">先行問題を解く</button>
         </div>
 
-        <div id="problem-screen" class="screen hidden">
+        <!-- 先行問題セレクト画面 -->
+        <div id="select-screen" class="screen hidden">
             <button class="back-btn" onclick="backToTitle()">タイトルへ戻る</button>
-            <div class="problem-content">
+            <div class="select-content">
+                <div class="select-title">先行問題を選択してください</div>
+                <div class="problem-list">
+                    <button class="prob-select-btn" id="btn-p1" onclick="loadProblem(1)">問1</button>
+                    <button class="prob-select-btn" id="btn-p2" onclick="loadProblem(2)">問2</button>
+                    <button class="prob-select-btn" id="btn-p3" onclick="loadProblem(3)">問3</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 問題解答画面 -->
+        <div id="problem-screen" class="screen hidden">
+            <button class="back-btn" onclick="backToSelect()">問題選択へ戻る</button>
+            <div id="problem-box" class="problem-content">
                 <div class="problem-header">
                     <span id="prob-title">問1</span>
                     <span id="prob-info">★★☆☆☆ / 知識必要</span>
                 </div>
                 <div class="problem-body" id="prob-text-container">
-                    <div style="font-size: 11px; margin-bottom: 2px;">? に入る単語を答えなさい。</div>
-                    <div class="riddle-row">影 → 冥界</div>
-                    <div class="riddle-row">範囲 → 怒り</div>
-                    <div class="riddle-row">? → 地球</div>
+                    <!-- JavaScriptで動的に挿入 -->
                 </div>
                 <div class="answer-box">
-                    <input type="text" id="user-answer" class="answer-input" placeholder="答えを入力">
+                    <input type="text" id="user-answer" class="answer-input" placeholder="漢字で入力">
                     <button class="answer-btn" onclick="checkAnswer()">解答</button>
                 </div>
+                <div id="msg-area" class="msg-text"></div>
             </div>
         </div>
     </div>
 
     <script>
         let currentProblem = 1;
+        const clearedStatus = { 1: false, 2: false, 3: false };
 
         const problems = {
             1: {
                 title: "問1",
                 info: "★★☆☆☆ / 知識必要",
-                question: "? に入る単語を答えなさい。",
-                lines: ["影 → 冥界", "範囲 → 怒り", "? → 地球"],
-                answer: "星"
+                lines: [
+                    "? に入る単語を答えなさい。",
+                    "影 → 冥界",
+                    "範囲 → 怒り",
+                    "? → 地球"
+                ],
+                answers: ["心臓", "心"]
+            },
+            2: {
+                title: "問2",
+                info: "★★★☆☆",
+                lines: [
+                    "⑦①⑦ を答えなさい。",
+                    "③は②をけし、④は②でもえる。",
+                    "⑥に④をうえて、③をやるとそだつ。"
+                ],
+                answers: ["明日"]
+            },
+            3: {
+                title: "問3",
+                info: "★★★★☆",
+                lines: [
+                    "? に入る単語を答えなさい。",
+                    "①〇〇 ＝ ③（↔④） ＝ ② ーー×ーー ⑤",
+                    "（⑤には③が含まれ、②には①が含まれる）"
+                ],
+                answers: ["昇華"]
             }
         };
 
-        function startGame() {
-        }
-
-        function loadGame() {
-        }
+        function startGame() {}
+        function loadGame() {}
 
         function postX() {
-            const solvedCount = localStorage.getItem('solvedCount') || 0;
-            const text = encodeURIComponent(`${solvedCount}/50問解けた！ #web謎 #ReverseTheCurse`);
+            const solvedCount = Object.values(clearedStatus).filter(Boolean).length;
+            const text = encodeURIComponent(`${solvedCount}/3問解けた！ #web謎 #ReverseTheCurse`);
             const url = `https://twitter.com/intent/tweet?text=${text}`;
             window.open(url, '_blank');
         }
 
-        function openExtra() {
+        function openProblemSelect() {
             document.getElementById('title-screen').classList.add('hidden');
-            document.getElementById('problem-screen').classList.remove('hidden');
-            loadProblem(currentProblem);
+            document.getElementById('select-screen').classList.remove('hidden');
+            updateSelectButtons();
         }
 
         function backToTitle() {
-            document.getElementById('problem-screen').classList.add('hidden');
+            document.getElementById('select-screen').classList.add('hidden');
             document.getElementById('title-screen').classList.remove('hidden');
+        }
+
+        function backToSelect() {
+            document.getElementById('problem-screen').classList.add('hidden');
+            document.getElementById('select-screen').classList.remove('hidden');
+            updateSelectButtons();
+        }
+
+        function updateSelectButtons() {
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`btn-p${i}`);
+                if (clearedStatus[i]) {
+                    btn.classList.add('cleared');
+                    btn.innerText = `問${i} (クリア)`;
+                } else {
+                    btn.classList.remove('cleared');
+                    btn.innerText = `問${i}`;
+                }
+            }
         }
 
         function loadProblem(num) {
@@ -327,25 +453,44 @@
             document.getElementById('prob-title').innerText = p.title;
             document.getElementById('prob-info').innerText = p.info;
             
-            let html = `<div style="font-size: 11px; margin-bottom: 2px;">${p.question}</div>`;
-            p.lines.forEach(line => {
+            let html = "";
+            p.lines.forEach((line, index) => {
                 html += `<div class="riddle-row">${line}</div>`;
             });
             document.getElementById('prob-text-container').innerHTML = html;
             document.getElementById('user-answer').value = "";
+            document.getElementById('msg-area').innerText = "";
+
+            const probBox = document.getElementById('problem-box');
+            probBox.classList.remove('cleared-effect');
+
+            document.getElementById('select-screen').classList.add('hidden');
+            document.getElementById('problem-screen').classList.remove('hidden');
         }
 
         function checkAnswer() {
             const ans = document.getElementById('user-answer').value.trim();
             const p = problems[currentProblem];
+            const msgArea = document.getElementById('msg-area');
+            const probBox = document.getElementById('problem-box');
+
             if (ans === "") {
-                alert("答えを入力してください");
+                msgArea.style.color = "#ff6b6b";
+                msgArea.innerText = "答えを入力してください";
                 return;
             }
-            if (ans === p.answer) {
-                alert("正解です！");
+
+            if (p.answers.includes(ans)) {
+                clearedStatus[currentProblem] = true;
+                msgArea.style.color = "#51cf66";
+                msgArea.innerText = "正解！";
+                probBox.classList.add('cleared-effect');
             } else {
-                alert("不正解です…もう一度考えてみよう！");
+                msgArea.style.color = "#ff6b6b";
+                msgArea.innerText = "不正解…";
+                probBox.classList.remove('shake');
+                void probBox.offsetWidth; // アニメーションをリセットするため
+                probBox.classList.add('shake');
             }
         }
     </script>
