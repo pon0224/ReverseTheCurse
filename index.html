@@ -158,6 +158,10 @@
         }
 
         function postX() {
+            const solvedCount = localStorage.getItem('solvedCount') || 0;
+            const text = encodeURIComponent(`${solvedCount}/50問解けた！ #web謎 #ReverseTheCurse`);
+            const url = `https://twitter.com/intent/tweet?text=${text}`;
+            window.open(url, '_blank');
         }
 
         function extraProblem() {
