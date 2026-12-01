@@ -384,24 +384,31 @@
             border-color: rgba(46, 160, 67, 0.5);
         }
 
-        /* ◁ ▷ ボタンのスタイル */
-        .nav-btn {
-            background: transparent;
-            color: #ffffff;
-            border: none;
-            font-size: clamp(10px, 2.5vw, 13px);
+        /* 画面左右に配置する ◁ ▷ ボタンのスタイル */
+        .side-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(11, 15, 25, 0.75);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 6px;
+            font-size: clamp(12px, 3vw, 16px);
+            font-weight: bold;
             cursor: pointer;
-            padding: 0 4px;
-            transition: transform 0.1s, color 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            z-index: 5;
+            border-radius: 4px;
+            backdrop-filter: blur(2px);
+            transition: background-color 0.2s, transform 0.1s;
         }
 
-        .nav-btn:hover {
-            color: #ffeb3b;
-            transform: scale(1.2);
+        .side-nav-btn:hover {
+            background: rgba(31, 111, 235, 0.8);
+            transform: translateY(-50%) scale(1.05);
         }
+
+        #btn-prev { left: 10px; }
+        #btn-next { right: 10px; }
 
         /* 付箋タブ（問題スイッチャー）スタイル */
         .tabs-container {
@@ -767,16 +774,16 @@
         <div id="problem-screen" class="screen hidden">
             <button class="back-btn" onclick="event.stopPropagation(); backToSelect()">戻る</button>
 
+            <!-- 画面左右に配置する移動ボタン -->
+            <button id="btn-prev" class="side-nav-btn" onclick="goPrev()">◁</button>
+            <button id="btn-next" class="side-nav-btn" onclick="goNext()">▷</button>
+
             <div id="problem-box" class="problem-content">
                 <!-- 付箋タブ（問8クリア後に表示） -->
                 <div class="tabs-container hidden" id="tabs-container"></div>
 
                 <div class="problem-header">
-                    <div style="display:flex; align-items:center; gap:6px;">
-                        <button id="btn-prev" class="nav-btn" onclick="goPrev()">◁</button>
-                        <span id="prob-title">問1</span>
-                        <button id="btn-next" class="nav-btn" onclick="goNext()">▷</button>
-                    </div>
+                    <span id="prob-title">問1</span>
                     <span id="prob-info">★★☆☆☆</span>
                     
                     <div id="tooltip-container" class="hidden" onclick="closeTooltip()">
@@ -1424,24 +1431,16 @@
         }
 
         function goPrev() {
-            if (mode === 'preview') {
-                if (currentProblem > 1) loadPreviewProblem(currentProblem - 1);
-            } else {
-                if (currentProblem > 1 && currentProblem !== 5) {
-                    loadProblem(currentProblem - 1);
-                }
+            if (mode === 'preview') return; // 先行問題では移動ボタン無効
+            if (currentProblem > 1 && currentProblem !== 5) {
+                loadProblem(currentProblem - 1);
             }
         }
 
         function goNext() {
-            if (mode === 'preview') {
-                if (previewClearedStatus[currentProblem] && currentProblem < 3) {
-                    loadPreviewProblem(currentProblem + 1);
-                }
-            } else {
-                if (mainClearedStatus[currentProblem] && currentProblem !== 4 && currentProblem !== 8) {
-                    loadProblem(currentProblem + 1);
-                }
+            if (mode === 'preview') return; // 先行問題では移動ボタン無効
+            if (mainClearedStatus[currentProblem] && currentProblem !== 4 && currentProblem !== 8) {
+                loadProblem(currentProblem + 1);
             }
         }
 
@@ -1460,21 +1459,11 @@
             const tabsContainer = document.getElementById('tabs-container');
             const btnPrev = document.getElementById('btn-prev');
             const btnNext = document.getElementById('btn-next');
+            
+            // 先行問題では付箋タブおよび左右の移動ボタンを非表示
             tabsContainer.classList.add('hidden');
-            btnPrev.classList.remove('hidden');
-            btnNext.classList.remove('hidden');
-
-            if (num === 1) {
-                btnPrev.style.visibility = 'hidden';
-            } else {
-                btnPrev.style.visibility = 'visible';
-            }
-
-            if (num === 3 || !previewClearedStatus[num]) {
-                btnNext.style.visibility = 'hidden';
-            } else {
-                btnNext.style.visibility = 'visible';
-            }
+            btnPrev.classList.add('hidden');
+            btnNext.classList.add('hidden');
 
             let html = "";
             if (p.isCustom) {
@@ -1531,7 +1520,7 @@
             const btnNext = document.getElementById('btn-next');
 
             if (mainClearedStatus[8]) {
-                // 問8クリア後：付箋表示、▷◁非表示
+                // 問8クリア後：付箋表示、画面左右の▷◁は非表示
                 tabsContainer.classList.remove('hidden');
                 btnPrev.classList.add('hidden');
                 btnNext.classList.add('hidden');
@@ -1545,7 +1534,7 @@
                 }
                 tabsContainer.innerHTML = tabsHtml;
             } else {
-                // 問8クリア前：付箋非表示、▷◁表示
+                // 問8クリア前：付箋非表示、画面左右の▷◁表示制御
                 tabsContainer.classList.add('hidden');
                 btnPrev.classList.remove('hidden');
                 btnNext.classList.remove('hidden');
@@ -1660,16 +1649,11 @@
                 if (mode === 'preview') {
                     previewClearedStatus[currentProblem] = true;
                     localStorage.setItem('rtc_preview_cleared', JSON.stringify(previewClearedStatus));
-                    
-                    if (currentProblem < 3) {
-                        document.getElementById('btn-next').style.visibility = 'visible';
-                    }
                 } else {
                     mainClearedStatus[currentProblem] = true;
                     localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
 
                     if (mainClearedStatus[8]) {
-                        // タブの再描画
                         const tabsContainer = document.getElementById('tabs-container');
                         let tabsHtml = "";
                         for (let i = 1; i <= 9; i++) {
@@ -1680,7 +1664,6 @@
                         }
                         tabsContainer.innerHTML = tabsHtml;
                     } else {
-                        // 次へ行けるように▷ボタンを表示 (問4, 問8以外)
                         if (currentProblem !== 4 && currentProblem !== 8) {
                             document.getElementById('btn-next').style.visibility = 'visible';
                         }
