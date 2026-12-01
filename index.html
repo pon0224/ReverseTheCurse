@@ -384,14 +384,48 @@
             border-color: rgba(46, 160, 67, 0.5);
         }
 
+        /* 付箋タブ（問題スイッチャー）スタイル */
+        .tabs-container {
+            display: flex;
+            gap: 2px;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 2px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 3px;
+            flex-wrap: wrap;
+        }
+
+        .prob-tab {
+            background-color: rgba(110, 118, 129, 0.85); /* 未クリア：灰色 */
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-bottom: none;
+            padding: 2px 5px;
+            font-size: clamp(7.5px, 1.8vw, 9px);
+            font-weight: bold;
+            border-radius: 3px 3px 0 0;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+
+        .prob-tab.cleared {
+            background-color: rgba(31, 111, 235, 0.85); /* クリア済み：青 */
+        }
+
+        .prob-tab.active {
+            border-color: #ffeb3b;
+            color: #ffeb3b;
+            transform: translateY(-1px);
+        }
+
         .problem-header {
             width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-size: clamp(9px, 2.3vw, 11px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            padding-bottom: 4px;
+            padding-bottom: 2px;
             margin-bottom: 0px;
             position: relative;
         }
@@ -428,7 +462,6 @@
             border-bottom: 5px solid #ffeb3b;
         }
 
-        /* 問8の[A]用吹き出し */
         .q8-tooltip {
             position: absolute;
             bottom: calc(100% + 6px);
@@ -475,7 +508,6 @@
             color: #ffeb3b;
         }
 
-        /* 問7用の四角枠 */
         .box-char {
             display: inline-flex;
             justify-content: center;
@@ -491,7 +523,6 @@
             font-family: monospace;
         }
 
-        /* 丸枠 */
         .circle-char {
             display: inline-flex;
             justify-content: center;
@@ -507,7 +538,6 @@
             font-family: monospace;
         }
 
-        /* 問6用の純粋な下線スロット */
         .q6-blank-slot {
             display: inline-block;
             width: 9px;
@@ -562,7 +592,7 @@
             width: 100%;
             max-width: 180px;
             justify-content: center;
-            margin-top: 2px; /* 余白削減 */
+            margin-top: 2px;
         }
 
         .answer-input {
@@ -612,34 +642,6 @@
 
         .back-btn:hover {
             background-color: rgba(139, 148, 158, 0.9);
-        }
-
-        .nav-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(11, 15, 25, 0.7);
-            color: white;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 8px 6px;
-            font-size: 14px;
-            font-weight: bold;
-            border-radius: 4px;
-            cursor: pointer;
-            z-index: 5;
-            transition: background-color 0.2s;
-        }
-
-        .nav-arrow:hover {
-            background: rgba(31, 111, 235, 0.9);
-        }
-
-        #prev-arrow {
-            left: 8px;
-        }
-
-        #next-arrow {
-            right: 8px;
         }
 
         /* 先行問題3専用スタイル */
@@ -745,11 +747,11 @@
 
         <div id="problem-screen" class="screen hidden">
             <button class="back-btn" onclick="event.stopPropagation(); backToSelect()">戻る</button>
-            
-            <button id="prev-arrow" class="nav-arrow hidden" onclick="changeMainProblem(-1)">◁</button>
-            <button id="next-arrow" class="nav-arrow hidden" onclick="changeMainProblem(1)">▷</button>
 
             <div id="problem-box" class="problem-content">
+                <!-- 付箋のように問題を分けて一気に行き来できるタブ -->
+                <div class="tabs-container" id="tabs-container"></div>
+
                 <div class="problem-header">
                     <span id="prob-title">問1</span>
                     <span id="prob-info">★★☆☆☆</span>
@@ -801,7 +803,7 @@
         let currentFullText = "";
         let noticeTimer = null;
         
-        let mainClearedStatus = JSON.parse(localStorage.getItem('rtc_main_cleared')) || { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false };
+        let mainClearedStatus = JSON.parse(localStorage.getItem('rtc_main_cleared')) || { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false, 9: false };
         let previewClearedStatus = JSON.parse(localStorage.getItem('rtc_preview_cleared')) || { 1: false, 2: false, 3: false };
         let tooltipsShown = JSON.parse(localStorage.getItem('rtc_tooltips_shown')) || { 1: false, 3: false, 8: false };
 
@@ -947,30 +949,23 @@
                             <div style="width:43%; text-align:center;">English</div>
                         </div>
                         <div style="display:flex; width:140px; position:relative; align-items:center;">
-                            <!-- 左の循環矢印 -->
                             <svg width="14" height="46" viewBox="0 0 14 46" style="display:block; flex-shrink:0; overflow:visible;">
                                 <path d="M 13 42 L 3 42 L 3 4 L 11 4 L 11 9" fill="none" stroke="white" stroke-width="1" stroke-linejoin="round"/>
                                 <polyline points="8.5,6.5 11,9.5 13.5,6.5" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
-
-                            <!-- 日本語とEnglishの4段の枠 -->
                             <div style="display:flex; flex-direction:column; justify-content:space-between; flex:1; height:46px; position:relative;">
-                                <!-- 中央の破線 -->
                                 <div style="position:absolute; top:2px; bottom:2px; left:50%; transform:translateX(-50%); border-left:1px dashed rgba(255,255,255,0.7); z-index:0;"></div>
                                 
-                                <!-- 1段目 -->
                                 <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">Ⅰ</div>
                                     <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">&nbsp;</div>
                                 </div>
-                                <!-- 2段目 -->
                                 <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">&nbsp;</div>
                                     <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">Ⅱ</div>
                                 </div>
-                                <!-- 3段目 ( [A] / [B] ) -->
                                 <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">Ⅲ</div>
                                     <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
@@ -980,7 +975,6 @@
                                         <span style="flex:1.2; border-bottom:1px solid white; padding-bottom:1px;">[B]</span>
                                     </div>
                                 </div>
-                                <!-- 4段目 -->
                                 <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">&nbsp;</div>
                                     <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
@@ -993,7 +987,6 @@
                             ※[A]は[B]より短い単語
                         </div>
                         
-                        <!-- 下部の文字抜き出し -->
                         <div style="display:flex; flex-direction:column; gap:1px; font-size:7.5px; align-items:flex-start; margin-top:1px; padding-left:14px; width:140px; box-sizing:border-box;">
                             <div style="display:flex; align-items:center; gap:2px;">
                                 <span style="width:14px; font-size:7px;">Ⅰ...</span>
@@ -1085,6 +1078,20 @@
                 ],
                 answers: ["カオス"],
                 placeholder: "カタカナで入力",
+                isDual: false
+            },
+            9: {
+                title: "問9",
+                info: "★★★☆☆",
+                isCustom: true,
+                lines: [
+                    "<div style='font-size:8.5px; margin-bottom:4px; text-align:center;'>？に入る単語を答えなさい。</div>",
+                    `<div style='font-size:10px; text-align:center; line-height:1.6;'>
+                        <span class="box-char">12</span>, __im, __rgue に<br>「ひつじ」を入れて並び替える。
+                    </div>`
+                ],
+                answers: ["CHIMERA", "キメラ", "Chimera", "きめら"],
+                placeholder: "英字またはカタカナで入力",
                 isDual: false
             }
         };
@@ -1181,23 +1188,6 @@
                     checkAnswer();
                 }
             });
-
-            window.addEventListener('keydown', (e) => {
-                if (document.getElementById('problem-screen').classList.contains('hidden')) return;
-                if (mode === 'main') {
-                    if (e.key === 'ArrowLeft') {
-                        if (currentProblem > 1) {
-                            if (currentProblem === 5) return;
-                            loadProblem(currentProblem - 1);
-                        }
-                    } else if (e.key === 'ArrowRight') {
-                        if (currentProblem === 4) return;
-                        if (mainClearedStatus[currentProblem] && currentProblem < 8) {
-                            loadProblem(currentProblem + 1);
-                        }
-                    }
-                }
-            });
         });
 
         function typeText(text) {
@@ -1232,7 +1222,7 @@
         function confirmReset(isYes) {
             document.getElementById('custom-modal').classList.add('hidden');
             if (isYes) {
-                mainClearedStatus = { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false };
+                mainClearedStatus = { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false, 9: false };
                 localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
                 
                 tooltipsShown = { 1: false, 3: false, 8: false };
@@ -1278,7 +1268,7 @@
         }
 
         function handleGlobalClick(event) {
-            if ((storyStep >= 1 && storyStep <= 3) || (storyStep >= 10 && storyStep <= 11)) {
+            if ((storyStep >= 1 && storyStep <= 3) || storyStep === 10 || storyStep === 20) {
                 if (event.target.closest('button') || event.target.closest('input') || event.target.closest('select') || event.target.closest('#custom-modal')) {
                     return;
                 }
@@ -1305,12 +1295,13 @@
                 document.getElementById('story-box').classList.remove('show');
                 loadProblem(1);
             } else if (storyStep === 10) {
-                storyStep = 11;
-                typeText("続きがある…");
-            } else if (storyStep === 11) {
                 storyStep = 0;
                 document.getElementById('story-box').classList.remove('show');
                 loadProblem(5);
+            } else if (storyStep === 20) {
+                storyStep = 0;
+                document.getElementById('story-box').classList.remove('show');
+                loadProblem(9);
             }
         }
 
@@ -1327,7 +1318,7 @@
                 document.getElementById('moon-element').classList.add('game-started');
 
                 let targetNum = 1;
-                for (let i = 1; i <= 8; i++) {
+                for (let i = 1; i <= 9; i++) {
                     if (!mainClearedStatus[i]) {
                         targetNum = i;
                         break;
@@ -1342,7 +1333,7 @@
             const previewSolved = Object.values(previewClearedStatus).filter(Boolean).length;
             const totalSolved = mainSolved + previewSolved;
 
-            const text = encodeURIComponent(`全11問中 ${totalSolved}問解けた！ #web謎 #ReverseTheCurse`);
+            const text = encodeURIComponent(`全12問中 ${totalSolved}問解けた！ #web謎 #ReverseTheCurse`);
             const url = `https://twitter.com/intent/tweet?text=${text}`;
             window.open(url, '_blank');
         }
@@ -1441,9 +1432,7 @@
 
             const probBox = document.getElementById('problem-box');
             const clearedBadge = document.getElementById('cleared-badge');
-
-            document.getElementById('prev-arrow').classList.add('hidden');
-            document.getElementById('next-arrow').classList.add('hidden');
+            document.getElementById('tabs-container').innerHTML = ""; // プレビュー時はタブ非表示
 
             if (previewClearedStatus[num]) {
                 probBox.classList.add('cleared-effect');
@@ -1472,6 +1461,17 @@
             
             tooltipContainer.classList.add('hidden');
             probInfo.classList.remove('underline-dashed');
+
+            // 付箋タブの生成（問1〜9を一気に行き来可能、クリア済みは青・未クリアは灰色）
+            const tabsContainer = document.getElementById('tabs-container');
+            let tabsHtml = "";
+            for (let i = 1; i <= 9; i++) {
+                const isCleared = mainClearedStatus[i];
+                const isActive = (i === currentProblem) ? 'active' : '';
+                const clearedClass = isCleared ? 'cleared' : '';
+                tabsHtml += `<button class="prob-tab ${clearedClass} ${isActive}" onclick="loadProblem(${i})">問${i}</button>`;
+            }
+            tabsContainer.innerHTML = tabsHtml;
 
             let html = "";
             if (p.isCustom) {
@@ -1526,41 +1526,9 @@
                 clearedBadge.innerText = "";
             }
 
-            const prevArrow = document.getElementById('prev-arrow');
-            const nextArrow = document.getElementById('next-arrow');
-
-            if (currentProblem > 1) {
-                if (currentProblem === 5) {
-                    prevArrow.classList.add('hidden');
-                } else {
-                    prevArrow.classList.remove('hidden');
-                }
-            } else {
-                prevArrow.classList.add('hidden');
-            }
-
-            if (currentProblem === 4) {
-                nextArrow.classList.add('hidden');
-            } else if (mainClearedStatus[currentProblem] && currentProblem < 8) {
-                nextArrow.classList.remove('hidden');
-            } else {
-                nextArrow.classList.add('hidden');
-            }
-
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('select-screen').classList.add('hidden');
             document.getElementById('problem-screen').classList.remove('hidden');
-        }
-
-        function changeMainProblem(direction) {
-            const nextNum = currentProblem + direction;
-            
-            if (currentProblem === 4 && nextNum === 5) return;
-            if (currentProblem === 5 && nextNum === 4) return;
-
-            if (nextNum >= 1 && nextNum <= 8) {
-                loadProblem(nextNum);
-            }
         }
 
         function checkAnswer() {
@@ -1601,16 +1569,31 @@
                     mainClearedStatus[currentProblem] = true;
                     localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
 
+                    // タブの色を即座に更新するためタブを再描画
+                    const tabsContainer = document.getElementById('tabs-container');
+                    let tabsHtml = "";
+                    for (let i = 1; i <= 9; i++) {
+                        const isCleared = mainClearedStatus[i];
+                        const isActive = (i === currentProblem) ? 'active' : '';
+                        const clearedClass = isCleared ? 'cleared' : '';
+                        tabsHtml += `<button class="prob-tab ${clearedClass} ${isActive}" onclick="loadProblem(${i})">問${i}</button>`;
+                    }
+                    tabsContainer.innerHTML = tabsHtml;
+
                     if (currentProblem === 4) {
-                        document.getElementById('next-arrow').classList.add('hidden');
                         setTimeout(() => {
                             document.getElementById('problem-screen').classList.add('hidden');
                             storyStep = 10;
                             document.getElementById('story-box').classList.add('show');
                             typeText("なんでこんなところに謎解きが落ちてるの？");
                         }, 1000);
-                    } else if (currentProblem < 8) {
-                        document.getElementById('next-arrow').classList.remove('hidden');
+                    } else if (currentProblem === 8) {
+                        setTimeout(() => {
+                            document.getElementById('problem-screen').classList.add('hidden');
+                            storyStep = 20;
+                            document.getElementById('story-box').classList.add('show');
+                            typeText("まだあるの…？");
+                        }, 1000);
                     }
                 }
             } else {
