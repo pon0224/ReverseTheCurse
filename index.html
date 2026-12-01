@@ -392,7 +392,7 @@
             font-size: clamp(9px, 2.3vw, 11px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.2);
             padding-bottom: 4px;
-            margin-bottom: 2px;
+            margin-bottom: 0px;
             position: relative;
         }
 
@@ -461,9 +461,8 @@
         }
 
         .q8-box-highlight {
-            border-color: #ffeb3b !important;
             color: #ffeb3b !important;
-            box-shadow: 0 0 4px rgba(255, 235, 59, 0.5);
+            text-shadow: 0 0 4px rgba(255, 235, 59, 0.8);
             cursor: pointer;
         }
 
@@ -476,6 +475,7 @@
             color: #ffeb3b;
         }
 
+        /* 問7用の四角枠 */
         .box-char {
             display: inline-flex;
             justify-content: center;
@@ -491,6 +491,7 @@
             font-family: monospace;
         }
 
+        /* 丸枠 */
         .circle-char {
             display: inline-flex;
             justify-content: center;
@@ -522,7 +523,7 @@
             gap: 1px;
             align-items: center;
             font-size: clamp(9px, 2.3vw, 11px);
-            margin-top: 1px;
+            margin-top: 0px;
             text-align: center;
             width: 100%;
         }
@@ -561,7 +562,7 @@
             width: 100%;
             max-width: 180px;
             justify-content: center;
-            margin-top: 4px;
+            margin-top: 2px; /* 余白削減 */
         }
 
         .answer-input {
@@ -938,62 +939,62 @@
                 info: "★★☆☆☆",
                 isCustom: true,
                 lines: [
-                    "<div style='font-size:7.5px; margin-bottom:1px; text-align:center;'>①②③④⑤⑥⑦⑧ を答えなさい。</div>",
-                    `<div style="display:flex; flex-direction:column; align-items:center; gap:1px; font-size:7.5px; margin-top:1px; width:100%;">
-                        <div style="display:flex; width:150px; justify-content:space-between; font-size:7px; font-weight:bold; padding-left:14px; box-sizing:border-box;">
+                    "<div style='font-size:7.5px; margin-bottom:0px; text-align:center;'>①②③④⑤⑥⑦⑧ を答えなさい。</div>",
+                    `<div style="display:flex; flex-direction:column; align-items:center; gap:0px; font-size:7.5px; margin-top:0px; width:100%;">
+                        <div style="display:flex; width:140px; justify-content:space-between; font-size:7px; font-weight:bold; padding-left:14px; box-sizing:border-box;">
                             <div style="width:43%; text-align:center;">日本語</div>
                             <div style="width:14%;"></div>
                             <div style="width:43%; text-align:center;">English</div>
                         </div>
-                        <div style="display:flex; width:150px; position:relative; align-items:center;">
-                            <!-- 左の循環矢印（一番下から左を通り一番上へ循環して1段目を指す） -->
-                            <svg width="14" height="54" viewBox="0 0 14 54" style="display:block; flex-shrink:0; overflow:visible;">
-                                <path d="M 13 48 L 3 48 L 3 6 L 11 6 L 11 11" fill="none" stroke="white" stroke-width="1" stroke-linejoin="round"/>
-                                <polyline points="8.5,8.5 11,11.5 13.5,8.5" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                        <div style="display:flex; width:140px; position:relative; align-items:center;">
+                            <!-- 左の循環矢印 -->
+                            <svg width="14" height="46" viewBox="0 0 14 46" style="display:block; flex-shrink:0; overflow:visible;">
+                                <path d="M 13 42 L 3 42 L 3 4 L 11 4 L 11 9" fill="none" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+                                <polyline points="8.5,6.5 11,9.5 13.5,6.5" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
 
-                            <!-- 日本語とEnglishの4段の枠（横線）と中央の破線・イコール -->
-                            <div style="display:flex; flex-direction:column; justify-content:space-between; flex:1; height:54px; position:relative;">
+                            <!-- 日本語とEnglishの4段の枠 -->
+                            <div style="display:flex; flex-direction:column; justify-content:space-between; flex:1; height:46px; position:relative;">
                                 <!-- 中央の破線 -->
                                 <div style="position:absolute; top:2px; bottom:2px; left:50%; transform:translateX(-50%); border-left:1px dashed rgba(255,255,255,0.7); z-index:0;"></div>
                                 
                                 <!-- 1段目 -->
-                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:12px;">
+                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">Ⅰ</div>
-                                    <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85);">＝</div>
+                                    <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">&nbsp;</div>
                                 </div>
                                 <!-- 2段目 -->
-                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:12px;">
+                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">&nbsp;</div>
-                                    <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85);">＝</div>
+                                    <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">Ⅱ</div>
                                 </div>
-                                <!-- 3段目 -->
-                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:13px;">
+                                <!-- 3段目 ( [A] / [B] ) -->
+                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">Ⅲ</div>
-                                    <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85);">＝</div>
-                                    <div style="width:43%; text-align:center; font-size:7px; display:flex; justify-content:center; align-items:flex-end; gap:1px;">
-                                        <span style="flex:1; border-bottom:1px solid white; padding-bottom:1px;"><span class="box-char" style="width:0.9em; height:0.9em; font-size:5.5px; margin:0;">A</span></span>
+                                    <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
+                                    <div style="width:43%; text-align:center; font-size:7px; display:flex; justify-content:center; align-items:flex-end; gap:2px;">
+                                        <span style="flex:1; border-bottom:1px solid white; padding-bottom:1px;">[A]</span>
                                         <span style="font-size:6px; padding:0 1px;">/</span>
-                                        <span style="flex:1.4; border-bottom:1px solid white; padding-bottom:1px;"><span class="box-char" style="width:0.9em; height:0.9em; font-size:5.5px; margin:0;">B</span></span>
+                                        <span style="flex:1.2; border-bottom:1px solid white; padding-bottom:1px;">[B]</span>
                                     </div>
                                 </div>
                                 <!-- 4段目 -->
-                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:12px;">
+                                <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">&nbsp;</div>
-                                    <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85);">＝</div>
+                                    <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">Ⅳ</div>
                                 </div>
                             </div>
                         </div>
 
-                        <div style="font-size:6px; text-align:right; width:150px; margin-top:1px; color:#ccc;">
-                            ※<span class="box-char" style="width:0.9em; height:0.9em; font-size:5px;">A</span>は<span class="box-char" style="width:0.9em; height:0.9em; font-size:5px;">B</span>より短い単語
+                        <div style="font-size:6px; text-align:right; width:140px; margin-top:2px; color:#ccc;">
+                            ※[A]は[B]より短い単語
                         </div>
                         
-                        <!-- 下部の文字抜き出し（小さな_文字を消去し、純粋な下線のみに） -->
-                        <div style="display:flex; flex-direction:column; gap:1.5px; font-size:7.5px; align-items:flex-start; margin-top:1px; padding-left:14px; width:150px; box-sizing:border-box;">
+                        <!-- 下部の文字抜き出し -->
+                        <div style="display:flex; flex-direction:column; gap:1px; font-size:7.5px; align-items:flex-start; margin-top:1px; padding-left:14px; width:140px; box-sizing:border-box;">
                             <div style="display:flex; align-items:center; gap:2px;">
                                 <span style="width:14px; font-size:7px;">Ⅰ...</span>
                                 <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">7</span>
@@ -1073,7 +1074,7 @@
                             </svg>
                             <span style="font-size:9px; margin-top:1px; display:flex; align-items:center;">
                                 <span style="position:relative; display:inline-flex; align-items:center;">
-                                    <span id="q8-box-a" class="box-char" style="width:1.2em; height:1.2em; margin-right:2px;" onclick="closeQ8Tooltip()">A</span>
+                                    <span id="q8-box-a" style="margin-right:2px; font-size:10.5px; font-weight:bold;" onclick="closeQ8Tooltip()">[A]</span>
                                     <div id="q8-tooltip-container" class="q8-tooltip hidden" onclick="closeQ8Tooltip()">
                                         ※以前の問題の情報が必要になる時があります。<br><span style="font-size:6.5px; opacity:0.8;">(タップして閉じる)</span>
                                     </div>
