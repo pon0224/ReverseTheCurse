@@ -962,7 +962,7 @@
                     "<div style='font-size:9px; margin-bottom:4px; text-align:center;'><span class='box-char'>12</span> が表す文字を答えなさい。</div>",
                     "<div style='font-size:9.5px; text-align:center; line-height:1.8;'>計画 ＋ <span class='box-char'>13</span> ＝ 板<br><span class='box-char'>1</span> ＋ 道 ＝ 離れて</div>"
                 ],
-                answers: ["Q"],
+                answers: ["Q", "q"],
                 placeholder: "英字で入力",
                 isDual: false
             },
@@ -1051,7 +1051,7 @@
                         </div>
                     </div>`
                 ],
-                answers: ["KARERUHA"],
+                answers: ["KARERUHA", "Kareruha", "kareruha"],
                 placeholder: "英字で入力",
                 isDual: false
             },
@@ -1064,7 +1064,7 @@
                     `<div style='font-size:10px; text-align:center; line-height:1.7;'>
                         <span class="box-char">A</span> ＝ <span class="box-char">A</span> ＋ 艮<br>
                         <span class="box-char">A</span> － <span class="circle-char">B</span> ＝ <span class="box-char">C</span><br>
-                        <span class="box-char">冖</span> ＋ <span class="box-char">C</span> ＋ <span class="circle-char">D</span> ＝ ？
+                        冖 ＋ <span class="box-char">C</span> ＋ <span class="circle-char">D</span> ＝ ？
                     </div>`,
                     "<div style='font-size:7.5px; text-align:center; margin-top:4px; opacity:0.8;'>(※ただし、◯には漢数字が入る)</div>"
                 ],
@@ -1106,7 +1106,7 @@
                         </div>
                     </div>`
                 ],
-                answers: ["CHAOS", "chaos"],
+                answers: ["CHAOS", "chaos", "Chaos"],
                 placeholder: "英字で入力",
                 isDual: false
             },
@@ -1117,12 +1117,12 @@
                 lines: [
                     "<div style='font-size:8.5px; margin-bottom:4px; text-align:center;'>{}内を並び替えるとき、並び替えた単語を答えなさい。</div>",
                     `<div style='font-size:11px; text-align:center; line-height:1.6; letter-spacing:1px;'>
-                        { <span class="box-char">12</span> - <span class="box-char">1</span> + _im + _rgue }
+                        { <span class="box-char">12</span> + _im + _rgue - <span class="box-char">1</span> }
                     </div>`,
-                    "<div style='font-size:7.5px; text-align:center; margin-top:4px; opacity:0.8;'>(※_にはどちらも「ひつじ」が入る)</div>"
+                    `<div style='font-size:7.5px; text-align:center; margin-top:4px; opacity:0.8;'>(※_にはどちらも<span style="position:relative; display:inline-flex; align-items:center;"><span id="q9-box-sheep" class="underline-dashed" onclick="closeQ9Tooltip()">「ひつじ」</span><div id="q9-tooltip-container" class="q8-tooltip hidden" onclick="closeQ9Tooltip()">どこかで見たような…<br><span style="font-size:6.5px; opacity:0.8;">(タップして閉じる)</span></div></span>が入る)</div>`
                 ],
-                answers: ["CHIMERA", "キメラ", "Chimera", "きめら"],
-                placeholder: "英字またはカタカナで入力",
+                answers: ["QUAGMIRE", "quagmire", "Quagmire"],
+                placeholder: "英字で入力",
                 isDual: false
             }
         };
@@ -1221,6 +1221,22 @@
             });
         });
 
+        // キーボードの左右キーによる問題移動対応
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                return;
+            }
+            if (mode === 'main' && !document.getElementById('problem-screen').classList.contains('hidden')) {
+                if (document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT') {
+                    if (e.key === 'ArrowLeft') {
+                        goPrev();
+                    } else if (e.key === 'ArrowRight') {
+                        goNext();
+                    }
+                }
+            }
+        });
+
         function typeText(text) {
             currentFullText = text;
             const target = document.getElementById('story-text');
@@ -1299,7 +1315,7 @@
         }
 
         function handleGlobalClick(event) {
-            if ((storyStep >= 1 && storyStep <= 3) || storyStep === 10 || storyStep === 20) {
+            if ((storyStep >= 1 && storyStep <= 3) || (storyStep >= 10 && storyStep <= 11) || storyStep === 20) {
                 if (event.target.closest('button') || event.target.closest('input') || event.target.closest('select') || event.target.closest('#custom-modal')) {
                     return;
                 }
@@ -1326,6 +1342,9 @@
                 document.getElementById('story-box').classList.remove('show');
                 loadProblem(1);
             } else if (storyStep === 10) {
+                storyStep = 11;
+                typeText("続きがある…");
+            } else if (storyStep === 11) {
                 storyStep = 0;
                 document.getElementById('story-box').classList.remove('show');
                 loadProblem(5);
@@ -1430,15 +1449,24 @@
             localStorage.setItem('rtc_tooltips_shown', JSON.stringify(tooltipsShown));
         }
 
+        function closeQ9Tooltip() {
+            const q9Tooltip = document.getElementById('q9-tooltip-container');
+            const q9BoxSheep = document.getElementById('q9-box-sheep');
+            if (q9Tooltip) q9Tooltip.classList.add('hidden');
+            if (q9BoxSheep) q9BoxSheep.classList.remove('q8-box-highlight');
+            tooltipsShown[9] = true;
+            localStorage.setItem('rtc_tooltips_shown', JSON.stringify(tooltipsShown));
+        }
+
         function goPrev() {
-            if (mode === 'preview') return; // 先行問題では移動ボタン無効
+            if (mode === 'preview') return; 
             if (currentProblem > 1 && currentProblem !== 5) {
                 loadProblem(currentProblem - 1);
             }
         }
 
         function goNext() {
-            if (mode === 'preview') return; // 先行問題では移動ボタン無効
+            if (mode === 'preview') return; 
             if (mainClearedStatus[currentProblem] && currentProblem !== 4 && currentProblem !== 8) {
                 loadProblem(currentProblem + 1);
             }
@@ -1460,7 +1488,6 @@
             const btnPrev = document.getElementById('btn-prev');
             const btnNext = document.getElementById('btn-next');
             
-            // 先行問題では付箋タブおよび左右の移動ボタンを非表示
             tabsContainer.classList.add('hidden');
             btnPrev.classList.add('hidden');
             btnNext.classList.add('hidden');
@@ -1520,7 +1547,6 @@
             const btnNext = document.getElementById('btn-next');
 
             if (mainClearedStatus[8]) {
-                // 問8クリア後：付箋表示、画面左右の▷◁は非表示
                 tabsContainer.classList.remove('hidden');
                 btnPrev.classList.add('hidden');
                 btnNext.classList.add('hidden');
@@ -1534,7 +1560,6 @@
                 }
                 tabsContainer.innerHTML = tabsHtml;
             } else {
-                // 問8クリア前：付箋非表示、画面左右の▷◁表示制御
                 tabsContainer.classList.add('hidden');
                 btnPrev.classList.remove('hidden');
                 btnNext.classList.remove('hidden');
@@ -1578,10 +1603,10 @@
                 if (q8Tooltip) q8Tooltip.classList.remove('hidden');
                 if (q8BoxA) q8BoxA.classList.add('q8-box-highlight');
             } else if (num === 9 && !tooltipsShown[9]) {
-                tooltipText.innerHTML = "※複数の問題に関連する問題では、難しい単語などが必要になることがあるため、検索が推奨されています。<br><span style='font-size:6.5px; opacity:0.8;'>(タップして閉じる)</span>";
-                tooltipContainer.classList.remove('hidden');
-                probInfo.classList.add('underline-dashed');
-                tooltipContainer.dataset.targetNum = 9;
+                const q9Tooltip = document.getElementById('q9-tooltip-container');
+                const q9BoxSheep = document.getElementById('q9-box-sheep');
+                if (q9Tooltip) q9Tooltip.classList.remove('hidden');
+                if (q9BoxSheep) q9BoxSheep.classList.add('q8-box-highlight');
             }
             
             if (p.isDual) {
@@ -1674,7 +1699,7 @@
                             document.getElementById('problem-screen').classList.add('hidden');
                             storyStep = 10;
                             document.getElementById('story-box').classList.add('show');
-                            typeText("なんでこんなところに謎解きが落ちてるの？");
+                            typeText("なんでこんなところに謎解きが…？");
                         }, 1000);
                     } else if (currentProblem === 8) {
                         setTimeout(() => {
