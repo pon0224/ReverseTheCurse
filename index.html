@@ -1221,7 +1221,7 @@
             });
         });
 
-        // キーボードの左右キーによる問題移動対応
+        // キーボードの左右キーによる問題移動対応（問8クリア後は全問自由に行き来可能に調整）
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 return;
@@ -1460,15 +1460,29 @@
 
         function goPrev() {
             if (mode === 'preview') return; 
-            if (currentProblem > 1 && currentProblem !== 5) {
-                loadProblem(currentProblem - 1);
+            if (mainClearedStatus[8]) {
+                // 問8クリア後は全問を自由に循環
+                let next = currentProblem - 1;
+                if (next < 1) next = 9;
+                loadProblem(next);
+            } else {
+                if (currentProblem > 1 && currentProblem !== 5) {
+                    loadProblem(currentProblem - 1);
+                }
             }
         }
 
         function goNext() {
             if (mode === 'preview') return; 
-            if (mainClearedStatus[currentProblem] && currentProblem !== 4 && currentProblem !== 8) {
-                loadProblem(currentProblem + 1);
+            if (mainClearedStatus[8]) {
+                // 問8クリア後は全問を自由に循環
+                let next = currentProblem + 1;
+                if (next > 9) next = 1;
+                loadProblem(next);
+            } else {
+                if (mainClearedStatus[currentProblem] && currentProblem !== 4 && currentProblem !== 8) {
+                    loadProblem(currentProblem + 1);
+                }
             }
         }
 
