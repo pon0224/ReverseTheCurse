@@ -902,7 +902,7 @@
         <!-- 謎解きメイン画面 -->
         <div id="problem-screen" class="screen hidden">
             <button class="back-btn" onclick="event.stopPropagation(); backToSelect()">戻る</button>
-            <button id="mode-switch-btn" class="mode-switch-btn" onclick="event.stopPropagation(); toggleAppMode()">楽曲画面へ</button>
+            <button id="mode-switch-btn" class="mode-switch-btn hidden" onclick="event.stopPropagation(); toggleAppMode()">楽曲画面へ</button>
 
             <!-- 画面左右に配置する移動ボタン -->
             <button id="btn-prev" class="side-nav-btn" onclick="goPrev()">◁</button>
@@ -963,7 +963,7 @@
         <!-- 楽曲一覧画面 -->
         <div id="music-screen" class="screen hidden">
             <button class="back-btn" onclick="event.stopPropagation(); backToSelect()">戻る</button>
-            <button id="mode-switch-btn-2" class="mode-switch-btn" onclick="event.stopPropagation(); toggleAppMode()">謎解き画面へ</button>
+            <button id="mode-switch-btn-2" class="mode-switch-btn hidden" onclick="event.stopPropagation(); toggleAppMode()">謎解き画面へ</button>
 
             <div class="music-screen-content">
                 <div style="font-size: 11px; font-weight: bold; margin-bottom: 15px;">楽曲一覧</div>
@@ -976,17 +976,20 @@
         <!-- 楽曲詳細画面（左：歌詞、右：問10） -->
         <div id="song-detail-screen" class="screen hidden">
             <button class="back-btn" onclick="event.stopPropagation(); closeSongDetail()">戻る</button>
-            <button id="mode-switch-btn-3" class="mode-switch-btn" onclick="event.stopPropagation(); toggleAppMode()">謎解き画面へ</button>
+            <button id="mode-switch-btn-3" class="mode-switch-btn hidden" onclick="event.stopPropagation(); toggleAppMode()">謎解き画面へ</button>
 
             <div class="music-screen-content">
-                <div style="font-size: 11px; font-weight: bold; margin-bottom: 4px;">逆転劇</div>
+                <div style="font-size: 14px; font-weight: bold; margin-bottom: 2px;">逆転劇</div>
+                <div style="font-size: 7.5px; color: #aaa; margin-bottom: 6px; text-align: center;">
+                    作詞：ユリイ・カノン<br>
+                    作曲：ユリイ・カノン<br>
+                    編曲：ユリイ・カノン, 廣澤優也
+                </div>
                 <div class="song-detail-container">
                     <div class="song-lyrics-pane" id="song-lyrics-text">
-(ここに「逆転劇」の歌詞が表示されます)
-正しさをかざして 誰かを裁くその前に
-自身の醜さを鏡に映してみろよ
-淀んだ世界で足掻く僕らの
-終わりなき夜を抜け出すための物語――
+果てのない暗い闇でなければ
+幽かな光も見えずにいた
+悲劇は少しの奇跡で逆転劇になる
                     </div>
                     <div class="song-q10-pane">
                         <div style="font-weight: bold; margin-bottom: 4px; color: #ffeb3b;">問10</div>
@@ -1411,7 +1414,21 @@
             }
         });
 
+        function updateModeSwitchVisibility() {
+            const switches = document.querySelectorAll('.mode-switch-btn');
+            // 先行問題、または本編でも問9未クリアの場合は非表示
+            const canShow = (mode === 'main' && mainClearedStatus[9]);
+            switches.forEach(btn => {
+                if (canShow) {
+                    btn.classList.remove('hidden');
+                } else {
+                    btn.classList.add('hidden');
+                }
+            });
+        }
+
         function toggleAppMode() {
+            if (!mainClearedStatus[9]) return; // 問9未クリア時は切り替え不可
             if (appMode === 'riddle') {
                 appMode = 'music';
                 document.getElementById('problem-screen').classList.add('hidden');
@@ -1424,6 +1441,7 @@
                 document.getElementById('song-detail-screen').classList.add('hidden');
                 document.getElementById('problem-screen').classList.remove('hidden');
             }
+            updateModeSwitchVisibility();
         }
 
         function updateMusicScreen() {
@@ -1450,20 +1468,24 @@
             if (!mainClearedStatus[9]) return;
             document.getElementById('music-screen').classList.add('hidden');
             document.getElementById('song-detail-screen').classList.remove('hidden');
+            updateModeSwitchVisibility();
         }
 
         function closeSongDetail() {
             document.getElementById('song-detail-screen').classList.add('hidden');
             document.getElementById('music-screen').classList.remove('hidden');
             updateMusicScreen();
+            updateModeSwitchVisibility();
         }
 
         function openSongDetailFromLink(event) {
             event.stopPropagation();
+            if (!mainClearedStatus[9]) return;
             appMode = 'music';
             document.getElementById('problem-screen').classList.add('hidden');
             document.getElementById('music-screen').classList.add('hidden');
             document.getElementById('song-detail-screen').classList.remove('hidden');
+            updateModeSwitchVisibility();
         }
 
         function typeText(text) {
@@ -1776,6 +1798,7 @@
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('select-screen').classList.add('hidden');
             document.getElementById('problem-screen').classList.remove('hidden');
+            updateModeSwitchVisibility();
         }
 
         function loadProblem(num) {
@@ -1790,9 +1813,9 @@
             document.getElementById('prob-title').innerText = p.title;
             probInfo.innerText = p.info;
 
-            // 問4と問5のときのみ「🔗逆転劇」リンクを表示
+            // 問4と問5かつ問9クリア済みの場合のみ「🔗逆転劇」リンクを表示
             const linkArea = document.getElementById('q4-5-link-area');
-            if (num === 4 || num === 5) {
+            if ((num === 4 || num === 5) && mainClearedStatus[9]) {
                 linkArea.classList.remove('hidden');
             } else {
                 linkArea.classList.add('hidden');
@@ -1900,6 +1923,7 @@
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('select-screen').classList.add('hidden');
             document.getElementById('problem-screen').classList.remove('hidden');
+            updateModeSwitchVisibility();
         }
 
         function checkAnswer() {
@@ -1973,6 +1997,8 @@
                             document.getElementById('story-box').classList.add('show');
                             typeText("まだあるの…？");
                         }, 1000);
+                    } else if (currentProblem === 9) {
+                        updateModeSwitchVisibility();
                     }
                 }
             } else {
