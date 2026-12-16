@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Reverse The Curse 体験版</title>
+    <title>Reverse The Curse</title>
 
     <link rel="icon" href="images/moon.png" type="image/png">
     <link rel="apple-touch-icon" href="images/moon.png">
 
-    <meta property="og:title" content="Reverse The Curse 体験版">
+    <meta property="og:title" content="Reverse The Curse">
     <meta property="og:description" content="Web謎解きゲーム">
     <meta property="og:image" content="images/moon.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -384,13 +384,11 @@
             border-color: rgba(46, 160, 67, 0.5);
         }
 
-        /* 先行問題2の文字サイズ調整用クラス */
         .small-char-1, .small-char-2 {
             font-size: 0.75em;
             vertical-align: baseline;
         }
 
-        /* 画面左右に配置する ◁ ▷ ボタンのスタイル */
         .side-nav-btn {
             position: absolute;
             top: 50%;
@@ -416,7 +414,6 @@
         #btn-prev { left: 10px; }
         #btn-next { right: 10px; }
 
-        /* 右上切り替えスイッチのスタイル */
         .mode-switch-btn {
             position: absolute;
             top: 8px;
@@ -438,7 +435,6 @@
             transform: scale(1.03);
         }
 
-        /* 楽曲画面（一覧・詳細）のスタイル */
         .music-screen-content {
             width: 88%;
             height: 85%;
@@ -490,7 +486,6 @@
             cursor: not-allowed !important;
         }
 
-        /* 楽曲詳細画面（左右分割） */
         .song-detail-container {
             display: flex;
             width: 100%;
@@ -525,13 +520,11 @@
             border: 1px solid transparent;
         }
 
-        /* 問10のクリア時エフェクト */
         .song-q10-pane.cleared-effect {
             background: rgba(5, 7, 12, 0.95);
             border-color: rgba(46, 160, 67, 0.5);
         }
 
-        /* リンクアイコン用のスタイル */
         .link-icon-inline {
             display: inline-flex;
             align-items: center;
@@ -547,7 +540,6 @@
             color: #79c0ff;
         }
 
-        /* 付箋タブ（問題スイッチャー）スタイル */
         .tabs-container {
             display: flex;
             gap: 2px;
@@ -576,7 +568,6 @@
             background-color: rgba(31, 111, 235, 0.85); 
         }
 
-        /* 問4・問5のタブを緑にするスタイル */
         .prob-tab.green-tab {
             background-color: rgba(35, 134, 54, 0.9) !important;
             border-color: rgba(46, 160, 67, 0.6);
@@ -813,7 +804,6 @@
             background-color: rgba(139, 148, 158, 0.9);
         }
 
-        /* 先行問題3専用スタイル */
         .q3-wrapper {
             display: flex;
             justify-content: center;
@@ -869,9 +859,7 @@
 
         <div id="notice-screen">
             <div class="notice-text">
-                この作品はフィクションであり、<br>
-                ユリイ・カノン様の楽曲からインスピレーションを得て制作された二次創作ですが、<br>
-                ユリイ・カノン様の楽曲にて展開されているストーリーとは無関係です。
+                仮
             </div>
         </div>
 
@@ -895,7 +883,7 @@
 
         <div id="title-screen" class="screen">
             <div class="title-overlay" id="title-overlay-box">
-                <h1>Reverse The Curse <span style="font-size: 0.6em; color: #ccc;">(体験版)</span></h1>
+                <h1>Reverse The Curse</h1>
                 <div class="menu-buttons">
                     <button class="menu-btn" onclick="startGame()">はじめから</button>
                     <button class="menu-btn" onclick="loadGame()">つづきから</button>
@@ -917,23 +905,20 @@
             </div>
         </div>
 
-        <!-- 謎解きメイン画面 -->
         <div id="problem-screen" class="screen hidden">
             <button class="back-btn" onclick="event.stopPropagation(); backToSelect()">戻る</button>
             <button id="mode-switch-btn" class="mode-switch-btn hidden" onclick="event.stopPropagation(); toggleAppMode()">楽曲画面へ</button>
 
-            <!-- 画面左右に配置する移動ボタン -->
             <button id="btn-prev" class="side-nav-btn" onclick="goPrev()">◁</button>
             <button id="btn-next" class="side-nav-btn" onclick="goNext()">▷</button>
 
             <div id="problem-box" class="problem-content">
-                <!-- 付箋タブ（問8クリア後に表示） -->
                 <div class="tabs-container hidden" id="tabs-container"></div>
 
                 <div class="problem-header">
                     <div style="display: flex; align-items: center; gap: 4px;">
                         <span id="prob-title">問1</span>
-                        <span id="q4-5-link-area" class="hidden">
+                        <span id="q4-5-link-area" class="hidden" style="display:none !important;">
                             <span class="link-icon-inline" onclick="openSongDetailFromLink(event)">
                                 <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>逆転劇
                             </span>
@@ -978,20 +963,16 @@
             </div>
         </div>
 
-        <!-- 楽曲一覧画面 -->
         <div id="music-screen" class="screen hidden">
             <button class="back-btn" onclick="event.stopPropagation(); backToSelect()">戻る</button>
             <button id="mode-switch-btn-2" class="mode-switch-btn hidden" onclick="event.stopPropagation(); toggleAppMode()">謎解き画面へ</button>
 
             <div class="music-screen-content">
                 <div style="font-size: 11px; font-weight: bold; margin-bottom: 15px;">楽曲一覧</div>
-                <div id="song-list-container" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
-                    <!-- 問9クリア後にアンロック表示 -->
-                </div>
+                <div id="song-list-container" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;"></div>
             </div>
         </div>
 
-        <!-- 楽曲詳細画面（左：YouTube動画、右：問10） -->
         <div id="song-detail-screen" class="screen hidden">
             <button class="back-btn" onclick="event.stopPropagation(); closeSongDetail()">戻る</button>
             <button id="mode-switch-btn-3" class="mode-switch-btn hidden" onclick="event.stopPropagation(); toggleAppMode()">謎解き画面へ</button>
@@ -1026,7 +1007,7 @@
     <script>
         let currentProblem = 1;
         let mode = 'main'; 
-        let appMode = 'riddle'; // 'riddle' or 'music'
+        let appMode = 'riddle';
         let storyStep = 0; 
         let typingTimer = null;
         let isTyping = false;
@@ -1041,12 +1022,7 @@
             1: {
                 title: "問1",
                 info: "★★☆☆☆",
-                lines: [
-                    "？に入る文字を答えなさい。",
-                    "鉄 → 血",
-                    "メモ → 矢",
-                    "すし → ?"
-                ],
+                lines: ["？に入る文字を答えなさい。", "鉄 → 血", "メモ → 矢", "すし → ?"],
                 answers: ["さ"],
                 placeholder: "ひらがなで入力",
                 isDual: false
@@ -1122,19 +1098,13 @@
                                 <line x1="20" y1="5" x2="20" y2="33" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
                                 <path d="M 20 20 Q 14 27 8 32" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
                                 <path d="M 20 20 Q 26 27 32 32" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-                                <!-- 循環する矢印 -->
-                                <path d="M 22 10 Q 30 10 30 16 Q 30 22 22 22" fill="none" stroke="#66cc66" stroke-width="1.2" />
-                                <polygon points="21,22 25,19 25,25" fill="#66cc66" />
-                                <path d="M 18 22 Q 10 22 10 16 Q 10 10 18 10" fill="none" stroke="#66cc66" stroke-width="1.2" />
-                                <polygon points="19,10 15,7 15,13" fill="#66cc66" />
+                                <circle cx="20" cy="5" r="3.5" fill="#3b82f6"/>
                             </svg>
                             <div style="display: flex; width: 35px; justify-content: space-between; font-size: 10px;">
-                                <span>↙</span>
-                                <span>↘</span>
+                                <span>↙</span><span>↘</span>
                             </div>
                             <div style="display: flex; width: 35px; justify-content: space-between; font-size: 9.5px;">
-                                <span style="color: #ffffff;">A</span>
-                                <span style="color: #ffffff;">B</span>
+                                <span style="color: #ffffff;">A</span><span style="color: #ffffff;">B</span>
                             </div>
                         </div>
                         <div style="display: flex; flex-direction: column; align-items: center;">
@@ -1142,15 +1112,13 @@
                                 <path d="M 12 12 L 28 12 L 28 22 L 12 22 L 12 32 L 30 32" stroke="white" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
                                 <line x1="30" y1="32" x2="30" y2="28" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
                                 <line x1="12" y1="22" x2="12" y2="18" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-                                <ellipse cx="12" cy="19" rx="5" ry="5" fill="none" stroke="#66cc66" stroke-width="1.2" />
+                                <circle cx="12" cy="15" r="3.5" fill="#3b82f6"/>
                             </svg>
                             <div style="display: flex; width: 35px; justify-content: space-between; font-size: 10px;">
-                                <span>↙</span>
-                                <span>↘</span>
+                                <span>↙</span><span>↘</span>
                             </div>
                             <div style="display: flex; width: 35px; justify-content: space-between; font-size: 9.5px;">
-                                <span style="color: #ffffff;">C</span>
-                                <span style="color: #ffffff;">D</span>
+                                <span style="color: #ffffff;">C</span><span style="color: #ffffff;">D</span>
                             </div>
                         </div>
                     </div>`
@@ -1178,25 +1146,23 @@
                     "<div style='font-size:7.5px; margin-bottom:0px; text-align:center;'>①②③④⑤⑥⑦⑧ を答えなさい。</div>",
                     `<div style="display:flex; flex-direction:column; align-items:center; gap:0px; font-size:7.5px; margin-top:0px; width:100%;">
                         <div style="display:flex; width:140px; justify-content:space-between; font-size:7px; font-weight:bold; padding-left:14px; box-sizing:border-box;">
-                            <div style="width:43%; text-align:center;">日本語</div>
-                            <div style="width:14%;"></div>
-                            <div style="width:43%; text-align:center;">English</div>
+                            <div style="width:43%; text-align:center;">日本語</div><div style="width:14%;"></div><div style="width:43%; text-align:center;">English</div>
                         </div>
                         <div style="display:flex; width:140px; position:relative; align-items:center;">
-                            <svg width="14" height="46" viewBox="0 0 14 46" style="display:block; flex-shrink:0; overflow:visible;">
-                                <path d="M 13 42 L 3 42 L 3 4 L 11 4 L 11 9" fill="none" stroke="white" stroke-width="1" stroke-linejoin="round"/>
-                                <polyline points="8.5,6.5 11,9.5 13.5,6.5" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                            <svg width="16" height="46" viewBox="0 0 16 46" style="display:block; flex-shrink:0; overflow:visible;">
+                                <path d="M 3 4 L 3 42 L 13 42 L 13 4 Z" fill="none" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+                                <polyline points="1,23 3,27 5,23" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                <polyline points="11,23 13,19 15,23" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                             <div style="display:flex; flex-direction:column; justify-content:space-between; flex:1; height:46px; position:relative;">
                                 <div style="position:absolute; top:2px; bottom:2px; left:50%; transform:translateX(-50%); border-left:1px dashed rgba(255,255,255,0.7); z-index:0;"></div>
-                                
                                 <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">Ⅰ</div>
                                     <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
-                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">&nbsp;</div>
+                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;"> </div>
                                 </div>
                                 <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
-                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">&nbsp;</div>
+                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;"> </div>
                                     <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">Ⅱ</div>
                                 </div>
@@ -1210,32 +1176,25 @@
                                     </div>
                                 </div>
                                 <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
-                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">&nbsp;</div>
+                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;"> </div>
                                     <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">Ⅳ</div>
                                 </div>
                             </div>
                         </div>
-
-                        <div style="font-size:6px; text-align:right; width:140px; margin-top:2px; color:#ccc;">
-                            ※[A]は[B]より短い単語
-                        </div>
-                        
+                        <div style="font-size:6px; text-align:right; width:140px; margin-top:2px; color:#ccc;">※[A]は[B]より短い単語</div>
                         <div style="display:flex; flex-direction:column; gap:1px; font-size:7.5px; align-items:flex-start; margin-top:1px; padding-left:14px; width:140px; box-sizing:border-box;">
                             <div style="display:flex; align-items:center; gap:2px;">
                                 <span style="width:14px; font-size:7px;">Ⅰ...</span>
                                 <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">7</span>
                                 <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">8</span>
-                                <span class="q6-blank-slot"></span>
-                                <span class="q6-blank-slot"></span>
+                                <span class="q6-blank-slot"></span><span class="q6-blank-slot"></span>
                             </div>
                             <div style="display:flex; align-items:center; gap:2px;">
                                 <span style="width:14px; font-size:7px;">Ⅱ...</span>
                                 <span class="q6-blank-slot"></span>
                                 <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">6</span>
-                                <span class="q6-blank-slot"></span>
-                                <span class="q6-blank-slot"></span>
-                                <span class="q6-blank-slot"></span>
+                                <span class="q6-blank-slot"></span><span class="q6-blank-slot"></span><span class="q6-blank-slot"></span>
                                 <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">5</span>
                             </div>
                             <div style="display:flex; align-items:center; gap:2px;">
@@ -1246,11 +1205,10 @@
                             </div>
                             <div style="display:flex; align-items:center; gap:2px;">
                                 <span style="width:14px; font-size:7px;">Ⅳ...</span>
-                                <span class="q6-blank-slot"></span>
-                                <span class="q6-blank-slot"></span>
-                                <span class="q6-blank-slot"></span>
+                                <span class="q6-blank-slot"></span><span class="q6-blank-slot"></span><span class="q6-blank-slot"></span>
                                 <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">4</span>
                                 <span class="circle-char" style="width:0.95em; height:0.95em; font-size:6.5px;">3</span>
+                                <span class="q6-blank-slot"></span>
                             </div>
                         </div>
                     </div>`
@@ -1335,12 +1293,7 @@
             1: {
                 title: "先行問題 問1",
                 info: "★★☆☆☆ / 知識必要",
-                lines: [
-                    "? に入る単語を答えなさい。",
-                    "影 → 冥界",
-                    "範囲 → 怒り",
-                    "? → 地球"
-                ],
+                lines: ["? に入る単語を答えなさい。", "影 → 冥界", "範囲 → 怒り", "? → 地球"],
                 answers: ["心臓", "心"],
                 placeholder: "漢字で入力",
                 isDual: false
@@ -1367,45 +1320,32 @@
                     <div class="q3-wrapper">
                         <div class="q3-left" style="left: -10px;">
                             <div style="position: absolute; top: 34px; left: -6px; font-size: 11px; font-weight: bold;">?</div>
-                            
                             <svg style="position: absolute; top: 0; left: 0; width: 40px; height: 85px; overflow: visible;">
                                 <path d="M 34 74 L 6 74 L 6 6 L 24 6" fill="none" stroke="white" stroke-width="1.2"/>
                                 <polygon points="21,3 27,6 21,9" fill="white"/>
                             </svg>
-
                             <div style="position: absolute; top: 0px; left: 28px; letter-spacing: 1px;">①〇〇</div>
-                            
                             <svg style="position: absolute; top: 21px; left: 41px; width: 10px; height: 10px; overflow: visible;">
                                 <line x1="0" y1="0" x2="0" y2="10" stroke="white" stroke-width="1.2"/>
                                 <line x1="4" y1="0" x2="4" y2="10" stroke="white" stroke-width="1.2"/>
                             </svg>
-                            
                             <div style="position: absolute; top: 34px; left: 38px;">①</div>
-                            
                             <svg style="position: absolute; top: 54px; left: 41px; width: 10px; height: 10px; overflow: visible;">
                                 <line x1="0" y1="0" x2="0" y2="10" stroke="white" stroke-width="1.2"/>
                                 <line x1="4" y1="0" x2="4" y2="10" stroke="white" stroke-width="1.2"/>
                             </svg>
-                            
                             <div style="position: absolute; top: 68px; left: 38px;">②</div>
-                            
                             <div style="position: absolute; top: 26px; left: 57px; font-size: 10px; transform: rotate(-20deg);">↔</div>
                             <div style="position: absolute; top: 41px; left: 54px; font-size: 8px; letter-spacing: -0.5px; transform: rotate(15deg);">--×--</div>
                             <div style="position: absolute; top: 69px; left: 54px; font-size: 8px; letter-spacing: -0.5px;">--×--</div>
-                            
                             <div style="position: absolute; top: 16px; left: 74px;">③</div>
                             <div style="position: absolute; top: 42px; left: 74px;">④</div>
                             <div style="position: absolute; top: 68px; left: 74px;">⑤</div>
                         </div>
-
                         <div class="q3-right" style="position: relative; left: -5px;">
-                            <div style="line-height: 1.15;">
-                                ⑤には③が含まれ、<br>②には①が含まれる。
-                            </div>
+                            <div style="line-height: 1.15;">⑤には③が含まれ、<br>②には①が含まれる。</div>
                             <div style="display: flex; flex-direction: column; gap: 1px; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 2px; margin-top: 2px;">
-                                <div>＝ 同じ</div>
-                                <div>↔ 反対</div>
-                                <div>--×-- 相容れない</div>
+                                <div>＝ 同じ</div><div>↔ 反対</div><div>--×-- 相容れない</div>
                             </div>
                         </div>
                     </div>
@@ -1419,28 +1359,19 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('user-answer').addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    checkAnswer();
-                }
+                if (e.key === 'Enter') { checkAnswer(); }
             });
             document.getElementById('q10-answer').addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    checkQ10Answer();
-                }
+                if (e.key === 'Enter') { checkQ10Answer(); }
             });
         });
 
         window.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                return;
-            }
+            if (e.key === 'Enter') return;
             if (appMode === 'riddle' && mode === 'main' && !document.getElementById('problem-screen').classList.contains('hidden')) {
                 if (document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT') {
-                    if (e.key === 'ArrowLeft') {
-                        goPrev();
-                    } else if (e.key === 'ArrowRight') {
-                        goNext();
-                    }
+                    if (e.key === 'ArrowLeft') goPrev();
+                    else if (e.key === 'ArrowRight') goNext();
                 }
             }
         });
@@ -1449,11 +1380,8 @@
             const switches = document.querySelectorAll('.mode-switch-btn');
             const canShow = (mode === 'main' && mainClearedStatus[9]);
             switches.forEach(btn => {
-                if (canShow) {
-                    btn.classList.remove('hidden');
-                } else {
-                    btn.classList.add('hidden');
-                }
+                if (canShow) btn.classList.remove('hidden');
+                else btn.classList.add('hidden');
             });
         }
 
@@ -1477,20 +1405,10 @@
         function updateMusicScreen() {
             const container = document.getElementById('song-list-container');
             const isUnlocked = mainClearedStatus[9];
-
             if (isUnlocked) {
-                container.innerHTML = `
-                    <div class="song-tile" onclick="openSongDetail()">
-                        <div class="song-tile-title">逆転劇</div>
-                    </div>
-                `;
+                container.innerHTML = `<div class="song-tile" onclick="openSongDetail()"><div class="song-tile-title">逆転劇</div></div>`;
             } else {
-                container.innerHTML = `
-                    <div class="song-tile song-locked">
-                        <div class="song-tile-title" style="color: #aaa;">？？？</div>
-                        <div style="font-size: 7px; color: #888; margin-top: 2px;">(問9クリアで解放)</div>
-                    </div>
-                `;
+                container.innerHTML = `<div class="song-tile song-locked"><div class="song-tile-title" style="color: #aaa;">？？？</div><div style="font-size: 7px; color: #888; margin-top: 2px;">(問9クリアで解放)</div></div>`;
             }
         }
 
@@ -1509,53 +1427,39 @@
         function checkQ10Answer() {
             const input = document.getElementById('q10-answer').value.trim();
             if (input === "") return;
-            
             if (input === "隘路") {
                 document.getElementById('q10-cleared-badge').innerText = "クリア済み";
                 document.getElementById('q10-pane-content').classList.add('cleared-effect');
-                
                 mainClearedStatus[10] = true;
                 localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
 
-                // エンディング演出：暗転 → メッセージ → タイトル画面へ
                 setTimeout(() => {
                     const fade = document.getElementById('fade-overlay');
                     const noticeScreen = document.getElementById('notice-screen');
                     const noticeText = noticeScreen.querySelector('.notice-text');
 
-                    // 1. フェードイン（暗転）
                     fade.classList.add('fade-in');
-
                     setTimeout(() => {
-                        // 2. メッセージを差し替えて表示、フェードレイヤーは解除
-                        noticeText.innerHTML = "これにて体験版は終了となります。<br>完成版をお待ちください！";
+                        noticeText.innerHTML = "仮";
                         noticeScreen.classList.add('show');
                         fade.classList.remove('fade-in');
 
-                        // 3. 数秒後に再度暗転してタイトルへ戻る
                         setTimeout(() => {
                             fade.classList.add('fade-in');
-                            
                             setTimeout(() => {
-                                // 状態リセット
                                 noticeScreen.classList.remove('show');
                                 document.getElementById('song-detail-screen').classList.add('hidden');
                                 document.getElementById('bg-element').src = 'images/background-1.png';
                                 document.getElementById('moon-element').classList.remove('game-started');
                                 document.getElementById('title-screen').classList.remove('hidden');
-
-                                // フェードアウトしてタイトル画面表示
                                 fade.classList.remove('fade-in');
-                                
-                                // テキストを元の初期ロード用に復元しておく
                                 setTimeout(() => {
-                                    noticeText.innerHTML = "この作品はフィクションであり、<br>ユリイ・カノン様の楽曲からインスピレーションを得て制作された二次創作ですが、<br>ユリイ・カノン様の楽曲にて展開されているストーリーとは無関係です。";
+                                    noticeText.innerHTML = "仮";
                                 }, 600);
                             }, 600);
                         }, 4000);
                     }, 600);
-                }, 1500); // 正解後の余韻
-
+                }, 1500);
             } else {
                 const pane = document.getElementById('q10-pane-content');
                 pane.classList.remove('shake');
@@ -1596,9 +1500,7 @@
             target.innerText = "";
             isTyping = true;
             let i = 0;
-
             if (typingTimer) clearInterval(typingTimer);
-
             typingTimer = setInterval(() => {
                 if (i < text.length) {
                     target.innerText += text.charAt(i);
@@ -1627,13 +1529,10 @@
             if (isYes) {
                 mainClearedStatus = { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false, 9: false, 10: false };
                 localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
-                
                 tooltipsShown = { 1: false, 3: false, 8: false, 9: false };
                 localStorage.setItem('rtc_tooltips_shown', JSON.stringify(tooltipsShown));
-
                 document.getElementById('q10-answer').value = "";
                 updateQ10Status();
-
                 proceedStartGame();
             }
         }
@@ -1642,35 +1541,26 @@
             mode = 'main';
             appMode = 'riddle';
             document.getElementById('title-screen').classList.add('hidden');
-            
             const noticeScreen = document.getElementById('notice-screen');
             noticeScreen.classList.add('show');
-
             if (noticeTimer) clearTimeout(noticeTimer);
-            noticeTimer = setTimeout(() => {
-                closeNotice();
-            }, 4500);
+            noticeTimer = setTimeout(() => { closeNotice(); }, 4500);
         }
 
         function closeNotice() {
             if (noticeTimer) clearTimeout(noticeTimer);
             document.getElementById('notice-screen').classList.remove('show');
-
             const fade = document.getElementById('fade-overlay');
             fade.classList.add('fade-in');
-
             setTimeout(() => {
                 document.getElementById('bg-element').src = 'images/background-2.png';
                 document.getElementById('moon-element').classList.add('game-started');
-
                 fade.classList.remove('fade-in');
-
                 setTimeout(() => {
                     storyStep = 1;
                     document.getElementById('story-box').classList.add('show');
                     typeText("眼下に広がる無機質な街。");
                 }, 300);
-
             }, 600);
         }
 
@@ -1694,7 +1584,6 @@
                 isTyping = false;
                 return;
             }
-
             if (storyStep === 1) {
                 storyStep = 2;
                 typeText("月の光に導かれ、ここにやってきた。");
@@ -1731,7 +1620,6 @@
             } else {
                 document.getElementById('bg-element').src = 'images/background-2.png';
                 document.getElementById('moon-element').classList.add('game-started');
-
                 let targetNum = 1;
                 for (let i = 1; i <= 9; i++) {
                     if (!mainClearedStatus[i]) {
@@ -1744,15 +1632,13 @@
         }
 
         function postX() {
-            const titleBox = document.getElementById('title-overlay-box');
-            titleBox.classList.remove('shake');
-            void titleBox.offsetWidth;
-            titleBox.classList.add('shake');
-            
-            document.getElementById('modal-message').innerText = "体験版では使用できません";
-            document.getElementById('modal-confirm-btns').classList.add('hidden');
-            document.getElementById('modal-alert-btns').classList.remove('hidden');
-            document.getElementById('custom-modal').classList.remove('hidden');
+            let clearedCount = 0;
+            for (let i = 1; i <= 9; i++) {
+                if (mainClearedStatus[i]) clearedCount++;
+            }
+            if (mainClearedStatus[10]) clearedCount++;
+            let text = encodeURIComponent(clearedCount + "/50問解いた！ #ReverseTheCurse #web謎");
+            window.open("https://twitter.com/intent/tweet?text=" + text, "_blank");
         }
 
         function openProblemSelect() {
@@ -1789,21 +1675,16 @@
         function updatePreviewSelectButtons() {
             for (let i = 1; i <= 3; i++) {
                 const btn = document.getElementById(`btn-p${i}`);
-                if (previewClearedStatus[i]) {
-                    btn.classList.add('cleared');
-                } else {
-                    btn.classList.remove('cleared');
-                }
+                if (previewClearedStatus[i]) btn.classList.add('cleared');
+                else btn.classList.remove('cleared');
             }
         }
 
         function closeTooltip() {
             const tooltipContainer = document.getElementById('tooltip-container');
             const probInfo = document.getElementById('prob-info');
-            
             tooltipContainer.classList.add('hidden');
             probInfo.classList.remove('underline-dashed');
-            
             const targetNum = tooltipContainer.dataset.targetNum;
             if (targetNum) {
                 tooltipsShown[targetNum] = true;
@@ -1871,19 +1752,11 @@
             const tabsContainer = document.getElementById('tabs-container');
             const btnPrev = document.getElementById('btn-prev');
             const btnNext = document.getElementById('btn-next');
-            
             tabsContainer.classList.add('hidden');
             btnPrev.classList.add('hidden');
             btnNext.classList.add('hidden');
 
-            let html = "";
-            if (p.isCustom) {
-                html = p.lines.join("");
-            } else {
-                p.lines.forEach((line) => {
-                    html += `<div class="riddle-row">${line}</div>`;
-                });
-            }
+            let html = p.isCustom ? p.lines.join("") : p.lines.map(line => `<div class="riddle-row">${line}</div>`).join("");
             document.getElementById('prob-text-container').innerHTML = html;
             
             document.getElementById('single-answer-box').classList.remove('hidden');
@@ -1892,12 +1765,10 @@
             const inputField = document.getElementById('user-answer');
             inputField.value = "";
             inputField.placeholder = p.placeholder;
-
             document.getElementById('prob-text-container').classList.remove('shake');
 
             const probBox = document.getElementById('problem-box');
             const clearedBadge = document.getElementById('cleared-badge');
-
             if (previewClearedStatus[num]) {
                 probBox.classList.add('cleared-effect');
                 clearedBadge.innerText = "クリア済み";
@@ -1916,7 +1787,6 @@
             mode = 'main';
             currentProblem = num;
             const p = mainProblems[num];
-            
             const probInfo = document.getElementById('prob-info');
             const tooltipContainer = document.getElementById('tooltip-container');
             const tooltipText = document.getElementById('tooltip-text');
@@ -1924,7 +1794,6 @@
             document.getElementById('prob-title').innerText = p.title;
             probInfo.innerText = p.info;
 
-            // 問4と問5かつ問9クリア済みの場合のみ「🔗逆転劇」リンクを表示
             const linkArea = document.getElementById('q4-5-link-area');
             if ((num === 4 || num === 5) && mainClearedStatus[9]) {
                 linkArea.classList.remove('hidden');
@@ -1949,11 +1818,10 @@
                     const isCleared = mainClearedStatus[i];
                     const isActive = (i === currentProblem) ? 'active' : '';
                     let clearedClass = isCleared ? 'cleared' : '';
-                    // 問9クリア済みの場合のみ、問4・5を緑タブにする
                     if ((i === 4 || i === 5) && mainClearedStatus[9]) {
                         clearedClass += ' green-tab';
                     }
-                    tabsHtml += `<button class="prob-tab ${clearedClass} ${isActive}" onclick="loadProblem(${i})">問${i}</button>`;
+                    tabsHtml += `<button class="prob-tab ${clearedClass} isActive"onclick="loadProblem({i})">問${i}</button>`;
                 }
                 tabsContainer.innerHTML = tabsHtml;
             } else {
@@ -1961,27 +1829,14 @@
                 btnPrev.classList.remove('hidden');
                 btnNext.classList.remove('hidden');
 
-                if (num === 1 || num === 5) {
-                    btnPrev.style.visibility = 'hidden';
-                } else {
-                    btnPrev.style.visibility = 'visible';
-                }
+                if (num === 1 || num === 5) btnPrev.style.visibility = 'hidden';
+                else btnPrev.style.visibility = 'visible';
 
-                if (num === 4 || num === 8 || !mainClearedStatus[num]) {
-                    btnNext.style.visibility = 'hidden';
-                } else {
-                    btnNext.style.visibility = 'visible';
-                }
+                if (num === 4 || num === 8 || !mainClearedStatus[num]) btnNext.style.visibility = 'hidden';
+                else btnNext.style.visibility = 'visible';
             }
 
-            let html = "";
-            if (p.isCustom) {
-                html = p.lines.join("<br>");
-            } else {
-                p.lines.forEach((line) => {
-                    html += `<div class="riddle-row">${line}</div>`;
-                });
-            }
+            let html = p.isCustom ? p.lines.join("<br>") : p.lines.map(line => `<div class="riddle-row">${line}</div>`).join("");
             document.getElementById('prob-text-container').innerHTML = html;
             
             if (num === 1 && !tooltipsShown[1]) {
@@ -2020,7 +1875,6 @@
             }
 
             document.getElementById('prob-text-container').classList.remove('shake');
-
             const probBox = document.getElementById('problem-box');
             const clearedBadge = document.getElementById('cleared-badge');
 
@@ -2042,33 +1896,19 @@
             const p = (mode === 'preview') ? previewProblems[currentProblem] : mainProblems[currentProblem];
             const probTextContainer = document.getElementById('prob-text-container');
             const clearedBadge = document.getElementById('cleared-badge');
-
             let isCorrect = false;
-            let wasAlreadyCleared = false;
-            if (mode === 'preview') {
-                wasAlreadyCleared = previewClearedStatus[currentProblem];
-            } else {
-                wasAlreadyCleared = mainClearedStatus[currentProblem];
-            }
+            let wasAlreadyCleared = mode === 'preview' ? previewClearedStatus[currentProblem] : mainClearedStatus[currentProblem];
 
             if (p.isDual) {
                 let ans1 = document.getElementById('user-answer-1').value;
                 let ans2 = document.getElementById('user-answer-2').value;
                 if (!ans1 || !ans2 || ans1 === "" || ans2 === "") return;
-
-                isCorrect = p.answers.some(correctPair => {
-                    return (correctPair[0] === ans1 && correctPair[1] === ans2) || 
-                           (correctPair[0] === ans2 && correctPair[1] === ans1);
-                });
+                isCorrect = p.answers.some(correctPair => (correctPair[0] === ans1 && correctPair[1] === ans2) || (correctPair[0] === ans2 && correctPair[1] === ans1));
             } else {
                 let ans = document.getElementById('user-answer').value.trim();
                 if (ans === "") return;
                 ans = ans.toUpperCase().replace(/ー/g, ''); 
-
-                isCorrect = p.answers.some(correct => {
-                    const cleanCorrect = correct.toUpperCase().replace(/ー/g, '');
-                    return ans === cleanCorrect;
-                });
+                isCorrect = p.answers.some(correct => ans === correct.toUpperCase().replace(/ー/g, ''));
             }
 
             if (isCorrect) {
@@ -2089,11 +1929,8 @@
                             const isCleared = mainClearedStatus[i];
                             const isActive = (i === currentProblem) ? 'active' : '';
                             let clearedClass = isCleared ? 'cleared' : '';
-                            // 問9クリア済みの場合のみ、問4・5を緑タブにする
-                            if ((i === 4 || i === 5) && mainClearedStatus[9]) {
-                                clearedClass += ' green-tab';
-                            }
-                            tabsHtml += `<button class="prob-tab ${clearedClass} ${isActive}" onclick="loadProblem(${i})">問${i}</button>`;
+                            if ((i === 4 || i === 5) && mainClearedStatus[9]) clearedClass += ' green-tab';
+                            tabsHtml += `<button class="prob-tab ${clearedClass} isActive"onclick="loadProblem({i})">問${i}</button>`;
                         }
                         tabsContainer.innerHTML = tabsHtml;
                     } else {
@@ -2102,7 +1939,6 @@
                         }
                     }
 
-                    // 既にクリア済みだった場合は、ストーリーの進行（カットシーンの二重再生）を発生させない
                     if (!wasAlreadyCleared) {
                         if (currentProblem === 4) {
                             setTimeout(() => {
@@ -2130,6 +1966,5 @@
             }
         }
     </script>
-
 </body>
 </html>
