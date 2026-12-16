@@ -361,6 +361,8 @@
         }
 
         .problem-content {
+            position: relative;
+            z-index: 11;
             width: 88%;
             max-height: 88%;
             display: flex;
@@ -426,7 +428,7 @@
             font-weight: bold;
             border-radius: 4px;
             cursor: pointer;
-            z-index: 10;
+            z-index: 12;
             backdrop-filter: blur(2px);
             transition: background-color 0.2s, transform 0.1s;
         }
@@ -489,18 +491,21 @@
         .song-detail-container {
             display: flex;
             width: 100%;
-            height: 100%;
+            flex: 1;
+            min-height: 0;
             gap: 8px;
             box-sizing: border-box;
-            padding-top: 15px;
+            padding-top: 6px;
         }
         .song-lyrics-pane {
-            flex: 1;
+            flex: 1.25;
             border-right: 1px solid rgba(255, 255, 255, 0.2);
-            padding-right: 6px;
+            padding: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-sizing: border-box;
+            overflow: hidden;
         }
         .song-q10-pane {
             flex: 1;
@@ -562,6 +567,8 @@
             border-radius: 3px 3px 0 0;
             cursor: pointer;
             transition: transform 0.1s, background-color 0.2s;
+            position: relative;
+            z-index: 10;
         }
 
         .prob-tab.cleared {
@@ -797,7 +804,7 @@
             font-weight: bold;
             border-radius: 4px;
             cursor: pointer;
-            z-index: 3;
+            z-index: 12;
         }
 
         .back-btn:hover {
@@ -988,7 +995,7 @@
                 </div>
                 <div class="song-detail-container">
                     <div class="song-lyrics-pane" id="song-lyrics-text">
-                        <iframe width="100%" height="auto" style="aspect-ratio: 16/9; max-height: 100%; border-radius: 4px;" src="https://www.youtube.com/embed/I4hKvP2jS1g?si=cYwk77wAoVl01gV8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <iframe style="aspect-ratio: 16/9; width: 100%; max-height: 100%; border-radius: 4px; border: none;" src="https://www.youtube.com/embed/I4hKvP2jS1g?si=cYwk77wAoVl01gV8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                     </div>
                     <div class="song-q10-pane" id="q10-pane-content">
                         <div style="font-weight: bold; margin-bottom: 2px; color: #ffeb3b;">問10</div>
@@ -1480,6 +1487,7 @@
 
         function closeSongDetail() {
             document.getElementById('song-detail-screen').classList.add('hidden');
+            document.getElementById('q10-pane-content').classList.remove('shake');
             document.getElementById('music-screen').classList.remove('hidden');
             updateMusicScreen();
             updateModeSwitchVisibility();
@@ -1658,6 +1666,8 @@
             document.getElementById('song-detail-screen').classList.add('hidden');
             document.getElementById('title-screen').classList.remove('hidden');
             document.getElementById('prob-text-container').classList.remove('shake');
+            document.getElementById('title-overlay-box').classList.remove('shake');
+            document.getElementById('q10-pane-content').classList.remove('shake');
         }
 
         function backToSelect() {
@@ -1665,6 +1675,8 @@
             document.getElementById('music-screen').classList.add('hidden');
             document.getElementById('song-detail-screen').classList.add('hidden');
             document.getElementById('prob-text-container').classList.remove('shake');
+            document.getElementById('title-overlay-box').classList.remove('shake');
+            document.getElementById('q10-pane-content').classList.remove('shake');
             if (mode === 'preview') {
                 document.getElementById('select-screen').classList.remove('hidden');
                 updatePreviewSelectButtons();
@@ -1708,7 +1720,10 @@
             const q9Tooltip = document.getElementById('q9-tooltip-container');
             const q9BoxSheep = document.getElementById('q9-box-sheep');
             if (q9Tooltip) q9Tooltip.classList.add('hidden');
-            if (q9BoxSheep) q9BoxSheep.classList.remove('q8-box-highlight');
+            if (q9BoxSheep) {
+                q9BoxSheep.classList.remove('q8-box-highlight');
+                q9BoxSheep.classList.remove('underline-dashed');
+            }
             tooltipsShown[9] = true;
             localStorage.setItem('rtc_tooltips_shown', JSON.stringify(tooltipsShown));
         }
@@ -1729,8 +1744,8 @@
         function goNext() {
             if (mode === 'preview') return; 
             if (mainClearedStatus[8]) {
+                if (currentProblem >= 9) return;
                 let next = currentProblem + 1;
-                if (next > 9) next = 1;
                 loadProblem(next);
             } else {
                 if (mainClearedStatus[currentProblem] && currentProblem !== 4 && currentProblem !== 8) {
@@ -1857,11 +1872,15 @@
                 const q8BoxA = document.getElementById('q8-box-a');
                 if (q8Tooltip) q8Tooltip.classList.remove('hidden');
                 if (q8BoxA) q8BoxA.classList.add('q8-box-highlight');
-            } else if (num === 9 && !tooltipsShown[9]) {
+            } else if (num === 9) {
                 const q9Tooltip = document.getElementById('q9-tooltip-container');
                 const q9BoxSheep = document.getElementById('q9-box-sheep');
-                if (q9Tooltip) q9Tooltip.classList.remove('hidden');
-                if (q9BoxSheep) q9BoxSheep.classList.add('q8-box-highlight');
+                if (!tooltipsShown[9]) {
+                    if (q9Tooltip) q9Tooltip.classList.remove('hidden');
+                    if (q9BoxSheep) q9BoxSheep.classList.add('q8-box-highlight');
+                } else {
+                    if (q9BoxSheep) q9BoxSheep.classList.remove('underline-dashed');
+                }
             }
             
             if (p.isDual) {
