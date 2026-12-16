@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Reverse The Curse</title>
+    <title>Reverse The Curse 体験版</title>
 
     <link rel="icon" href="images/moon.png" type="image/png">
     <link rel="apple-touch-icon" href="images/moon.png">
 
-    <meta property="og:title" content="Reverse The Curse">
+    <meta property="og:title" content="Reverse The Curse 体験版">
     <meta property="og:description" content="Web謎解きゲーム">
     <meta property="og:image" content="images/moon.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -859,7 +859,9 @@
 
         <div id="notice-screen">
             <div class="notice-text">
-                仮
+                この作品はフィクションであり、<br>
+                ユリイ・カノン様の楽曲からインスピレーションを得て制作された二次創作ですが、<br>
+                ユリイ・カノン様の楽曲にて展開されているストーリーとは無関係です。
             </div>
         </div>
 
@@ -883,7 +885,7 @@
 
         <div id="title-screen" class="screen">
             <div class="title-overlay" id="title-overlay-box">
-                <h1>Reverse The Curse</h1>
+                <h1>Reverse The Curse <span style="font-size: 0.6em; color: #ccc;">(体験版)</span></h1>
                 <div class="menu-buttons">
                     <button class="menu-btn" onclick="startGame()">はじめから</button>
                     <button class="menu-btn" onclick="loadGame()">つづきから</button>
@@ -918,7 +920,7 @@
                 <div class="problem-header">
                     <div style="display: flex; align-items: center; gap: 4px;">
                         <span id="prob-title">問1</span>
-                        <span id="q4-5-link-area" class="hidden" style="display:none !important;">
+                        <span id="q4-5-link-area" class="hidden">
                             <span class="link-icon-inline" onclick="openSongDetailFromLink(event)">
                                 <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>逆転劇
                             </span>
@@ -1440,7 +1442,7 @@
 
                     fade.classList.add('fade-in');
                     setTimeout(() => {
-                        noticeText.innerHTML = "仮";
+                        noticeText.innerHTML = "これにて体験版は終了となります。<br>完成版をお待ちください！";
                         noticeScreen.classList.add('show');
                         fade.classList.remove('fade-in');
 
@@ -1454,7 +1456,7 @@
                                 document.getElementById('title-screen').classList.remove('hidden');
                                 fade.classList.remove('fade-in');
                                 setTimeout(() => {
-                                    noticeText.innerHTML = "仮";
+                                    noticeText.innerHTML = "この作品はフィクションであり、<br>ユリイ・カノン様の楽曲からインスピレーションを得て制作された二次創作ですが、<br>ユリイ・カノン様の楽曲にて展開されているストーリーとは無関係です。";
                                 }, 600);
                             }, 600);
                         }, 4000);
@@ -1632,13 +1634,14 @@
         }
 
         function postX() {
-            let clearedCount = 0;
-            for (let i = 1; i <= 9; i++) {
-                if (mainClearedStatus[i]) clearedCount++;
-            }
-            if (mainClearedStatus[10]) clearedCount++;
-            let text = encodeURIComponent(clearedCount + "/50問解いた！ #ReverseTheCurse #web謎");
-            window.open("https://twitter.com/intent/tweet?text=" + text, "_blank");
+            const titleBox = document.getElementById('title-overlay-box');
+            titleBox.classList.remove('shake');
+            void titleBox.offsetWidth;
+            titleBox.classList.add('shake');
+            document.getElementById('modal-message').innerText = "体験版では使用できません";
+            document.getElementById('modal-confirm-btns').classList.add('hidden');
+            document.getElementById('modal-alert-btns').classList.remove('hidden');
+            document.getElementById('custom-modal').classList.remove('hidden');
         }
 
         function openProblemSelect() {
