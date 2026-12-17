@@ -600,6 +600,7 @@
             flex-wrap: wrap;
             z-index: 5;
             position: relative;
+            pointer-events: auto;
         }
 
         .prob-tab {
@@ -612,6 +613,9 @@
             font-weight: bold;
             border-radius: 3px 3px 0 0;
             cursor: pointer;
+            z-index: 6;
+            position: relative;
+            pointer-events: auto;
             transition: transform 0.1s, background-color 0.2s;
         }
 
@@ -1156,7 +1160,7 @@
                                 <line x1="20" y1="4" x2="20" y2="35" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
                                 <path d="M 20 20 Q 14 27 8 34" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
                                 <path d="M 20 20 Q 26 27 32 34" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-                                <ellipse cx="20" cy="11.5" rx="10.5" ry="3.2" fill="url(#blue-hatch-wood)" stroke="#60a5fa" stroke-width="1"/>
+                                <ellipse cx="20" cy="11.5" rx="13.5" ry="3.2" fill="url(#blue-hatch-wood)" stroke="#60a5fa" stroke-width="1"/>
                             </svg>
                             <div style="display: flex; width: 40px; justify-content: space-between; font-size: 10px; padding: 0 3px; box-sizing: border-box;">
                                 <span>↙</span><span>↘</span>
@@ -1221,24 +1225,24 @@
                                 <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">Ⅰ</div>
                                     <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
-                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;"> </div>
+                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">&nbsp;</div>
                                 </div>
                                 <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
-                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;"> </div>
+                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">&nbsp;</div>
                                     <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">Ⅱ</div>
                                 </div>
                                 <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">Ⅲ</div>
                                     <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
-                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; display:flex; justify-content:center; align-items:flex-end; gap:2px;">
+                                    <div style="width:43%; text-align:center; font-size:7px; display:flex; justify-content:center; align-items:flex-end; gap:2px;">
                                         <span style="flex:1; border-bottom:1px solid white; padding-bottom:1px;">[A]</span>
                                         <span style="font-size:6px; padding:0 1px;">/</span>
                                         <span style="flex:1.2; border-bottom:1px solid white; padding-bottom:1px;">[B]</span>
                                     </div>
                                 </div>
                                 <div style="display:flex; justify-content:space-between; align-items:flex-end; z-index:1; height:11px;">
-                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;"> </div>
+                                    <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">&nbsp;</div>
                                     <div style="width:14%; text-align:center; font-size:6px; line-height:1; background:rgba(11,15,25,0.85); display:flex; align-items:flex-end; justify-content:center;">＝</div>
                                     <div style="width:43%; border-bottom:1px solid white; text-align:center; font-size:7px; line-height:1.1;">Ⅳ</div>
                                 </div>
@@ -1790,28 +1794,16 @@
 
         function goPrev() {
             if (mode === 'preview') return;
-            if (mainClearedStatus[8]) {
-                let next = currentProblem - 1;
-                if (next < 1) next = 1;
-                loadProblem(next);
-            } else {
-                if (currentProblem > 1 && currentProblem !== 5) {
-                    loadProblem(currentProblem - 1);
-                }
-            }
+            let next = currentProblem - 1;
+            if (next < 1) next = 1;
+            loadProblem(next);
         }
 
         function goNext() {
             if (mode === 'preview') return;
-            if (mainClearedStatus[8]) {
-                let next = currentProblem + 1;
-                if (next > 9) next = 9;
-                loadProblem(next);
-            } else {
-                if (mainClearedStatus[currentProblem] && currentProblem !== 4 && currentProblem !== 8) {
-                    loadProblem(currentProblem + 1);
-                }
-            }
+            let next = currentProblem + 1;
+            if (next > 9) next = 9;
+            loadProblem(next);
         }
 
         function loadPreviewProblem(num) {
@@ -1889,8 +1881,10 @@
 
             if (mainClearedStatus[8]) {
                 tabsContainer.classList.remove('hidden');
-                btnPrev.classList.add('hidden');
-                btnNext.classList.add('hidden');
+                btnPrev.classList.remove('hidden');
+                btnNext.classList.remove('hidden');
+                btnPrev.style.visibility = (num === 1) ? 'hidden' : 'visible';
+                btnNext.style.visibility = (num === 9) ? 'hidden' : 'visible';
 
                 let tabsHtml = "";
                 for (let i = 1; i <= 9; i++) {
@@ -1900,7 +1894,7 @@
                     if ((i === 4 || i === 5) && mainClearedStatus[9]) {
                         clearedClass += ' green-tab';
                     }
-                    tabsHtml += `<button class="prob-tab ${clearedClass} isActive"onclick="event.stopPropagation();loadProblem({i})">問${i}</button>`;
+                    tabsHtml += `<button type="button" class="prob-tab ${clearedClass} ${isActive}" onclick="event.stopPropagation(); loadProblem(${i})">問${i}</button>`;
                 }
                 tabsContainer.innerHTML = tabsHtml;
             } else {
@@ -2036,7 +2030,7 @@
                             const isActive = (i === currentProblem) ? 'active' : '';
                             let clearedClass = isCleared ? 'cleared' : '';
                             if ((i === 4 || i === 5) && mainClearedStatus[9]) clearedClass += ' green-tab';
-                            tabsHtml += `<button class="prob-tab ${clearedClass} isActive"onclick="event.stopPropagation();loadProblem({i})">問${i}</button>`;
+                            tabsHtml += `<button type="button" class="prob-tab ${clearedClass} ${isActive}" onclick="event.stopPropagation(); loadProblem(${i})">問${i}</button>`;
                         }
                         tabsContainer.innerHTML = tabsHtml;
                     } else {
